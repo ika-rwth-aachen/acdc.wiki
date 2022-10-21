@@ -193,7 +193,7 @@ rosrun rqt_reconfigure rqt_reconfigure
 ```
 A new window will open:
 
-<img src="../uploads/section_4/section_4_dyn_reconf.png"  width="700">
+<img src="uploads/section_4/section_4_dyn_reconf.png"  width="700">
 
 By moving the sliders you can adjust various parameters of the trajectory planner and the trajectory controller. By setting all controller gains (`dv_P`, `dv_I`, `dv_D`, ...) to 0, the vehicle will behave like in the previous workshop, as the output of the feedback controllers is always 0.
 Moreover, you can also set the `deviationMax...` parameters of the trajectory planner to 0. The planner then acts as a pure MPC, as it is reinitialized every optimization step. Both methods therefore disable the low-level stabilization and only the high-level stabilization of the trajectory planner is used.

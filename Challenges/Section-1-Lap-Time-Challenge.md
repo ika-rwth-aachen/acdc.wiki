@@ -1,4 +1,4 @@
-![header](../uploads/section_1/rviz_challenge.gif)
+![header](uploads/section_1/rviz_challenge.gif)
 
 The main practical task of this challenge is to implement your own vehicle controller as described [here](https://github.com/ika-rwth-aachen/acdc/wiki/Section-1-ROS-Application). We are making a challenge out of it where you can participate.
 

@@ -59,7 +59,7 @@ Both of your functions should make use of the available sensor data, whose defin
 float sensor_distances_[5] = {0.0f, 0.0f, 0.0f, 0.0f, 0.0f}; ///< order: right, front-right, front, front-left, left
 ```
 
-<img src="../uploads/section_1/lidar.png"  width="300" height="">
+<img src="uploads/section_1/lidar.png"  width="300" height="">
 
 :information_source: The current implementation only uses three of the five available lidar points. Using more sensor data could naturally improve the driving behavior.
 
@@ -78,7 +78,7 @@ Your task is to set *target* values for
 
 These two values are part of the **kinematic single track model**, which is illustrated in the picture below.
 
-<img src="../uploads/7167b587b7247550caa30ad55cd6fad7/kinematic_single_track_model.PNG"  width="500" height="">
+<img src="uploads/7167b587b7247550caa30ad55cd6fad7/kinematic_single_track_model.PNG"  width="500" height="">
 
 This **vehicle model** assumes:
 *  wheel orientations exactly determine the direction of motion of the vehicle

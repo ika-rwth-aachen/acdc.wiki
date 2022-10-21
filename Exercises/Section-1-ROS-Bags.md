@@ -112,7 +112,7 @@ Select *Plugins --> Logging --> Bag*. If there are other open plugins from a con
 
 Use ![openBag](uploads/b6c55192185a5a09434bb2f3a69ee3ca/openBag.png) to open the bag file you have just recorded, which brings something like this:
 
-<img src="../uploads/3c21dd8859a0912adfa4d28642025333/rqt_bag_start.png"  width="650" height="">
+<img src="uploads/3c21dd8859a0912adfa4d28642025333/rqt_bag_start.png"  width="650" height="">
 
 Similar to `rosbag play`, you can right-click on the topic name and check "publish". Only then, the play symbol ![play_symbol](uploads/e113edab647d69287ed09841fc6849b5/play_symbol.png) will actually publish this recorded topic. 
 
@@ -125,7 +125,7 @@ The main advantage of these `rqt_bag` plugins over the similar general rqt plugi
 
 Select `linear.x` for plotting and play back the file:
 
-<img src="../uploads/29d6f2d8de8b28103d28c16a1b8e1c38/rqt_bag_with_plugins.png"  width="700" height="">
+<img src="uploads/29d6f2d8de8b28103d28c16a1b8e1c38/rqt_bag_with_plugins.png"  width="700" height="">
 
 ## CARLA Application: Combination of ROS Bag, RViz, ROS Launch
 In a last step, we observe the provided bag file `carla.bag`, which was recorded within the [CARLA simulator environment](https://github.com/carla-simulator). CARLA is a well known, widely used, open-source simulation software, based on Unreal Engine. It comes with a built in [ROS bridge](https://github.com/carla-simulator/ros-bridge), allowing the usage and visualization within ROS. In this Unit, we will visualize some simulation results, contained in the provided `carla.bag` file.
