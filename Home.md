@@ -46,7 +46,7 @@ Have a look at [this](FAQ) page which lists useful closed issues
 # ACDC ROS Exercises
 
 ### Section 1: Introduction & Robot Operating System
-*  [Exercise - ROS Setup](https://github.com/ika-rwth-aachen/acdc/wiki/Exercises/Section-1-ROS-Setup)
+*  [Exercise - ROS Setup](https://github.com/ika-rwth-aachen/acdc/wiki/Section-1-ROS-Setup)
 *  [Exercise - ROS Foundations](Exercises/Section-1-ROS-Foundations)
 *  [Exercise - ROS GUI Tools](Exercises/Section-1-ROS-GUI-Tools)
 *  [Exercise - ROS Nodes in C++](Exercises/Section-1-ROS-Nodes-in-C++)
