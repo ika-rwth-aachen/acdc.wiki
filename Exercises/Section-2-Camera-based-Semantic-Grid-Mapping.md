@@ -16,11 +16,15 @@ The learning goals of this workshop are ...
 <!-- MarkdownTOC autolink="true" -->
 
 - [Introduction to this workshop](#introduction-to-this-workshop)
+  - [ROS `sensor_msgs/Image` Message](#ros-sensor_msgsimage-message)
+  - [ROS `sensor_msgs/CameraInfo`](#ros-sensor_msgscamerainfo)
 - [Task 1: Explore the semantic grid mapping package and build and source the package](#task-1-explore-the-semantic-grid-mapping-package-and-build-and-source-the-package)
 - [Task 2: Replay rosbag and run the camera-based grid mapping node](#task-2-replay-rosbag-and-run-the-camera-based-grid-mapping-node)
 - [Task 3: Synchronize the subscribers](#task-3-synchronize-the-subscribers)
 - [Task 4: Extract the camera intrinsic matrix from the CameraInfo message](#task-4-extract-the-camera-intrinsic-matrix-from-the-camerainfo-message)
+    - [hints:](#hints)
 - [Task 5: Calculate the camera extrinsic matrix](#task-5-calculate-the-camera-extrinsic-matrix)
+    - [Hints:](#hints-1)
 - [Result](#result)
 - [Wrap-up](#wrap-up)
 
@@ -187,7 +191,7 @@ roslaunch camera_based_semantic_grid_mapping start_all.launch
 
 The `image_view` node should show you the semantically segmented images of the right and left forward facing cameras. They are sufficient for testing the node, for now.
 
-![visualization](../uploads/69a3725ec06b81cfc719cd29576bd4b1/visualization.png)
+![visualization](uploads/69a3725ec06b81cfc719cd29576bd4b1/visualization.png)
 
 
 However, the Bird's Eye View (BEV) image is not shown. This is because the node doesn't yet subscribe to the correct images and cameras info topics yet.   
@@ -248,7 +252,7 @@ roslaunch camera_based_semantic_grid_mapping start_all.launch
 A visualization window for the BEV image should appear.
 However, the BEV image looks like this: 
 
-![bev_wrong](../uploads/a94b5195f1fc294896117e69065fdfb2/bev_wrong.png)
+![bev_wrong](uploads/a94b5195f1fc294896117e69065fdfb2/bev_wrong.png)
 
 Some parts of the code are still missing!
 
@@ -359,7 +363,7 @@ roslaunch camera_based_semantic_grid_mapping start_all.launch
 ## Result
 After completing the `compute_bev` function and restarting the node, you should see the following output.
 
-![carla_bev](../uploads/5329e4882c78b11af16d1cb45a736a7c/carla_bev.png)
+![carla_bev](uploads/5329e4882c78b11af16d1cb45a736a7c/carla_bev.png)
 
 Congratulations!
 

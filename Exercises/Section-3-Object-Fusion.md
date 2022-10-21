@@ -13,7 +13,7 @@ Note: when you use the utility functions like `IkaUtilities::getEigenStateVec(my
 
 After completing the task, rebuild the workspace with `catkin build`. You should finally see a fully functional object fusion similar to the video below.
 
-![fusion_rviz](../uploads/section_3/fusion_rviz.gif)
+![fusion_rviz](uploads/section_3/fusion_rviz.gif)
 
 ## Bonus Task: Explore fusion parameters
 

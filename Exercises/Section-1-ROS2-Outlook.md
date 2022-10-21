@@ -1,4 +1,4 @@
-![header](../uploads/section_1/ros1vsros2.png) 
+![header](uploads/section_1/ros1vsros2.png) 
 <!-- Image source: [The construct](https://www.theconstructsim.com/infographic-ros-1-vs-ros-2-one-better-2/) -->
 
 This tutorial provides you with a quick look into ROS2. ROS2 is the successor of ROS1 (we have previously called it ROS for simplicity) and will replace it in future. 
@@ -63,11 +63,11 @@ ROS2 launch file ([racing_controller.launch.py](https://git.rwth-aachen.de/ika/a
 - Mostly describes the node, while the configuration is in a separate file.
 - See how the `<node .../>` declaration of ROS1 is similar to `Node(...)` code of ROS2.
 
-![image](../uploads/b8e1a73d4bb96e0b3a40d388b34da0ff/image.png)
+![image](uploads/b8e1a73d4bb96e0b3a40d388b34da0ff/image.png)
 
 The default configuration ([racing.yaml](https://github.com/ika-rwth-aachen/acdc/blob/main/colcon_workspace/src/section_1/racing/config/racing.yaml)) is held in an external `.yaml` file instead of the launch file itself. This would be also be possible in ROS1.
 
-![image](../uploads/0595bb2b7f4d214e30700faf652365e6/image.png)
+![image](uploads/0595bb2b7f4d214e30700faf652365e6/image.png)
 
 
 ## Start a ROS1 node

@@ -1,4 +1,4 @@
-![header](../uploads/section_1/header_ros_nodes.png)
+![header](uploads/section_1/header_ros_nodes.png)
 
 
 This tutorial focuses on **how to implement your own ROS node in C++**. It is strongly based on the official ROS tutorial about [writing a simple publisher and subscriber](https://wiki.ros.org/ROS/Tutorials/WritingPublisherSubscriber%28c%2B%2B%29).

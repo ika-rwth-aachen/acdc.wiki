@@ -1,4 +1,4 @@
-![gif](../uploads/c6203d43488a86b08adae1fa09e11a18/video2.gif)
+![gif](uploads/c6203d43488a86b08adae1fa09e11a18/video2.gif)
 #### Perform Deep Learning based Semantic Point Cloud Segmentation
 
 In this workshop, we will perform __semantic point cloud segmentation__ on raw LiDAR data using the deep learning model from the notebooks. In particular, we will take a recording from our test vehicle which is equipped with a Velodyne VLP-32C and we will apply our detection model on the raw sensor data.
@@ -204,7 +204,7 @@ roslaunch pointcloud_segmentation_py start_all.launch
 
 You should see now the model's prediction as shown in the image below. 
 
-![image](../uploads/4a7ce26ec2d312a8a6396adaab190936/image.png)
+![image](uploads/4a7ce26ec2d312a8a6396adaab190936/image.png)
 
 
 ## Review of file pointcloud_segmentation.py
@@ -327,7 +327,7 @@ Great, so now our inference node also publishes the segmented point cloud and we
 * Set the parameter `Global Options / Fixed Frame` to `vlp16_link`
 * Increase the `Size` of the points
 
-![image1](../uploads/cb4ded5b551f6fe13d9efeeac8180b86/image1.png)
+![image1](uploads/cb4ded5b551f6fe13d9efeeac8180b86/image1.png)
 
 
 

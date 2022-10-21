@@ -1,4 +1,4 @@
-![header](../uploads/section_1/header_ros_bags.png)
+![header](uploads/section_1/header_ros_bags.png)
 
 This subsection shows how to record and play back data from ROS topics such that you can store them.  
 
@@ -110,11 +110,11 @@ rqt
 ```
 Select *Plugins --> Logging --> Bag*. If there are other open plugins from a config you may have used before, close them, e.g. using *Running --> Close [...]*.
 
-Use ![openBag](../uploads/b6c55192185a5a09434bb2f3a69ee3ca/openBag.png) to open the bag file you have just recorded, which brings something like this:
+Use ![openBag](uploads/b6c55192185a5a09434bb2f3a69ee3ca/openBag.png) to open the bag file you have just recorded, which brings something like this:
 
 <img src="../uploads/3c21dd8859a0912adfa4d28642025333/rqt_bag_start.png"  width="650" height="">
 
-Similar to `rosbag play`, you can right-click on the topic name and check "publish". Only then, the play symbol ![play_symbol](../uploads/e113edab647d69287ed09841fc6849b5/play_symbol.png) will actually publish this recorded topic. 
+Similar to `rosbag play`, you can right-click on the topic name and check "publish". Only then, the play symbol ![play_symbol](uploads/e113edab647d69287ed09841fc6849b5/play_symbol.png) will actually publish this recorded topic. 
 
 
 If you only want to analyze the bag file *within* `rqt_bag`, you can unselect the "Publish" option and instead:
@@ -147,7 +147,7 @@ roslaunch carla.launch
 Note: Using `roslaunch` is possible outside of a defined ROS package, but we have to launch it from the corresponding folder.
 
 The launch file replays all recorded topics from the bag file and visualizes them inside of RViz. 
-![ezgif.com-gif-maker](../uploads/fa3fab1d0bc3fe1be04f431a4e0d9f84/ezgif.com-gif-maker.gif)
+![ezgif.com-gif-maker](uploads/fa3fab1d0bc3fe1be04f431a4e0d9f84/ezgif.com-gif-maker.gif)
 
 We can observe the different sensor data which are captured for the simulated scene in CARLA. Within ROS, we could use those sensor topics for further data processing.
 

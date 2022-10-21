@@ -57,7 +57,7 @@ Trajectory optimization SUCCESSFUL after [...]s.
 
 The visualization in RVIZ should look like this:
 
-![](../uploads/section_4/simulation_start.png)
+![](uploads/section_4/simulation_start.png)
 
 The blue line represents the reference path for the trajectory optimization. This reference is generated from lane markings shown as red lines. You may have noticed that the vehicle does not move. The reason for that is that the output trajectory is missing (it should be represented by a green line) - there is some work to be done first!
 
@@ -81,7 +81,7 @@ $j$ describes the longitudinal jerk and $\alpha$ denotes the steering rate.
 
 We want to use a kinematic single-track model. Use the following illustration and the hints to derive the equations for $\dot{\mathbf{x}}$.
 
-![](../uploads/section_4/section_4_kstm.PNG)
+![](uploads/section_4/section_4_kstm.PNG)
 
 *Hints:*
 * $\tan(\delta) = \frac{l}{R}$ (Ackermann steered vehicle)
@@ -130,7 +130,7 @@ roslaunch trajectory_planner vehicle_guidance.launch
 
 You should see output like this in RViz:
 
-![](../uploads/section_4/sol_task_1.png)
+![](uploads/section_4/sol_task_1.png)
 
 The green line represents the trajectory resulting from the optimization process. You may have noticed that the vehicle now moves; however, not the way it should. If you check the terminal output you will see something like this:
 
@@ -261,7 +261,7 @@ rosbag play acdc_fusion_guidance_noise.bag
 
 The result should look like this:
 
-![solution_task_3](../uploads/section_4/sol_planning_task_3.gif)
+![solution_task_3](uploads/section_4/sol_planning_task_3.gif)
 
 As you can see, the automated vehicle doesn't react to the detected object. We need to implement a cost term to avoid collisions with dynamic objects. Therefore, go on to Task 4.
 
@@ -306,7 +306,7 @@ rosbag play acdc_fusion_guidance_noise.bag
 
 The overall result should look like this:
 
-![solution](../uploads/section_4/sol_planning.gif)
+![solution](uploads/section_4/sol_planning.gif)
 
 You may have noticed that the vehicle sometimes slowly deviates from the planned trajectory. If the deviation to the trajectory gets too large, the trajectory jumps into the center of the rear axis. This behaviour is due to the fact that the vehicle guidance system is implemented using the concept of Bi-Level-Stabilization. Since there is no compensatory feed-back controller implemented yet, the deviations occur. More on this topic in the upcoming workshop!
 

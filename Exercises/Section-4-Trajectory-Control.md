@@ -32,7 +32,7 @@ The implementation of the compensatory feedback controller as low-level stabiliz
 In this exercise you have to formulate some parts of the controller structure for longitudinal and lateral control.
 The architecture of the controller is given by the following illustration:
 
-![ctr_arc](../uploads/section_4/ctr_arc.PNG)
+![ctr_arc](uploads/section_4/ctr_arc.PNG)
 
 The gaps for the tasks are located in the [TrajectoryCtrl.cpp](https://github.com/ika-rwth-aachen/acdc/blob/main/catkin_workspace/src/workshops/section_4/trajectory_ctrl/src/TrajectoryCtrl.cpp) and in the [PID.cpp](https://github.com/ika-rwth-aachen/acdc/blob/main/catkin_workspace/src/workshops/section_4/trajectory_ctrl/src/PID.cpp)-file.
 
@@ -60,7 +60,7 @@ odom_dpsi_ += ?;
 
 Now that you've implemented the odometry equations, we can use the odometry output to calculate the deviations of the vehicle to the current trajectory. Therefore, open the [TrajectoryCtrl.cpp at Line 176](https://github.com/ika-rwth-aachen/acdc/blob/main/catkin_workspace/src/workshops/section_4/trajectory_ctrl/src/TrajectoryCtrl.cpp#L176) and fill in the gaps. Use the following illustration as a hint for the implementation.
 
-![trj_dev](../uploads/section_4/trj_dev.PNG)
+![trj_dev](uploads/section_4/trj_dev.PNG)
 
 ```c++
 // START TASK 2 CODE HERE
@@ -94,7 +94,7 @@ return ?;
 
 With the PID-Controller done, we can start implementing the actual control loop. We will start with an easy example which implements a longitudinal velocity controller. Therefore, open the [TrajectoryCtrl.cpp at Line 325](https://github.com/ika-rwth-aachen/acdc/blob/main/catkin_workspace/src/workshops/section_4/trajectory_ctrl/src/TrajectoryCtrl.cpp#L325) and fill in the gaps. Use the shown illustration as a hint for the implementation.
 
-![lon_ctr](../uploads/section_4/lon_ctr.PNG)
+![lon_ctr](uploads/section_4/lon_ctr.PNG)
 
 ```c++
 // START TASK 4 CODE HERE
@@ -119,7 +119,7 @@ double a_fb_v = ?;
 
 Now that the basic implementation of the PID controller is done, we can start with implementing the cascaded lateral feedback-controller. Open the [TrajectoryCtrl.cpp at Line 242](https://github.com/ika-rwth-aachen/acdc/blob/main/catkin_workspace/src/workshops/section_4/trajectory_ctrl/src/TrajectoryCtrl.cpp#L242) and fill in the gaps. Use the following illustration as a hint for the implementation.
 
-![lat_ctr](../uploads/section_4/lat_ctr.PNG)
+![lat_ctr](uploads/section_4/lat_ctr.PNG)
 
 ```c++
 // START TASK 5 CODE HERE
@@ -180,7 +180,7 @@ rosbag play vehicle_guidance.bag
 
 The overall result should look like this:
 
-![solution](../uploads/section_4/sol_control.gif)
+![solution](uploads/section_4/sol_control.gif)
 
 As you can see, the vehicle follows the given trajectory significantly better than using only the result of the previous workshop.
 

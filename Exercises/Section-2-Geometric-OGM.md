@@ -58,13 +58,13 @@ roslaunch pointcloud_ogm GeometricISM.launch
 
 Rviz will open and visualize lidar point clouds. The points in the **originally recorded point cloud** are colored by the intensity of the reflection. A second **obstacle point cloud** is colored in purple. You can (de-)activate the visualization of the point clouds by (un-)ticking them in the left menu.
 
-![rviz_points2](../uploads/d953b43d88344a12f70a2ba33ffd89e3/rviz_points2.png)
+![rviz_points2](uploads/d953b43d88344a12f70a2ba33ffd89e3/rviz_points2.png)
 
 ## Task 2: Separate obstacles from ground
 
 The recorded lidar point clouds are published as ROS messages of type [sensor_msgs/PointCloud2](http://docs.ros.org/en/noetic/api/sensor_msgs/html/msg/PointCloud2.html). Each message contains a set of points where each point is described by multiple fields. In our case each point has the fields `x`, `y` and `z` for the position as well as fields describing the `intensity` of reflection and number of the vertical sensor `ring` that detected the reflection.
 
-![rqt_points2_fields](../uploads/720d35a4c2c0544746a8605c2b9177a9/rqt_points2_fields.png)
+![rqt_points2_fields](uploads/720d35a4c2c0544746a8605c2b9177a9/rqt_points2_fields.png)
 
 At first step of the geometric algorithm, we have to **extract all ground points from the lidar point cloud**. For that, we can use the `PassThrough` filter that is [provided by the PointCloudLibrary](https://wiki.ros.org/pcl_ros/Tutorials/filters#PassThrough). It allows setting parameters to determine which points should be kept in the point cloud. The filter is already launched by the file `workshops/section_2/pointcloud_ogm/launch/GeometricISM.launch`:
 

@@ -76,7 +76,7 @@ roslaunch trajectory_planner vehicle_guidance_v2x.launch
 ```
 If everything works correctly, the visualization will look like this:
 
-![spat_empty](../uploads/connected_driving/spat_empty.png)
+![spat_empty](uploads/connected_driving/spat_empty.png)
 
 As you can see, the visualization has been extended with some markers for the MAPEM. The position of the traffic lights are shown by the circle markers, which are currently displayed in black, because you have not interpreted the SPaT message yet. The trajectory planner also still acts as in Section 4 and is not influenced by the traffic lights.
 
@@ -121,7 +121,7 @@ roslaunch trajectory_planner vehicle_guidance_v2x.launch
 
 If the implementation is successful, the visualization should show the same states for the four lanes and the opposite states for the two pedestrian directions as well as a timer with the time until the next signal change. For example like this:
 
-![spat_filled](../uploads/connected_driving/spat_filled.png)
+![spat_filled](uploads/connected_driving/spat_filled.png)
 
 
 
@@ -222,14 +222,14 @@ roslaunch trajectory_planner vehicle_guidance_v2x.launch
 
 The trajectory planner should now react correctly to the traffic lights! The visualization will look something like this:
 
-![trajectory_planner_v2x](../uploads/connected_driving/tp_spat_map.gif)
+![trajectory_planner_v2x](uploads/connected_driving/tp_spat_map.gif)
 
 If you notice incorrect behavior of the trajectory planner, feel free to adjust the weights of the cost terms and see how the behavior changes. This will let you change the parameterization during the simulation:
 ```bash
 rosrun rqt_reconfigure rqt_reconfigure
 ```
 
-![dyn_reconfigure](../uploads/connected_driving/sec6_dyn_reconfi.png)
+![dyn_reconfigure](uploads/connected_driving/sec6_dyn_reconfi.png)
 
 
 ## Task 4: Visualize other vehicles via Cooperative Awareness Messages (CAM)
@@ -248,7 +248,7 @@ If this is the case, these messages must now be interpreted. For this you have t
 
 Note: The velocity is only given absolutely in the CAM, but must be split into x and y direction for our object definition. Use trigonometric functions for this. The following picture will help you.
 
-![task4_velocity](../uploads/connected_driving/task4_velocity.png)
+![task4_velocity](uploads/connected_driving/task4_velocity.png)
 
 ```c++
 // ### START CODE HERE
@@ -270,7 +270,7 @@ Note: The CAMs are only visualized, the trajectory planner does not react to the
 
 Your visualization could look like this, for example:
 
-![tp_with_cam](../uploads/connected_driving/tp_with_cam.gif)
+![tp_with_cam](uploads/connected_driving/tp_with_cam.gif)
 
 
 ## Wrap-up

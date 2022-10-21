@@ -76,7 +76,7 @@ This first command opens a preconfigured RViz window showing the visualization o
 
 You should see the following in the RViz window with a similar output:
 
-![detections_rviz](../uploads/section_3/detections_rviz.gif)
+![detections_rviz](uploads/section_3/detections_rviz.gif)
 
 
 ## Introduction to the Eigen library
@@ -127,7 +127,7 @@ rosbag play -l ~/ws/bag/acdc_fusion_guidance_noise.bag
 ```
 You sould see that the code outputs "shooting" objects every five seconds, which disappear after one second.
 
-![unfinished_fusion_rviz](../uploads/section_3/unfinished_fusion_rviz.gif)
+![unfinished_fusion_rviz](uploads/section_3/unfinished_fusion_rviz.gif)
 
 
 ## Task 1: Implement Object Prediction 
@@ -162,7 +162,7 @@ Predict the latest global objects to the time stamp of the measured objects. In 
 
 After successfully implementing the prediction code you should see the following output. Don't forget to rebuild the workspace with `catkin build` beforehand! The fused objects are now predicted but not updated yet. You can see that the prediction derives from the reality as the fused objects slowly move away from the detected objects.
 
-![task_1_fusion_rviz](../uploads/section_3/task_1_fusion_rviz.gif)
+![task_1_fusion_rviz](uploads/section_3/task_1_fusion_rviz.gif)
 
 ## Advanced: Introspection in RViz
 
@@ -176,4 +176,4 @@ You can see object properties in RViz like this:
   * Click into an empty location to unselect all objects.
   * Hit <kbd>S</kbd> again.
 
-![](../uploads/2b2032ebd34cee8359ae87c0bc0d35f9/selection_screenshot.png)
+![](uploads/2b2032ebd34cee8359ae87c0bc0d35f9/selection_screenshot.png)

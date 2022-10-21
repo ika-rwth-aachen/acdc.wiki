@@ -1,4 +1,4 @@
-![image_segmentation](../uploads/425e84da4d42d1c19e90e80c9d1fb8b1/image_segmentation.png)
+![image_segmentation](uploads/425e84da4d42d1c19e90e80c9d1fb8b1/image_segmentation.png)
 #### Perform Deep Learning based semantic image segmentation applied on camera images
 
 In this workshop, we will perform __semantic image segmentation__ on raw camera data using a deep learning model. In particular, we will take a recording from our test vehicle which is equipped with a on board camera and we will apply the segmentation model on the sensor data stream.
@@ -231,11 +231,11 @@ roslaunch image_segmentation_py start_all.launch
 ```
 
 The `image_view` node should show you directly the camera image as shown in this image:
-![image](../uploads/96116c6f4b59104e706cb4b425d7afad/image.png)
+![image](uploads/96116c6f4b59104e706cb4b425d7afad/image.png)
 
 However, the segmented image looks like this 
 
-![image](../uploads/6a552394d42276e58d491197bad6547d/image.png)
+![image](uploads/6a552394d42276e58d491197bad6547d/image.png)
 
 Something is wrong. We have apparently a bug in the code !!! Let's solve this problem.
 
@@ -324,7 +324,7 @@ __Hints__
 ### Expected output
 After fixing the function `segmentation_map_to_rgb()`, you will see that the inference node now will publish correct RGB encoded segmentations of the camera image. You will obtain segmented images as shown here: 
 
-![image](../uploads/f3f5b8942b8d2a32363ca9560bafdf14/image.png)
+![image](uploads/f3f5b8942b8d2a32363ca9560bafdf14/image.png)
 
 
 ## Wrap-up

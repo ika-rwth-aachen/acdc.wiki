@@ -1,4 +1,4 @@
-![header](../uploads/section_1/header_ros_setup.png)
+![header](uploads/section_1/header_ros_setup.png)
 
 
 Welcome to our first exercise for our [ROS](https://ros.org)  tasks that you will execute locally on your computer. We hope that you have already [setup your OS](https://github.com/ika-rwth-aachen/acdc/wiki/Setup-OS) and [set up your coding environment](https://github.com/ika-rwth-aachen/acdc/wiki/Setup-ROS-Coding-Environment). In our first exercise you will get more hands on practice with ROS, a popular software framework for robots and automated vehicles.
@@ -42,7 +42,7 @@ ${REPOSITORY}/docker$ ./run.sh
 ```
 in the first terminal. This will start an instance of the docker environment. Then repeat the `./run.sh` command in a second terminal to connect to a terminal inside the running container. You should now have a setup as in the following image.
 
-![](../uploads/section_1/two_terminals.png)
+![](uploads/section_1/two_terminals.png)
 
 The left terminal was used to start the container and the right terminal starts the bash terminal inside the container and can be used to execute commands. If you want you can create more terminals by opening up a another terminal and running `./run.sh` again. This might become handy later if you want to open up other ROS tools like [RVIZ](https://wiki.ros.org/rviz) while running a node in a different terminal. 
 
@@ -56,7 +56,7 @@ Everything should compile successfully except some warnings. This may take a whi
 
 A successful build process creates the following directories inside your catkin workspace:
 
-![after_build](../uploads/45f0e6ce6d0ca0bb2bc321fb0d023b6b/after_build.png)
+![after_build](uploads/45f0e6ce6d0ca0bb2bc321fb0d023b6b/after_build.png)
 
 *  `src` is unchanged and contains the source code of your packages 
 *  `devel` contains the finished libraries and executable tools, as well as the important `setup.bash` script.
@@ -92,7 +92,7 @@ roslaunch racing racing_controller.launch
 ```
 If you see a racing cart driving through a circuit, you have installed all software and built our source code with success.
 
-![ExampleVideo](../uploads/section_1/rviz.gif)
+![ExampleVideo](uploads/section_1/rviz.gif)
 
 Note that you can stop the execution of a program in a terminal with the command <kbd>Ctrl</kbd>+<kbd>C</kbd>. If you execute <kbd>Ctrl</kbd>+<kbd>C</kbd> in the initial terminal where you started the container, then the whole container will shut down and all other terminals or running processes will terminate.
 
@@ -122,7 +122,7 @@ echo "export LIBGL_ALWAYS_SOFTWARE=1" >> ~/.bashrc
 ## Compilation fails with libGl.so error
 If you receive an error similar to the terminal output below. This is may due to a misplaced file in a NVIDIA display driver. If you are running an NVIDIA graphics card this requires you to link the misplaced file manually.
 
-![Screenshot_libGl_error](../uploads/290263a41f2905e28dab25e71e726c1e/Screenshot_libGl_error.png)
+![Screenshot_libGl_error](uploads/290263a41f2905e28dab25e71e726c1e/Screenshot_libGl_error.png)
 
 Creating the needed softlink is possible by executing the following two commands. The first will delete any existing link and the second will create a new one.
 

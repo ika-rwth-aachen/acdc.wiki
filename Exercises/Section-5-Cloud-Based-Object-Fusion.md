@@ -79,7 +79,7 @@ roslaunch mqtt_launchpack ${YourLaunchFile}.launch # make sure you have included
 
 If everything was done correctly, the node should have started with the information `Connected to broker at 'tcp://test.mosquitto.org:1883'`. Afterwards you can check with `rqt` if the messages arrive on the ROS topics you have chosen. This should look like this:
 
-![object_lists_rqt](../uploads/connected_driving/rqt_object_list.png)
+![object_lists_rqt](uploads/connected_driving/rqt_object_list.png)
 
 On each of the topics you have chosen you should receive an object list with six objects.
 
@@ -95,7 +95,7 @@ You can do this either directly in RVIZ on the left panel, or you edit the RVIZ 
 
 If everything was done correctly, the visualization should look like this:
 
-![cloud_processing_rviz](../uploads/connected_driving/cloud_processing_rviz.gif)
+![cloud_processing_rviz](uploads/connected_driving/cloud_processing_rviz.gif)
 
 
 ## Task 3: Fuse the object lists with the object fusion nodes from Section 3
@@ -128,7 +128,7 @@ roslaunch object_fusion_wrapper fusion.launch
 ```
 and add the fused object list to the RVIZ Configuration as you did with the other two object lists (change `/TopicFusion` to the chosen output topic of the object fusion). The visualization should look like this (the fused object list will be displayed in green):
 
-![cloud_processing_fusion_rviz](../uploads/connected_driving/cloud_processing_fusion_rviz.gif)
+![cloud_processing_fusion_rviz](uploads/connected_driving/cloud_processing_fusion_rviz.gif)
 
 You can also stop displaying the individual object lists by unchecking their checkboxes.
 

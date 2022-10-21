@@ -1,4 +1,4 @@
-![header](../uploads/section_1/header_ros_gui_tools.png)
+![header](uploads/section_1/header_ros_gui_tools.png)
 
 In the last exercise you learned about the basic and fundamental terminal commands for working with ROS. Lucky the ROS community does not solely rely on terminal commands, but also many graphical tools with an GUI exists which are helpful for debugging, visualization and development. This exercise focuses on the graphical user interface in ROS, namely **rqt** and **rviz**.
 
@@ -86,7 +86,7 @@ Start the [topic monitor](https://wiki.ros.org/rqt_topic) by selecting *Plugins 
 
 Do not close the previously opened Node Graph such that you can now arrange both plugins side by side. You can drag and drop, and dock / let float individual plugins to create your individual "Perspective" of rqt. 
 
-![image](../uploads/e4c017ae6829747f9fc23ccb9611b322/image.png)
+![image](uploads/e4c017ae6829747f9fc23ccb9611b322/image.png)
 
 This plugin provides similar information like `rostopic list`, `rostopic info` or `rostopic echo`. Depending on the situation and application, it can be more convenient to use the command line or the graphical version.
 
@@ -115,7 +115,7 @@ Start `rqt_console` by selecting *Plugins --> Logging --> Console*.
 
 After waiting for some seconds, you should see the regularly outputted log messages of the lap time measurement:
 
-![image](../uploads/4c91b69fdbf3c4fedc5546efb2e03af9/image.png)
+![image](uploads/4c91b69fdbf3c4fedc5546efb2e03af9/image.png)
 
 Now, shut down the vehicle controller node by hitting <kbd>Ctrl</kbd>+<kbd>C</kbd> in its terminal window and restart it with :arrow_up: + <kbd>Enter</kbd>. 
 
@@ -152,11 +152,11 @@ Plot **steering angle** signals: open a second instance of `rqt_plot` by again s
 *  `/vehicle/actuator_commands/angular/z`
 *  `/vehicle/wheel_sensors/angular/z`
 
-Hit the ![plot_adjust_symbol](../uploads/39aad5539c31b94ea4fc777a10b07d0f/plot_adjust_symbol.PNG) symbol to adjust your plot:
+Hit the ![plot_adjust_symbol](uploads/39aad5539c31b94ea4fc777a10b07d0f/plot_adjust_symbol.PNG) symbol to adjust your plot:
 *  **Axes** settings: You can make the *X-Axis --> Left* value about 10 smaller than the *X-Axis --> Right* value for getting a better overview over time.
 *  Under "*Curves*", add **Markers** to each plotted point by making their *Size* greater than the Line's *Width*.
 
-![image](../uploads/d13ca9397da7c4110471f865d62c17d5/image.png)
+![image](uploads/d13ca9397da7c4110471f865d62c17d5/image.png)
 
 
 #### Explain plots
@@ -180,7 +180,7 @@ If you only see an empty default view, you can open this project's rviz config f
 
 Activate the following *Panels --> {Tools, Displays, Views, Time}*.
 
-![rviz](../uploads/section_1/rviz.png)
+![rviz](uploads/section_1/rviz.png)
 
 
 ### Time

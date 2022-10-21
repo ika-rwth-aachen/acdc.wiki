@@ -12,7 +12,7 @@ roslaunch pointcloud_ogm DeepISM.launch
 
 Rviz will show the lidar point cloud. If you enable the checkbox next to "Grid Map (DeepISM)" you will also see an occupancy grid map, but **there is something wrong**.
 
-![rviz showing erroneous grid map](../uploads/573c98556da215e20a31bfc267bf06a5/rviz_deepISM.png)
+![rviz showing erroneous grid map](uploads/573c98556da215e20a31bfc267bf06a5/rviz_deepISM.png)
 
 Have a look at the code in `workshops/section_2/pointcloud_ogm/src/DeepISM.cpp`. The node performs the following steps:
 

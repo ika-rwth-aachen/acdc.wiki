@@ -1,4 +1,4 @@
-![header](../uploads/section_1/header_ros_application.png)
+![header](uploads/section_1/header_ros_application.png)
 
 Now we already learned some basic concepts about C++ and ROS and should be able to solve our first real automated driving challenge. Hence, we consider again the simple vehicle controller from the previous units and finally try to improve the laptimes of the race car in the simulation environment.
 
@@ -99,7 +99,7 @@ Furthermore, an **actuator model** is employed to take into account that the act
 
 We use the $\mathrm{tanh()}$ function to get a behavior from input to output that is similar to proportional, but limits the output for large input values:
 
-![Hyperbolic_Tangent.svg](../uploads/77d7808387eec80521818fad060a3f21/Hyperbolic_Tangent.svg)
+![Hyperbolic_Tangent.svg](uploads/77d7808387eec80521818fad060a3f21/Hyperbolic_Tangent.svg)
 
 Image source: [Wikipedia](https://de.wikipedia.org/wiki/Datei:Hyperbolic_Tangent.svg), from Geek3 ([CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/deed.en)) 
 
