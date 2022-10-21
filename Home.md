@@ -31,50 +31,50 @@ This programming lab provides students the possibility to develop and test an au
 *  **Individual questions** which are irrelevant to fellow students can be sent to <acdc@ika.rwth-aachen.de>
 
 ## FAQ
-Have a look at [this](FAQ.md) page which lists useful closed issues
+Have a look at [this](FAQ) page which lists useful closed issues
 
 ## Installations
-*  [Setup OS](Setup-OS.md)
-*  [Setup ROS Coding Environment](Setup-ROS-Coding-Environment.md)
-*  [Setup JupyterLab Coding Environment](Setup-JupyterLab-Coding-Environment.md)
+*  [Setup OS](Setup-OS)
+*  [Setup ROS Coding Environment](Setup-ROS-Coding-Environment)
+*  [Setup JupyterLab Coding Environment](Setup-JupyterLab-Coding-Environment)
 
 
 ## Additional pages
-*  [Useful tools and documentation](External-Documentation.md)
+*  [Useful tools and documentation](External-Documentation)
 
 
 # ACDC ROS Exercises
 
 ### Section 1: Introduction & Robot Operating System
-*  [Exercise - ROS Setup](Exercises/Section-1-ROS-Setup.md)
-*  [Exercise - ROS Foundations](Exercises/Section-1-ROS-Foundations.md)
-*  [Exercise - ROS GUI Tools](Exercises/Section-1-ROS-GUI-Tools.md)
-*  [Exercise - ROS Nodes in C++](Exercises/Section-1-ROS-Nodes-in-C++.md)
-*  [Exercise - ROS Bags](Exercises/Section-1-ROS-Bags.md)
-*  [Exercise - ROS Application](Exercises/Section-1-ROS-Application.md)
-*  [Exercise - ROS Outlook](Exercises/Section-1-ROS2-Outlook.md)
-*  [Challenge - Lap Time](Challenges/Section-1-Lap-Time-Challenge.md)
+*  [Exercise - ROS Setup](Exercises/Section-1-ROS-Setup)
+*  [Exercise - ROS Foundations](Exercises/Section-1-ROS-Foundations)
+*  [Exercise - ROS GUI Tools](Exercises/Section-1-ROS-GUI-Tools)
+*  [Exercise - ROS Nodes in C++](Exercises/Section-1-ROS-Nodes-in-C++)
+*  [Exercise - ROS Bags](Exercises/Section-1-ROS-Bags)
+*  [Exercise - ROS Application](Exercises/Section-1-ROS-Application)
+*  [Exercise - ROS Outlook](Exercises/Section-1-ROS2-Outlook)
+*  [Challenge - Lap Time](Challenges/Section-1-Lap-Time-Challenge)
 
 ### Section 2: Sensor Data Processing 
-*  [Exercise - Semantic Image Segmentation](Exercises/Section-2-Semantic-Image-Segmentation.md)
-*  [Exercise - Point Cloud Segmentation](Exercises/Section-2-Semantic-Point-Cloud-Segmentation.md)
-*  [Exercise - Object Detection](Exercises/Section-2-Object-Detection.md)
-*  [Exercise - Geometric Point Cloud Occupancy Grid Mapping](Exercises/Section-2-Geometric-OGM.md)
-*  [Exercise - Deep Learning-based Point Cloud Occupancy Grid Mapping](Exercises/Section-2-Deep-OGM.md)
-*  [Exercise - Camera-based Semantic Grid Mapping](Exercises/Section-2-Camera-based-Semantic-Grid-Mapping.md)
+*  [Exercise - Semantic Image Segmentation](Exercises/Section-2-Semantic-Image-Segmentation)
+*  [Exercise - Point Cloud Segmentation](Exercises/Section-2-Semantic-Point-Cloud-Segmentation)
+*  [Exercise - Object Detection](Exercises/Section-2-Object-Detection)
+*  [Exercise - Geometric Point Cloud Occupancy Grid Mapping](Exercises/Section-2-Geometric-OGM)
+*  [Exercise - Deep Learning-based Point Cloud Occupancy Grid Mapping](Exercises/Section-2-Deep-OGM)
+*  [Exercise - Camera-based Semantic Grid Mapping](Exercises/Section-2-Camera-based-Semantic-Grid-Mapping)
 
 ### Section 3: Object Fusion and Tracking
-*  [Exercise - Object Prediction](Exercises/Section-3-Object-Prediction.md)
-*  [Exercise - Object Association](Exercises/Section-3-Object-Association.md)
-*  [Exercise - Object Fusion](Exercises/Section-3-Object-Fusion.md)
+*  [Exercise - Object Prediction](Exercises/Section-3-Object-Prediction)
+*  [Exercise - Object Association](Exercises/Section-3-Object-Association)
+*  [Exercise - Object Fusion](Exercises/Section-3-Object-Fusion)
 
 ### Section 4: Vehicle Guidance
-*  [Exercise - Trajectory Planning](Exercises/Section-4-Trajectory-Planning.md)
-*  [Exercise - Trajectory Control](Exercises/Section-4-Trajectory-Control.md)
+*  [Exercise - Trajectory Planning](Exercises/Section-4-Trajectory-Planning)
+*  [Exercise - Trajectory Control](Exercises/Section-4-Trajectory-Control)
 
 ### Section 5: Connected Driving
-*  [Exercise - Cloud-based Object Fusion](Exercises/Section-5-Cloud-Based-Object-Fusion.md)
-*  [Exercise - SPaT Processing](Exercises/Section-5-SPaT-Processing.md)
+*  [Exercise - Cloud-based Object Fusion](Exercises/Section-5-Cloud-Based-Object-Fusion)
+*  [Exercise - SPaT Processing](Exercises/Section-5-SPaT-Processing)
 
 
 
