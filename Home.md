@@ -1,1 +1,148 @@
-Welcome to the acdc wiki!
+![](uploads/assets/header_image.png)
+
+# Automated and Connected Driving Challenges - Wiki
+
+This programming lab provides students the possibility to develop and test an automated driving function step by step. The lab provides insights into the prototypical development of an automated vehicle. The software modules are implemented in the so-called **Robot Operating System (ROS)**. Students learn how automated vehicles process sensor data, how they compute an environment model and how they plan and follow trajectories.
+
+## Contents
+<!-- MarkdownTOC autolink="true" -->
+
+- [Communication](#communication)
+- [FAQ](#faq)
+- [Installations](#installations)
+- [Additional pages](#additional-pages)
+- [ACDC ROS Exercises](#acdc-ros-exercises)
+	- [Section 1: Introduction & Robot Operating System](#section-1-introduction--robot-operating-system)
+	- [Section 2: Sensor Data Processing](#section-2-sensor-data-processing)
+	- [Section 3: Object Fusion and Tracking](#section-3-object-fusion-and-tracking)
+	- [Section 4: Vehicle Guidance](#section-4-vehicle-guidance)
+	- [Section 5: Connected Driving](#section-5-connected-driving)
+- [References](#references)
+
+<!-- /MarkdownTOC -->
+
+
+
+## Communication
+*  **Technical questions** should be posted as an [Issue](https://github.com/ika-rwth-aachen/acdc/issues)
+    * Please use the provided labels if they match
+*  **Theoretical questions** should be posted in the edX discussions
+*  **Organizational questions** should be posted in the __TODO__
+*  **Individual questions** which are irrelevant to fellow students can be sent to <acdc@ika.rwth-aachen.de>
+
+## FAQ
+Have a look at [this](FAQ.md) page which lists useful closed issues
+
+## Installations
+*  [Setup OS](Setup-OS.md)
+*  [Setup ROS Coding Environment](Setup-ROS-Coding-Environment.md)
+*  [Setup JupyterLab Coding Environment](Setup-JupyterLab-Coding-Environment.md)
+
+
+## Additional pages
+*  [Useful tools and documentation](External-Documentation.md)
+
+
+# ACDC ROS Exercises
+
+### Section 1: Introduction & Robot Operating System
+*  [Exercise - ROS Setup](Exercises/Section-1-ROS-Setup.md)
+*  [Exercise - ROS Foundations](Exercises/Section-1-ROS-Foundations.md)
+*  [Exercise - ROS GUI Tools](Exercises/Section-1-ROS-GUI-Tools.md)
+*  [Exercise - ROS Nodes in C++](Exercises/Section-1-ROS-Nodes-in-C++.md)
+*  [Exercise - ROS Bags](Exercises/Section-1-ROS-Bags.md)
+*  [Exercise - ROS Application](Exercises/Section-1-ROS-Application.md)
+*  [Exercise - ROS Outlook](Exercises/Section-1-ROS2-Outlook.md)
+*  [Challenge - Lap Time](Challenges/Section-1-Lap-Time-Challenge.md)
+
+### Section 2: Sensor Data Processing 
+*  [Exercise - Semantic Image Segmentation](Exercises/Section-2-Semantic-Image-Segmentation.md)
+*  [Exercise - Point Cloud Segmentation](Exercises/Section-2-Semantic-Point-Cloud-Segmentation.md)
+*  [Exercise - Object Detection](Exercises/Section-2-Object-Detection.md)
+*  [Exercise - Geometric Point Cloud Occupancy Grid Mapping](Exercises/Section-2-Geometric-OGM.md)
+*  [Exercise - Deep Learning-based Point Cloud Occupancy Grid Mapping](Exercises/Section-2-Deep-OGM.md)
+*  [Exercise - Camera-based Semantic Grid Mapping](Exercises/Section-2-Camera-based-Semantic-Grid-Mapping.md)
+
+### Section 3: Object Fusion and Tracking
+*  [Exercise - Object Prediction](Exercises/Section-3-Object-Prediction.md)
+*  [Exercise - Object Association](Exercises/Section-3-Object-Association.md)
+*  [Exercise - Object Fusion](Exercises/Section-3-Object-Fusion.md)
+
+### Section 4: Vehicle Guidance
+*  [Exercise - Trajectory Planning](Exercises/Section-4-Trajectory-Planning.md)
+*  [Exercise - Trajectory Control](Exercises/Section-4-Trajectory-Control.md)
+
+### Section 5: Connected Driving
+*  [Exercise - Cloud-based Object Fusion](Exercises/Section-5-Cloud-Based-Object-Fusion.md)
+*  [Exercise - SPaT Processing](Exercises/Section-5-SPaT-Processing.md)
+
+
+
+## References
+Used software packages in the `acdc` repository and their license
+
+*  [BLASFEO - BLAS For Embedded Optimization](https://github.com/giaf/blasfeo)
+    ```
+    BLASFEO -- BLAS For Embedded Optimization.
+    Copyright (C) 2019 by Gianluca Frison.
+    Developed at IMTEK (University of Freiburg) under the supervision of Moritz Diehl.
+    All rights reserved.
+
+    The 2-Clause BSD License
+    ```
+
+*  [High-performance interior-point-method QP solvers](https://github.com/giaf/hpipm)
+    ```
+    HPIPM -- High-Performance Interior Point Method.
+    Copyright (C) 2019 by Gianluca Frison.
+    Developed at IMTEK (University of Freiburg) under the supervision of Moritz Diehl.
+    All rights reserved.
+
+    The 2-Clause BSD License
+    ```
+
+*  [CppAD: A Package for Differentiation of C++ Algorithms](https://github.com/coin-or/CppAD)
+    ```
+    CppAD: C++ Algorithmic Differentiation: Copyright (C) 2003-18 Bradley M. Bell
+
+    CppAD is distributed under the terms of the Eclipse Public License Version 2.0.
+
+    This Source Code may also be made available under the following
+    Secondary License when the conditions for such availability set forth
+    in the Eclipse Public License, Version 2.0 are satisfied:
+    GNU General Public License, Version 2.0 or later.
+    ```
+
+*  [CppADCodeGen](https://github.com/joaoleal/CppADCodeGen.git)
+    ```
+    CppADCodeGen: C++ Algorithmic Differentiation with Source Code Generation:
+      Copyright (C) 2018 Joao Leal
+      Copyright (C) 2012 Ciengis
+
+    CppADCodeGen is distributed under multiple licenses:
+
+     - Eclipse Public License Version 1.0 (EPL1), and
+     - GNU General Public License Version 3 (GPL3).
+
+    EPL1 terms and conditions can be found in the file epl-v10.txt, while
+    terms and conditions for the GPL3 can be found in the file gpl3.txt.
+    ```
+    
+*  [Flatland](https://github.com/avidbots/flatland)
+    ```
+    BSD 3-Clause License
+    Copyright (c) 2017, Avidbots Corp.
+    All rights reserved.
+    
+    Flatland uses a number of open source libraries that it includes in its source tree:
+
+        ThreadPool Copyright (c) 2012 Jakob Progsch, Václav Zeman (zlib license)
+        Tweeny Copyright (c) 2016 Leonardo Guilherme de Freitas (MIT license)
+        Box2d Copyright (c) 2006-2017 Erin Catto http://www.box2d.org (zlib license)
+    ``` 
+        
+*  [ROS](https://www.ros.org/)
+    ```
+    BSD 3-Clause License
+    All rights reserved.
+    ``` 
