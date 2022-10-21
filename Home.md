@@ -12,23 +12,20 @@ This programming lab provides students the possibility to develop and test an au
 - [Installations](#installations)
 - [Additional pages](#additional-pages)
 - [ACDC ROS Exercises](#acdc-ros-exercises)
-	- [Section 1: Introduction & Robot Operating System](#section-1-introduction--robot-operating-system)
-	- [Section 2: Sensor Data Processing](#section-2-sensor-data-processing)
-	- [Section 3: Object Fusion and Tracking](#section-3-object-fusion-and-tracking)
-	- [Section 4: Vehicle Guidance](#section-4-vehicle-guidance)
-	- [Section 5: Connected Driving](#section-5-connected-driving)
+    - [Section 1: Introduction & Robot Operating System](#section-1-introduction--robot-operating-system)
+    - [Section 2: Sensor Data Processing](#section-2-sensor-data-processing)
+    - [Section 3: Object Fusion and Tracking](#section-3-object-fusion-and-tracking)
+    - [Section 4: Vehicle Guidance](#section-4-vehicle-guidance)
+    - [Section 5: Connected Driving](#section-5-connected-driving)
 - [References](#references)
 
 <!-- /MarkdownTOC -->
 
 
-
 ## Communication
 *  **Technical questions** should be posted as an [Issue](https://github.com/ika-rwth-aachen/acdc/issues)
-    * Please use the provided labels if they match
-*  **Theoretical questions** should be posted in the edX discussions
-*  **Organizational questions** should be posted in the __TODO__
-*  **Individual questions** which are irrelevant to fellow students can be sent to <acdc@ika.rwth-aachen.de>
+*  **Theoretical questions** should be posted in the edX discussions directly below the respective unit
+
 
 ## FAQ
 Have a look at [this](https://github.com/ika-rwth-aachen/acdc/wiki/FAQ) page which is collection of common questions.
