@@ -1,4 +1,3 @@
-# FAQ
 Questions and answers will be added in the course of this MOOC.
 
 
