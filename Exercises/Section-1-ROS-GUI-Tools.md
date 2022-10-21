@@ -54,7 +54,7 @@ There is a [long list of available rqt plugins](https://wiki.ros.org/rqt/Plugins
 
 Access the plugins from the GUI like in the following image:
 
-<img src="../uploads/1dc8fa14b83aa910494a608e83ada225/rqt_dropdown_menu_plugins.png"  width="" height="300">
+<img src="uploads/1dc8fa14b83aa910494a608e83ada225/rqt_dropdown_menu_plugins.png"  width="" height="300">
 
 
 ### RQT Node Graph
@@ -62,7 +62,7 @@ Start `rqt_graph` by selecting *Plugins --> Introspection --> Node Graph*.
 
 [rqt_graph](https://wiki.ros.org/rqt_graph) shows how the active ROS nodes are networked through the topics they publish and subscribe to. You can find similar information here like when using the `rosnode list` or `rosnode info` commands.
 
-<img src="../uploads/64fc08dbf8dde6989dbb482cff255711/image.png"  width="" height="300">
+<img src="uploads/64fc08dbf8dde6989dbb482cff255711/image.png"  width="" height="300">
 
 The graph's vertices are ROS nodes and its edges are their associated topics. Here, you can directly see the flow of information in our project: 
 *  The simulation node, `/flatland_server`, simulates the vehicle's sensor measurements and publishes them to the topic `/vehicle/lidar_measurements`.
@@ -74,7 +74,7 @@ By hovering over a certain graph element, its linked elements are colored for cl
 
 If you don't know the functionality of certain GUI elements, you can let the cursor hover over it and hopefully, a tooltip will help you:
 
-<img src="../uploads/3b21870683ab4385d0416a705e4591a2/ToolTip.png"  width="800" height="">
+<img src="uploads/3b21870683ab4385d0416a705e4591a2/ToolTip.png"  width="800" height="">
 
 Enter e.g. `/vehicle_controller` in the namespace filter to see the effect. 
 
@@ -128,7 +128,7 @@ You can therefore **highlight** this message by:
 *  Click Button *"Fit Columns"* for better spacing 
 *  By removing the checkmark, all messages will be highlighted again
 
-<img src="../uploads/99c69a02e87fa2a5f226dac225c79ffd/image.png"  width="800" height="">
+<img src="uploads/99c69a02e87fa2a5f226dac225c79ffd/image.png"  width="800" height="">
 
 Furthermore, you can also **exclude** messages based on certain criteria.
 
@@ -190,7 +190,7 @@ Activate the following *Panels --> {Tools, Displays, Views, Time}*.
 ### Displays
 (on the left) Set the options for how your data should appear in the 3D plot here. A display usually gets its data from a topic, which can be specified in its properties, like e.g. for the "Laserscanner" display:
 
-<img src="../uploads/7e9650f1dff96494bf3f91301255987b/laserscanner_topic_rviz.png"  width="" height="75">
+<img src="uploads/7e9650f1dff96494bf3f91301255987b/laserscanner_topic_rviz.png"  width="" height="75">
 
 You can *Add* new displays and structure them in groups and sub-groups, like done in the "References" or "Sensor" groups.
 
@@ -209,7 +209,7 @@ RViz supports <kbd>Ctrl</kbd>+<kbd>S</kbd> to save your rviz config for reuse at
 
 ## Task 1
 In this task you get to know RViz in more detail. Manually create a new RViz config that looks as similar as possible to the screenshot below. 
-<img src="../uploads/section_1/rviz_lidar.png"  width="" height="400">
+<img src="uploads/section_1/rviz_lidar.png"  width="" height="400">
 
 Hints:
 * Use `Add` -> `By Topic` to add new visuals
