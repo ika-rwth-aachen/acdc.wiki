@@ -1,21 +1,37 @@
 # FAQ
+Questions and answers will be added in the course of this MOOC.
 
 
-## Technical problems
+## Technical Problems
 
-* #2 Native Ubuntu with nvidia drivers
+* Currently no questions avaiable
 
-## Section 3 - Object Fusion
 
-* #19 Different ways of computing the `R` matrix
-* #20 `+` Operator problem for computing innovation covariance
 
-## Section 4 - Motion Planning
+## Section 1 - Introduction & Tools
 
-* #27 Constant wheelbase in calculation of lateral jerk
-* #33 How to select system state and control variables
+* Currently no questions avaiable
 
-## Section 4 - Trajectory Control
 
-* #28 Computation of deviations for feed-back controllers
-* #29 Unexpected vehicle behaviour when following a dynamic object which slows down to standstill
+
+## Section 2 - Sensor Data Processing
+
+* Currently no questions avaiable
+
+
+
+## Section 3 - Object Fusion and Tracking
+
+* Currently no questions avaiable
+
+
+
+## Section 4 - Vehicle Guidance
+
+* Currently no questions avaiable
+
+
+
+## Section 5 - Connected Driving
+
+* Currently no questions avaiable
