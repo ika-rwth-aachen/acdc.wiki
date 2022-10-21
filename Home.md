@@ -31,12 +31,12 @@ This programming lab provides students the possibility to develop and test an au
 *  **Individual questions** which are irrelevant to fellow students can be sent to <acdc@ika.rwth-aachen.de>
 
 ## FAQ
-Have a look at [this](FAQ) page which lists useful closed issues
+Have a look at [this](https://github.com/ika-rwth-aachen/acdc/wiki/FAQ) page which lists useful closed issues
 
 ## Installations
-*  [Setup OS](Setup-OS)
-*  [Setup ROS Coding Environment](Setup-ROS-Coding-Environment)
-*  [Setup JupyterLab Coding Environment](Setup-JupyterLab-Coding-Environment)
+*  [Setup OS](https://github.com/ika-rwth-aachen/acdc/wiki/Setup-OS)
+*  [Setup ROS Coding Environment](https://github.com/ika-rwth-aachen/acdc/wiki/Setup-ROS-Coding-Environment)
+*  [Setup JupyterLab Coding Environment](https://github.com/ika-rwth-aachen/acdc/wiki/Setup-JupyterLab-Coding-Environment)
 
 
 ## Additional pages
@@ -47,34 +47,34 @@ Have a look at [this](FAQ) page which lists useful closed issues
 
 ### Section 1: Introduction & Robot Operating System
 *  [Exercise - ROS Setup](https://github.com/ika-rwth-aachen/acdc/wiki/Section-1-ROS-Setup)
-*  [Exercise - ROS Foundations](Exercises/Section-1-ROS-Foundations)
-*  [Exercise - ROS GUI Tools](Exercises/Section-1-ROS-GUI-Tools)
-*  [Exercise - ROS Nodes in C++](Exercises/Section-1-ROS-Nodes-in-C++)
-*  [Exercise - ROS Bags](Exercises/Section-1-ROS-Bags)
-*  [Exercise - ROS Application](Exercises/Section-1-ROS-Application)
-*  [Exercise - ROS Outlook](Exercises/Section-1-ROS2-Outlook)
+*  [Exercise - ROS Foundations](https://github.com/ika-rwth-aachen/acdc/wiki/Section-1-ROS-Foundations)
+*  [Exercise - ROS GUI Tools](https://github.com/ika-rwth-aachen/acdc/wiki/Section-1-ROS-GUI-Tools)
+*  [Exercise - ROS Nodes in C++](https://github.com/ika-rwth-aachen/acdc/wiki/Section-1-ROS-Nodes-in-C++)
+*  [Exercise - ROS Bags](https://github.com/ika-rwth-aachen/acdc/wiki/Section-1-ROS-Bags)
+*  [Exercise - ROS Application](https://github.com/ika-rwth-aachen/acdc/wiki/Section-1-ROS-Application)
+*  [Exercise - ROS Outlook](https://github.com/ika-rwth-aachen/acdc/wiki/Section-1-ROS2-Outlook)
 *  [Challenge - Lap Time](Challenges/Section-1-Lap-Time-Challenge)
 
 ### Section 2: Sensor Data Processing 
-*  [Exercise - Semantic Image Segmentation](Exercises/Section-2-Semantic-Image-Segmentation)
-*  [Exercise - Point Cloud Segmentation](Exercises/Section-2-Semantic-Point-Cloud-Segmentation)
-*  [Exercise - Object Detection](Exercises/Section-2-Object-Detection)
-*  [Exercise - Geometric Point Cloud Occupancy Grid Mapping](Exercises/Section-2-Geometric-OGM)
-*  [Exercise - Deep Learning-based Point Cloud Occupancy Grid Mapping](Exercises/Section-2-Deep-OGM)
-*  [Exercise - Camera-based Semantic Grid Mapping](Exercises/Section-2-Camera-based-Semantic-Grid-Mapping)
+*  [Exercise - Semantic Image Segmentation](https://github.com/ika-rwth-aachen/acdc/wiki/Section-2-Semantic-Image-Segmentation)
+*  [Exercise - Point Cloud Segmentation](https://github.com/ika-rwth-aachen/acdc/wiki/Section-2-Semantic-Point-Cloud-Segmentation)
+*  [Exercise - Object Detection](https://github.com/ika-rwth-aachen/acdc/wiki/Section-2-Object-Detection)
+*  [Exercise - Geometric Point Cloud Occupancy Grid Mapping](https://github.com/ika-rwth-aachen/acdc/wiki/Section-2-Geometric-OGM)
+*  [Exercise - Deep Learning-based Point Cloud Occupancy Grid Mapping](https://github.com/ika-rwth-aachen/acdc/wiki/Section-2-Deep-OGM)
+*  [Exercise - Camera-based Semantic Grid Mapping](https://github.com/ika-rwth-aachen/acdc/wiki/Section-2-Camera-based-Semantic-Grid-Mapping)
 
 ### Section 3: Object Fusion and Tracking
-*  [Exercise - Object Prediction](Exercises/Section-3-Object-Prediction)
-*  [Exercise - Object Association](Exercises/Section-3-Object-Association)
-*  [Exercise - Object Fusion](Exercises/Section-3-Object-Fusion)
+*  [Exercise - Object Prediction](https://github.com/ika-rwth-aachen/acdc/wiki/Section-3-Object-Prediction)
+*  [Exercise - Object Association](https://github.com/ika-rwth-aachen/acdc/wiki/Section-3-Object-Association)
+*  [Exercise - Object Fusion](https://github.com/ika-rwth-aachen/acdc/wiki/Section-3-Object-Fusion)
 
 ### Section 4: Vehicle Guidance
-*  [Exercise - Trajectory Planning](Exercises/Section-4-Trajectory-Planning)
-*  [Exercise - Trajectory Control](Exercises/Section-4-Trajectory-Control)
+*  [Exercise - Trajectory Planning](https://github.com/ika-rwth-aachen/acdc/wiki/Section-4-Trajectory-Planning)
+*  [Exercise - Trajectory Control](https://github.com/ika-rwth-aachen/acdc/wiki/Section-4-Trajectory-Control)
 
 ### Section 5: Connected Driving
-*  [Exercise - Cloud-based Object Fusion](Exercises/Section-5-Cloud-Based-Object-Fusion)
-*  [Exercise - SPaT Processing](Exercises/Section-5-SPaT-Processing)
+*  [Exercise - Cloud-based Object Fusion](https://github.com/ika-rwth-aachen/acdc/wiki/Section-5-Cloud-Based-Object-Fusion)
+*  [Exercise - SPaT Processing](https://github.com/ika-rwth-aachen/acdc/wiki/Section-5-SPaT-Processing)
 
 
 
