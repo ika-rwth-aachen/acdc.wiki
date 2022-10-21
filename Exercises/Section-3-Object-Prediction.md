@@ -18,11 +18,11 @@ Furthermore you will learn to...
 - [Introduction to the fusion code](#introduction-to-the-fusion-code)
 - [Task 1: Implement Object Prediction](#task-1-implement-object-prediction)
 - [Advanced: Introspection in RViz](#advanced-introspection-in-rviz)
-- [Task 2: Implement Object Association](Section-3-Object-Association.md#task-2-implement-object-association)
-- [Task 3: Implement Object Fusion](Section-3-Object-Fusion.md#task-3-implement-object-fusion)
-- [Bonus Task: Explore fusion parameters](Section-3-Object-Fusion.md#bonus-task-explore-fusion-parameters)
-- [Wrap-up](Section-3-Object-Fusion.md#wrap-up)
-- [References](Section-3-Object-Fusion.md#references)
+- [Task 2: Implement Object Association](https://github.com/ika-rwth-aachen/acdc/wiki/Section-3-Object-Association#task-2-implement-object-association)
+- [Task 3: Implement Object Fusion](https://github.com/ika-rwth-aachen/acdc/wiki/Section-3-Object-Fusion#task-3-implement-object-fusion)
+- [Bonus Task: Explore fusion parameters](https://github.com/ika-rwth-aachen/acdc/wiki/Section-3-Object-Fusion#bonus-task-explore-fusion-parameters)
+- [Wrap-up](https://github.com/ika-rwth-aachen/acdc/wiki/Section-3-Object-Fusion#wrap-up)
+- [References](https://github.com/ika-rwth-aachen/acdc/wiki/Section-3-Object-Fusion#references)
 
 
 
@@ -53,7 +53,7 @@ topics:      /ikaGPS                               59993 msgs    : definitions/I
              /sensors/vehicleCAN/ikaEgoMotion      29999 msgs    : definitions/IkaEgoMotion
 ```
 
-As you can see the file contains the two topics `/sensors/camera_front/ikaObjectList` and `/sensors/radar_front/ikaObjectList`. You already learnt about the definition of an `ikaObjectList` in [section 2](Section-2-Object-Detection.md).
+As you can see the file contains the two topics `/sensors/camera_front/ikaObjectList` and `/sensors/radar_front/ikaObjectList`. You already learnt about the definition of an `ikaObjectList` in [section 2](https://github.com/ika-rwth-aachen/acdc/wiki/Section-2-Object-Detection).
 
 Furthermore the ros bag contains the topics `/ikaGPS` and `/sensors/vehicleCAN/ikaEgoMotion` which are responsible for publishing the position of the ego vehicle.
 

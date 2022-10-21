@@ -38,7 +38,7 @@ The connected traffic light publishs its state and the corresponding intersectio
 You can take a closer look at all ROS message formats in this [folder](https://github.com/ika-rwth-aachen/acdc/tree/main/catkin_workspace/src/dependencies/definitions/msg).
 
 To receive the messages you have to use the **mqtt_client**, which you should know from the last subsection.
-Analogous to the [procedure](Section-5-Cloud-Based-Object-Fusion.md#task-1-configure-the-bridge-so-that-you-receive-the-two-object-lists) described there, you have to create a new configuration or extend your existing one accordingly. Use the following information for setting the parameters:
+Analogous to the [procedure](https://github.com/ika-rwth-aachen/acdc/wiki/Section-5-Cloud-Based-Object-Fusion#task-1-configure-the-bridge-so-that-you-receive-the-two-object-lists) described there, you have to create a new configuration or extend your existing one accordingly. Use the following information for setting the parameters:
 - the broker runs on a public server with this address `test.mosquitto.org`
 - you don't need any credentials to connect to the broker
 - you can subscribe to the messages on the following topics:

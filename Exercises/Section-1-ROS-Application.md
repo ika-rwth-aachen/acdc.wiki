@@ -45,7 +45,7 @@ roslaunch racing racing_controller.launch
 
 ## Lap time challenge
 
-Visit [Lap Time Challenge](../Challenges/Section-1-Lap-Time-Challenge.md) to submit your code and participate in the lap time challenge :red_car: :checkered_flag: :trophy:.
+Visit [Lap Time Challenge](https://github.com/ika-rwth-aachen/acdc/wiki/Section-1-Lap-Time-Challenge) to submit your code and participate in the lap time challenge :red_car: :checkered_flag: :trophy:.
 
 
 ## Background information

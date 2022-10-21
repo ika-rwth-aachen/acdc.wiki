@@ -1,7 +1,7 @@
 ![header](../uploads/section_1/header_ros_setup.png)
 
 
-Welcome to our first exercise for our [ROS](https://ros.org)  tasks that you will execute locally on your computer. We hope that you have already [setup your OS](../Setup-OS.md) and [set up your coding environment](../Setup-ROS-Coding-Environment.md). In our first exercise you will get more hands on practice with ROS, a popular software framework for robots and automated vehicles.
+Welcome to our first exercise for our [ROS](https://ros.org)  tasks that you will execute locally on your computer. We hope that you have already [setup your OS](https://github.com/ika-rwth-aachen/acdc/wiki/Setup-OS) and [set up your coding environment](https://github.com/ika-rwth-aachen/acdc/wiki/Setup-ROS-Coding-Environment). In our first exercise you will get more hands on practice with ROS, a popular software framework for robots and automated vehicles.
 
 In this first exercise you will learn how to
 * use the docker environment to *build* our ROS workspace

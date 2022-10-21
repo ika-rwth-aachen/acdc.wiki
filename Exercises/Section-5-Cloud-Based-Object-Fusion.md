@@ -30,7 +30,7 @@ Then let's start with the **Cloud-based object fusion**!
 ## Cloud-based Object Fusion
 The global goal of this first task is to fuse the object lists of two infrastructure sensors using the object fusion algorithm from Section 3. The two infrastructure sensors - Station A and Station B - are positioned at the intersection of Campus-Boulevard and Forckenbeckstraße.
 
-Both publish their detected objects in the form of an `ikaObjectList` (known from [Section 2](Section-2-Object-Detection.md#ika-ros-object-lists-definition)) via MQTT to a broker.
+Both publish their detected objects in the form of an `ikaObjectList` (known from [Section 2](https://github.com/ika-rwth-aachen/acdc/wiki/Section-2-Object-Detection#ika-ros-object-lists-definition)) via MQTT to a broker.
 
 To receive the messages from the infrastructure sensors and convert them into ROS messages we use the open-source ROS package [mqtt_client](https://github.com/ika-rwth-aachen/mqtt_client). This is installed already in your docker image as a ros-package and provides a functionality to bridge between ROS and MQTT in bidirectional.
 

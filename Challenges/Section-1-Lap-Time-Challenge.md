@@ -1,13 +1,13 @@
 ![header](../uploads/section_1/rviz_challenge.gif)
 
-The main practical task of this challenge is to implement your own vehicle controller as described [here](https://github.com/ika-rwth-aachen/acdc-wiki/blob/main/Exercises/Section-1-ROS-Application.md). We are making a challenge out of it where you can participate.
+The main practical task of this challenge is to implement your own vehicle controller as described [here](https://github.com/ika-rwth-aachen/acdc/wiki/Section-1-ROS-Application). We are making a challenge out of it where you can participate.
 
 In particular:
 - Implement an improved longitudinal control rule in computeTargetVelocity()
 - Implement an improved lateral control rule in computeTargetSteeringAngle()
 
 
-Try to achieve **at least one lap without major wall crashes**. Be creative and use any sort of scaling factors or mathematical functions that help you implement a fast and smooth vehicle behavior. You can also have a look to the [background information](../Exercises/Section-1-ROS-Application.md#background-information).
+Try to achieve **at least one lap without major wall crashes**. Be creative and use any sort of scaling factors or mathematical functions that help you implement a fast and smooth vehicle behavior. You can also have a look to the [background information](https://github.com/ika-rwth-aachen/acdc/wiki/Section-1-ROS-Application#background-information).
 
 :information_source: Do not forget to *save* your source files and *build* your source code in between making changes and trying them out:
 

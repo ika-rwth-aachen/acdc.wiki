@@ -1,6 +1,5 @@
-# Useful issues
+# FAQ
 
-This page will provide useful (closed) issues which deal with common problems.
 
 ## Technical problems
 

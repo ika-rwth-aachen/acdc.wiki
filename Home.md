@@ -31,7 +31,7 @@ This programming lab provides students the possibility to develop and test an au
 *  **Individual questions** which are irrelevant to fellow students can be sent to <acdc@ika.rwth-aachen.de>
 
 ## FAQ
-Have a look at [this](https://github.com/ika-rwth-aachen/acdc/wiki/FAQ) page which lists useful closed issues
+Have a look at [this](https://github.com/ika-rwth-aachen/acdc/wiki/FAQ) page which is collection of common questions.
 
 ## Installations
 *  [Setup OS](https://github.com/ika-rwth-aachen/acdc/wiki/Setup-OS)

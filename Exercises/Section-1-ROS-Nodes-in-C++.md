@@ -43,7 +43,7 @@ In this exercise you will learn
 ## Introduction to C++
 It is required to have a solid understanding of a high-level programming language in advance! If you have not used C++ itself before, you should still be able to *understand* the concepts. Actual programming is limited to small tasks, for which it should be enough to individually look up the C++ syntax. 
 
-The C++ links in [External Documentation](../External-Documentation.md) can help you understand the basic concepts of the language. It can be useful to check out C++ tutorials that assume knowledge of another language, like e.g. this [C++ tutorial for Python programmers](https://blue.cs.sonoma.edu/~tiawatts/UsefulStuff/C++ForPythonProgrammers.pdf).
+The C++ links in [External Documentation](https://github.com/ika-rwth-aachen/acdc/wiki/External-Documentation) can help you understand the basic concepts of the language. It can be useful to check out C++ tutorials that assume knowledge of another language, like e.g. this [C++ tutorial for Python programmers](https://blue.cs.sonoma.edu/~tiawatts/UsefulStuff/C++ForPythonProgrammers.pdf).
 
 The most important differences between C++ and many other languages are (incomplete list):
 *  There exist **pointer variables** that only contain the memory address of an actual variable or data structure. 
