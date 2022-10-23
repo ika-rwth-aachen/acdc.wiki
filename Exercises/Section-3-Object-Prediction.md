@@ -18,9 +18,9 @@ Furthermore you will learn to...
 - [Introduction to the fusion code](#introduction-to-the-fusion-code)
 - [Task 1: Implement Object Prediction](#task-1-implement-object-prediction)
 - [Advanced: Introspection in RViz](#advanced-introspection-in-rviz)
-- [Task 2: Implement Object Association](https://github.com/ika-rwth-aachen/acdc/wiki/Section-3-Object-Association#task-2-implement-object-association)
-- [Task 3: Implement Object Fusion](https://github.com/ika-rwth-aachen/acdc/wiki/Section-3-Object-Fusion#task-3-implement-object-fusion)
-- [Bonus Task: Explore fusion parameters](https://github.com/ika-rwth-aachen/acdc/wiki/Section-3-Object-Fusion#bonus-task-explore-fusion-parameters)
+- [Task 2: Implement Object Association](https://github.com/ika-rwth-aachen/acdc/wiki/Section-3-Object-Association)
+- [Task 3: Implement Object Fusion](https://github.com/ika-rwth-aachen/acdc/wiki/Section-3-Object-Fusion)
+- [Bonus Task: Explore fusion parameters](Section-3-Object-Fusion.md#bonus-task-explore-fusion-parameters)
 - [Wrap-up](https://github.com/ika-rwth-aachen/acdc/wiki/Section-3-Object-Fusion#wrap-up)
 - [References](https://github.com/ika-rwth-aachen/acdc/wiki/Section-3-Object-Fusion#references)
 
