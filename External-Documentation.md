@@ -33,9 +33,7 @@ If you want or need more information about the used software and tools, you can 
 
 ## Helpful developer tools
 Once you are familiar with the pre-installed basic tools, we recommend these advanced tools:
-*  [Gitkraken](https://www.gitkraken.com/), a GUI for Git independent of your file explorer 
-*  [Terminator](https://gnometerminator.blogspot.com/p/introduction.html), for using multiple terminals side by side in one window (install via `apt`)
-*  [Qt Creator with ROS plugin](https://ros-qtc-plugin.readthedocs.io/en/latest/index.html), an IDE which supports ROS and the catkin build system
-   * After installation, import the existing `catkin_workspace` [like this](https://ros-qtc-plugin.readthedocs.io/en/latest/_source/Import-ROS-Workspace.html).
-   * After importing the `catkin_workspace`, you can use the "Hammer" symbol in the bottom left corner instead of `catkin build`.
-   
+*  [Visual Studio Code](https://code.visualstudio.com/): Powerful IDE (integrated development environment) that runs on all important operating systems.
+   * [ROS Extension VSCode](https://marketplace.visualstudio.com/items?itemName=ms-iot.vscode-ros): This extension for VSCode provides support for ROS1 and ROS2
+*  [Gitkraken](https://www.gitkraken.com/): A GUI for Git independent of your file explorer 
+*  [Terminator](https://gnometerminator.blogspot.com/p/introduction.html): For using multiple terminals side by side in one window
