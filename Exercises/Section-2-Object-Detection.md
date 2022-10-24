@@ -1,4 +1,4 @@
-![header](uploads/section_2/object_detection/header_object_detection.png)
+![header](../uploads/section_2/object_detection/header_object_detection.png)
 
 In this assignment, we will focus on __3D object detection__ for raw LiDAR within ROS. In particular, we consider a recording from our test vehicle which is equipped with a [Velodyne VLP-32C](https://icave2.cse.buffalo.edu/resources/sensor-modeling/VLP32CManual.pdf) and apply a state-of-the art 3D object detection model to predict bounding boxes.
 
@@ -29,7 +29,7 @@ In this exercise you will learn
 
 ## Definitions
 
-The ika definitions for the ROS messages and other internal definitions are defined in the package [*definitions*](https://github.com/ika-rwth-aachen/acdc/blob/main/catkin_workspace/src/dependencies/definitions). The ROS message files are located in the subdirectory [definitions/msg](https://github.com/ika-rwth-aachen/acdc/blob/main/catkin_workspace/catkin_workspace/src/dependencies/definitions/msg) and all other internal definitions can be found in `~/ws/catkin_workspace/src/dependencies/definitions/include/definitions/utility`.
+The ika definitions for the ROS messages and other internal definitions are defined in the package [*definitions*](https://github.com/ika-rwth-aachen/acdc/blob/main/catkin_workspace/src/dependencies/definitions). The ROS message files are located in the subdirectory [definitions/msg](https://github.com/ika-rwth-aachen/acdc/tree/main/catkin_workspace/src/dependencies/definitions/msg) and all other internal definitions can be found in `~/ws/catkin_workspace/src/dependencies/definitions/include/definitions/utility`.
 
 ### ika ROS Object Definition 
 The files [IkaObject.msg](https://github.com/ika-rwth-aachen/acdc/blob/main/catkin_workspace/src/dependencies/definitions/msg/IkaObject.msg) and [object_definitions.h](https://github.com/ika-rwth-aachen/acdc/blob/main/catkin_workspace/src/dependencies/definitions/include/definitions/utility/object_definitions.h) define the properties of an **3D object**. By the term *object*, we refer to a surround traffic participant which can be assigned to a class (e.g. car, pedestrian, truck) and has an estimated state (e.g. position, velocity, orientation). The ika object definitions distinguish between several classes as shown in the following snipped (excerpt from [object_definitions.h](https://github.com/ika-rwth-aachen/acdc/blob/main/catkin_workspace/src/dependencies/definitions/include/definitions/utility/object_definitions.h#L96)
@@ -147,7 +147,7 @@ roslaunch lidar detection start_rosbag_play_rviz.launch
 ```
 
 The RViz window should pop up and you should see something like this
-![img](uploads/section_2/object_detection/rviz.png)
+![img](../uploads/section_2/object_detection/rviz.png)
 
 For a better visualization you may alter the display settings. Have a look on tab `PointCloud2`. Here you could increase `Size` to different values. Feel free to play with the settings such as `Style`, `Decay Time` or `Color Transformer`.
 
@@ -215,11 +215,11 @@ Now, the `lidar_detection` node should be running and the RVIZ window should hav
 ### Visualize Object List
 
 Click on *ADD* --> *By Topic* --> *Select `/lidar_detection/object_list/IkaObjectList`* --> *Ok*
-![rviz6](uploads/section_2/object_detection/rviz_select.png)
+![rviz6](../uploads/section_2/object_detection/rviz_select.png)
 
 Now, the detections should be visible and you should see something similar to this.
 
-![rviz9](uploads/section_2/object_detection/task.png)
+![rviz9](../uploads/section_2/object_detection/task.png)
 
 Unfortunately, there's something wrong. The bounding boxes do not fit the objects very well and all objects are classified as `UNKNOWN`, although we can clearly see vehicles and pedestrians in the point clouds. Let's fix this issue in the two upcoming tasks.
 
@@ -308,7 +308,7 @@ Note: You may also store the current RVIZ configuration with `File` -> `Save Con
 
 In case you correctly implemented the function, you can see that the detected objects are associated with the estimated classes.
 
-![rviz10](uploads/section_2/object_detection/result.png)
+![rviz10](../uploads/section_2/object_detection/result.png)
 
 **Note**: You will notice that due to the correct class assignment, much less false positive detections occur. This is because the correct score threshold can be applied which improves the overall performance a lot!
 
