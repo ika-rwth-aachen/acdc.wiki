@@ -6,6 +6,7 @@ In this unit we will setup the ROS Coding environment, which is necessary to com
 ## Contents
 <!-- MarkdownTOC autolink="true" -->
 
+- [Integrated Development Environment](#integrated-development-environment)
 - [Clone `acdc` Repository](#clone-acdc-repository)
 - [Install Docker](#install-docker)
 - [Download Docker Images](#download-docker-images)
@@ -21,6 +22,14 @@ In this unit we will setup the ROS Coding environment, which is necessary to com
 <!-- /MarkdownTOC -->
 
 
+## Integrated Development Environment (IDE)
+
+To view and work on the ROS Code in ACDC, we recommend you to use a modern Integrated Development Environment (IDE), such as Visual Studio Code (VS Code).
+Install VS Code to your Ubuntu now by following this guide: https://code.visualstudio.com/docs/setup/linux
+Then, follow these tutorials to get familiar with VS Code:
+* [Introduction to VS Code](https://code.visualstudio.com/docs/getstarted/introvideos)
+
+Of course, if you already know how to use a different IDE, you may also choose not to use VS Code.
 
 ## Clone `acdc` Repository
 Start a terminal on your Linux/MacOS system and navigate to a directory where you want to store the acdc repository. If you have never used a Unix-Shell (terminal) before, we strongly suggest you to do an [online tutorial](https://ubuntu.com/tutorials/command-line-for-beginners#1-overview) before you start this course. 
