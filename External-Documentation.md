@@ -9,7 +9,7 @@ If you want or need more information about the used software and tools, you can 
 *  Official website: [https://www.ros.org](https://www.ros.org)
 *  Official tutorials: [https://wiki.ros.org/ROS/Tutorials](https://wiki.ros.org/ROS/Tutorials)
 *  Official forum: [https://answers.ros.org/questions/](https://answers.ros.org/questions/)
-*  List of available packages in ROS melodic: [https://index.ros.org/packages/page/1/time/#melodic](https://index.ros.org/packages/page/1/time/#melodic)
+*  List of available packages in ROS Noetic: [https://index.ros.org/packages/page/1/time/#noetic](https://index.ros.org/packages/page/1/time/#noetic)
 *  Podcast: [https://open.spotify.com/show/0FQqQaqHmhO37iVd0BklOx](https://open.spotify.com/show/0FQqQaqHmhO37iVd0BklOx)
 
 ## Git
