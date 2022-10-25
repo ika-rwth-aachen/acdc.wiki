@@ -37,7 +37,7 @@ Start a terminal on your Linux/MacOS system and navigate to a directory where yo
 We suggest you to navigate to the directory `~/Documents` which is located in you home directory and clone the acdc repository there with the following command
 
 ```bash 
-git clone --recurse-submodules git@github.com:ika-rwth-aachen/acdc.git
+git clone --recurse-submodules https://github.com/ika-rwth-aachen/acdc.git
 ```
 * Note that we use `--recurse-submodules`, because we are using several other open source repositories that we have integrated into our repository as a [submodule](https://git-scm.com/book/de/v2/Git-Tools-Submodule). If you do not use that flag, you might experience problems when compiling the workspace.
 * Note that you can clone the repository to any directory on your machine you want. This might be `~/Documents/acdc` or `~/acdc` or some other directory. In the following exercises we will use the placeholder `${REPOSITORY}` to denote the location of your own `acdc` repository on you machine. 
