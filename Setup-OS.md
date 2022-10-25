@@ -79,5 +79,9 @@ Now that you have an up-to-date Ubuntu distribution, you can install additional 
    * creating different so-called branches of the code, e.g. for individual exercises
    * If needed, check out this [cheat sheet](https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=1&ved=2ahUKEwjRt92FycPlAhUBYlAKHToOBREQFjAAegQIABAC&url=https%3A%2F%2Fabout.gitlab.com%2Fimages%2Fpress%2Fgit-cheat-sheet.pdf&usg=AOvVaw2aQ2fhWOuLJ1WkQ6bZGjQu) for the most important git commands.
 
+Install `git` on Ubuntu using the following command:
+```bash
+sudo apt install git-all
+```
 
 Other libraries are currently not necessary to install, because we will use a Docker environment to compile and run our exercises. More information will follow in the next units.  
