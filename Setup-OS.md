@@ -31,22 +31,23 @@ You have two options to install a Linux distribution, coming from Windows or mac
     * no risk when installation fails
     * less performance because host and guest OS run simultaneously, but usually enough for this course
     * For Windows as a host system, we recommend [VMware](https://www.vmware.com/products/workstation-player/workstation-player-evaluation.html) ([Installation Tutorial](https://ubuntu.tutorials24x7.com/blog/how-to-install-ubuntu-20-04-lts-on-windows-using-vmware-workstation-player)).
-    * For MacOS as a host system, you can use the commercial product [Parallels](https://www.parallels.com/).
+    * For macOS as a host system, you can use the commercial product [Parallels](https://www.parallels.com/).
     * If possible, do *not* use VirtualBox! It might work, but we know some unresolvable issues with VirtualBox.
 
 Make sure to have at least **40 GB free hard disk space** for the  **Dual boot** or **Virtual machine** environment !
 
+****Warning**: Windows Subsystem for Linux - WSL(2) is not supported. Please choose one of the methods described above.**
 
-## M1 MAC ARM64 Architecture
+## M1/M2 MAC ARM64 Architecture
 
 We also provide a docker image with **limited support** for the ACDC programming exercises. Unfortunately, some packages and software that we use in this course do not support the arm64 architecture for M1/M2 Apple chips. Hence, our image for M1/M2 chips can only be used for a limited set of exercises. The current limitations are:
 
 1. **RVIZ** is not supported. Visualizations with RVIZ are currently not possible.
-2. The package `control-toolbox` is not supported by MAC OS (packages that do not compile: `ct_models`, `ct_doc`, `trajectory_planner`). Affected exercises are 
+2. The package `control-toolbox` is not supported by macOS (packages that do not compile: `ct_models`, `ct_doc`, `trajectory_planner`). Affected exercises are 
    * `Section 4 Vehicle Guidance - ROS Trajectory Planning`
    * `Section 4 Vehicle Guidance - ROS Trajectory Control`
 
-Note that Docker will automatically download the correct dockerimage for your architecture. In our [dockerhub repository](https://hub.docker.com/r/rwthika/acdc/tags) we provide a multi-architecture image for `linux/arm64` and `linux/amd64`. You can download the image with
+Note that Docker will automatically download the correct docker image for your architecture. In our [dockerhub repository](https://hub.docker.com/r/rwthika/acdc/tags) we provide a multi-architecture image for `linux/arm64` and `linux/amd64`. You can download the image with
 
 ```bash
 docker pull rwthika/acdc:latest
