@@ -50,7 +50,7 @@ Have a look at [this](https://github.com/ika-rwth-aachen/acdc/wiki/FAQ) page whi
 *  [Exercise - ROS Bags](https://github.com/ika-rwth-aachen/acdc/wiki/Section-1-ROS-Bags)
 *  [Exercise - ROS Application](https://github.com/ika-rwth-aachen/acdc/wiki/Section-1-ROS-Application)
 *  [Exercise - ROS Outlook](https://github.com/ika-rwth-aachen/acdc/wiki/Section-1-ROS2-Outlook)
-*  [Challenge - Lap Time](Challenges/Section-1-Lap-Time-Challenge)
+*  [Challenge - Lap Time](https://github.com/ika-rwth-aachen/acdc/wiki/Section-1-Lap-Time-Challenge)
 
 ### Section 2: Sensor Data Processing 
 *  [Exercise - Semantic Image Segmentation](https://github.com/ika-rwth-aachen/acdc/wiki/Section-2-Semantic-Image-Segmentation)
