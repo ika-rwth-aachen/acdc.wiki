@@ -7,7 +7,7 @@ In particular:
 - Implement an improved lateral control rule in computeTargetSteeringAngle()
 
 
-Try to achieve **at least one lap without major wall crashes**. Be creative and use any sort of scaling factors or mathematical functions that help you implement a fast and smooth vehicle behavior. You can also have a look to the [background information](https://github.com/ika-rwth-aachen/acdc/wiki/Section-1-ROS-Application#background-information).
+Try to achieve **at least one lap without major wall crashes**. Be creative and use any sort of scaling factors or mathematical functions that help you implement a fast and smooth vehicle behavior. You can also have a look at the [background information](https://github.com/ika-rwth-aachen/acdc/wiki/Section-1-ROS-Application#background-information).
 
 :information_source: Do not forget to *save* your source files and *build* your source code in between making changes and trying them out:
 
