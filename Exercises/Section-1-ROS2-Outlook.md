@@ -1,3 +1,8 @@
+Please make sure that the ACDC repository is up to date, because there has been a small change in the ROS2 racing package compared to the start of the course. To do so, simply pull the repository again:
+```bash
+git pull
+```
+
 ![header](uploads/section_1/ros1vsros2.png) 
 <!-- Image source: [The construct](https://www.theconstructsim.com/infographic-ros-1-vs-ros-2-one-better-2/) -->
 
