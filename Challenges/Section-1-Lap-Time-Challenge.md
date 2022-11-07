@@ -47,8 +47,9 @@ To validate your submission, it should consist of:
 
 | Rank | Lap time | Submitted by          | Source code | Note                 |
 | ---  |  ------  |----------             |----          |----                   |
-| 1    | 15.45s   | @ika       | [VehicleController.cpp](https://github.com/ika-rwth-aachen/acdc/blob/main/catkin_workspace/src/workshops/section_1/racing/src/VehicleController.cpp)| Reference implementation|
-| 2    | ...      | ...                   | | |
+| 1    | 10.81s   | @safkat       | | |
+| 2    | 15.45s   | @ika       | [VehicleController.cpp](https://github.com/ika-rwth-aachen/acdc/blob/main/catkin_workspace/src/workshops/section_1/racing/src/VehicleController.cpp)| Reference implementation|
+| 3    | ...      | ...                   | | |
 
 Note: fastest students from last years: about *11 seconds* :red_car: 
 
