@@ -1,5 +1,6 @@
-Please make sure that the ACDC repository is up to date, because there has been a small change in the ROS2 racing package compared to the start of the course. To do so, simply pull the repository again:
+Please make sure that the ACDC repository is up to date, because there has been a small change in the ROS2 racing package compared to the start of the course. To do so, open a terminal, navigate to your acdc repository and simply pull the repository again:
 ```bash
+cd ${REPOSITORY}
 git pull
 ```
 
