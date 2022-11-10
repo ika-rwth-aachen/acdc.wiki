@@ -243,7 +243,7 @@ Hints:
 **Improve the log messages** within the `callbackLaserSensor` function of `vehicle_controller_node.cpp`. Add a log message each time a message `msg` is actually received and add the measured Lidar distances in that log message.
 
 Hints:
-   - the input message `msg` includes fiveLidar measurement `msg[0]`, `msg[1]`, `msg[2]`, `msg[3]`, and `msg[4]`
+   - the input message `msg` includes fiveLidar measurement `msg->ranges[0]`, ..., `msg->ranges[4]`
    - you can directly use the ROS function `ROS_INFO`
 
 
