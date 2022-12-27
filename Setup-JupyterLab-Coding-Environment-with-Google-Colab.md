@@ -18,15 +18,20 @@ and run it,
 !catkin build
 5. add another cell and clone the point pillars git repo
 !pip install git+https://github.com/ika-rwth-aachen/PointPillars.git@fix/ika-changes
+
 6.the open the google drive and upload the data in folder , and mount it inside the colab file as follows 
 from google.colab import drive
 drive.mount('/content/drive')
 it would ask for your gmail account details and permission to establish the link
+
 7.then we should add all the auxillary files to the colab file system and import necessary functions inside the google colab file
+
 8. Then edit the paths for the datasets stored in the google drive and colab filesystem as follows,
 DATA_ROOT = "/content/drive/MyDrive/datasets/kitti"
 MODEL_ROOT = "/content/sample_data/model/validation" 
+
 9. Then comment out functions to plot the data using functions setUpPlot, plot2DVertices, plot2DLabel, plot2DBox error
+
 10. Run the the colab file and save the copy in the drive.
 
 
