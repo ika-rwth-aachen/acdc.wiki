@@ -2,8 +2,8 @@ In this unit we will setup the Google colab environment, which is cloud-based no
 
 ## **Contents**
 
-- [Clone acdc-notebooks Repository](#clone acdc-notebooks Repository)
-- [Upload the acdc-notebooks folder on your own google drive account](#upload the acdc-notebooks folder on your own google drive account)
+- [Clone acdc-notebooks Repository](#clone-acdc-notebooks)
+- [Upload the acdc-notebooks folder on your own google drive account](#upload-the-acdc-notebooks-to-google-drive)
 - [Start the google colab notebook environment in the web-browser](#start the google colab notebook environment in the web-browser)
 - [Mount the data from google drive inside the colab environment](#mount the data from google drive inside the colab environment )                   
 - [Install the dependencies to run the acdc-notebooks](#install the dependencies to run the acdc-notebooks)
