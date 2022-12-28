@@ -36,7 +36,8 @@ Navigate inside the acdc folder, where we are supposed to clone the repositories
 
 `source /opt/ros/noetic/setup.sh`
 
-`catkin config --source-space /lanelet2 -DPYTHON_EXECUTABLE=/usr/bin/python3`
+`catkin config --source-space /lanelet2 - 
+  DPYTHON_EXECUTABLE=/usr/bin/python3`
 
 6. Build it now
 `catkin build`
@@ -56,6 +57,7 @@ This only supports reading, writing, and moving files; to programmatically modif
 
 Note: When using the 'Mount Drive' button in the file browser, no authentication codes are necessary for notebooks that have only been edited by the current user.  
 Try to open new code cell in the colab, and run following commands, 
+
 `from google.colab import drive`  
 `drive.mount('/content/drive')`            
  
