@@ -50,11 +50,12 @@ Navigate inside the acdc folder, where we are supposed to clone the repositories
 1. Go to the following link to start the notebook environment [google colab link](https://colab.research.google.com/), and  click on the new notebook and it will open the new cloud based notebook in the browser.
 
 ## Mount the data from google drive inside the colab environment 
-1. You can now mount the Google Drive locally in the colab environment.The example below shows how to mount your Google Drive on your runtime using an authorization code, and how to write and read files there. Once executed, you will be able to see the new file (foo.txt) at https://drive.google.com/.
+1. You can now mount the Google Drive locally in the colab environment.The example below shows how to mount your Google Drive on your runtime using an authorization code, and how to write and read files there. Once executed, you will be able to see the acdc-notebooks folder at https://drive.google.com/.
 
 This only supports reading, writing, and moving files; to programmatically modify sharing settings or other metadata, use one of the other options below.
 
 Note: When using the 'Mount Drive' button in the file browser, no authentication codes are necessary for notebooks that have only been edited by the current user.  
+Try to open new code cell in the colab, and run following commands, 
 `from google.colab import drive`  
 `drive.mount('/content/drive')`            
  
@@ -93,4 +94,5 @@ Runtime >> Change Runtime type >> choose from the dropdown >> save
 3. once you are done using the notebook, try to save it in the drive so that you could use it again.
 
 In case, you have any difficulty setting up the environment, do let us know here with the detailed description of your error.
+
 Thanks you!
