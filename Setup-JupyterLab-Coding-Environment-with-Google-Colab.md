@@ -24,6 +24,7 @@ Note that you can clone the repository to any directory on your machine you want
 
 After cloning, your local acdc-notebooks directory should have the same contents like you can see in the following:
 Navigate inside the acdc folder, where we are supposed to clone the repositories for the lanelet from the github as follows,
+
 `!git clone https://github.com/fzi-forschungszentrum-informatik/Lanelet2 /lanelet2 && \
 !cd /lanelet2 && \
 !source /opt/ros/noetic/setup.sh && \
@@ -44,7 +45,7 @@ Navigate inside the acdc folder, where we are supposed to clone the repositories
 This only supports reading, writing, and moving files; to programmatically modify sharing settings or other metadata, use one of the other options below.
 
 Note: When using the 'Mount Drive' button in the file browser, no authentication codes are necessary for notebooks that have only been edited by the current user.    
-`from google.colab import drive
+`from google.colab import drive\
 drive.mount('/content/drive')`            
  
 ## Install the dependencies to run the acdc-notebooks
@@ -66,12 +67,13 @@ MODEL_ROOT = "/content/.."
 
 1. open the google colab and upload the given notebook or navigate to that folder in drive and launch that notebook by right clicking on it and click open with >> google colabaratory
 
+Note: Then comment out functions to plot the data using functions setUpPlot, plot2DVertices, plot2DLabel, plot2DBox error as they are not supported in the colab.
 
-8. 
+## Run the the colab file and save the copy in the drive
+1. You can setup the runtime and use GPU to run your code, 
+Runtime >> Change Runtime type >> choose from the dropdown >> save
+2. you can run each cell by clicking the radio button next to the cell
+3. once you are done using the notebook, try to save it in the drive so that you could use it again.
 
-9. Then comment out functions to plot the data using functions setUpPlot, plot2DVertices, plot2DLabel, plot2DBox error
-
-10. Run the the colab file and save the copy in the drive.
-
-
-## Instruction 2
+In case, you have any difficulty setting up the environment, do let us know here with the detailed description of your error.
+Thanks you!
