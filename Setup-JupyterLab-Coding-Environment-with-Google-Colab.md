@@ -12,7 +12,7 @@ In this unit we will setup the Google colab environment, which is cloud-based no
 - [Start working on the exercise](#start working on the exercise)
 - [Run and Save the notebook](#run the the colab file and save the copy in the drive)
 
-## clone acdc-notebooks Repository
+## clone acdc-notebooks
 
 Start a terminal on your Linux/MacOS system and navigate to a directory where you want to store the acdc-notebooks repository. If you have never used a Unix-Shell (terminal) before, we strongly suggest you to do an [online tutorial](https://ubuntu.com/tutorials/command-line-for-beginners#1-overview) before you start this course.
 
@@ -33,7 +33,7 @@ source /opt/ros/noetic/setup.sh && \
 catkin config --source-space /lanelet2 -DPYTHON_EXECUTABLE=/usr/bin/python3 && \
 catkin build`
 
-## upload the acdc-notebooks folder on your own google drive account
+## upload the acdc-notebooks to google drive
 1. Open the web browser and sign into your gmail account.
 2. Next to the profile picture, you would see the google apps options, click on that and choose the google drive, and navigate to the google drive or you can directly navigate to this link,[Google drive](https://drive.google.com/) 
 3. Once you are in the google drive, click on the New (+) option and click on the Folder upload, now choose the acdc-notebooks folder on your system, and click upload. Once this folder upload has been completed, you can try setting up the google colab environment from the browser.
