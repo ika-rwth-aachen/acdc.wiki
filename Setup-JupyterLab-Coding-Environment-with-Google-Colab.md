@@ -2,15 +2,15 @@ In this unit we will setup the Google colab environment, which is cloud-based no
 
 ## **Contents**
 
-- [Clone acdc-notebooks Repository](#Clone acdc-notebooks Repository)
-- [Upload the acdc-notebooks folder on your own google drive account](#Upload the acdc-notebooks folder on your own google drive account)
-- [Start the google colab notebook environment in the web-browser](#Start the google colab notebook environment in the web-browser)
-- [Mount the data from google drive inside the colab environment](#Mount the data from google drive inside the colab environment )                   
-- [Install the dependencies to run the acdc-notebooks](#Install the dependencies to run the acdc-notebooks)
-- [Clone and install Point pillars github repos](#Clone and install the Point pillars github repositories)
-- [Adjust the paths to access the data from acdc-notebooks folder mounted on the drive](#Adjust the paths to access the data from acdc-notebooks folder mounted on the drive)
-- [Start working on the exercise](#Start working on the exercise)
-- [Run and Save the notebook](#Run the the colab file and save the copy in the drive)
+- [Clone acdc-notebooks Repository](Clone acdc-notebooks Repository)
+- [Upload the acdc-notebooks folder on your own google drive account](Upload the acdc-notebooks folder on your own google drive account)
+- [Start the google colab notebook environment in the web-browser](Start the google colab notebook environment in the web-browser)
+- [Mount the data from google drive inside the colab environment](Mount the data from google drive inside the colab environment )                   
+- [Install the dependencies to run the acdc-notebooks](Install the dependencies to run the acdc-notebooks)
+- [Clone and install Point pillars github repos](Clone and install the Point pillars github repositories)
+- [Adjust the paths to access the data from acdc-notebooks folder mounted on the drive](Adjust the paths to access the data from acdc-notebooks folder mounted on the drive)
+- [Start working on the exercise](Start working on the exercise)
+- [Run and Save the notebook](Run the the colab file and save the copy in the drive)
 
 ## Clone acdc-notebooks Repository
 
@@ -54,6 +54,7 @@ Note: When using the 'Mount Drive' button in the file browser, no authentication
 1. Then navigate to the location inside the acdc-notebooks folder where requirements.txt file is located as follows
 
 `!ls`
+
 `!cd /MyDrive/acdc-notebooks/`
 
 2. install the all the dependencies needed to run the notebooks
