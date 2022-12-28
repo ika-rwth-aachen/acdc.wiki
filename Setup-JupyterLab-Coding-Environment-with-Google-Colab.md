@@ -2,14 +2,15 @@ In this unit we will setup the Google colab environment, which is cloud-based no
 
 ## **Contents**
 
-- [Clone acdc-notebooks Repository](https://github.com/ika-rwth-aachen/acdc/wiki/Setup-JupyterLab-Coding-Environment#clone-acdc-notebooks-repository)
-- [Upload the acdc-notebooks folder on your own google drive account]()
-- [Start the google colab notebook environment in the web-browser](https://colab.research.google.com/)
-- [Mount the data from google drive inside the colab environment](https://colab.research.google.com/notebooks/io.ipynb)                   
-- [Install the dependencies to run the acdc-notebooks]()
-- [Clone and build the Lanelets and Point pillars github repos]()
-- [Adjust the paths to access the data from acdc-notebooks folder mounted on the drive]()
-- [Start working on excercise]()
+- [Clone acdc-notebooks Repository](#Clone acdc-notebooks Repository)
+- [Upload the acdc-notebooks folder on your own google drive account](#Upload the acdc-notebooks folder on your own google drive account)
+- [Start the google colab notebook environment in the web-browser](#Start the google colab notebook environment in the web-browser)
+- [Mount the data from google drive inside the colab environment](#Mount the data from google drive inside the colab environment )                   
+- [Install the dependencies to run the acdc-notebooks](#Install the dependencies to run the acdc-notebooks)
+- [Clone and install Point pillars github repos](#Clone and install the Point pillars github repositories)
+- [Adjust the paths to access the data from acdc-notebooks folder mounted on the drive](#Adjust the paths to access the data from acdc-notebooks folder mounted on the drive)
+- [Start working on the exercise](#Start working on the exercise)
+- [Run and Save the notebook](#Run the the colab file and save the copy in the drive)
 
 ## Clone acdc-notebooks Repository
 
@@ -26,11 +27,11 @@ After cloning, your local acdc-notebooks directory should have the same contents
 
 Navigate inside the acdc folder, where we are supposed to clone the repositories for the lanelet from the github as follows,
 
-`!git clone https://github.com/fzi-forschungszentrum-informatik/Lanelet2 /lanelet2 && \
-!cd /lanelet2 && \
-!source /opt/ros/noetic/setup.sh && \
-!catkin config --source-space /lanelet2 -DPYTHON_EXECUTABLE=/usr/bin/python3 && \
-!catkin build`
+`git clone https://github.com/fzi-forschungszentrum-informatik/Lanelet2 /lanelet2 && \
+cd /lanelet2 && \
+source /opt/ros/noetic/setup.sh && \
+catkin config --source-space /lanelet2 -DPYTHON_EXECUTABLE=/usr/bin/python3 && \
+catkin build`
 
 ## Upload the acdc-notebooks folder on your own google drive account
 1. Open the web browser and sign into your gmail account.
@@ -45,24 +46,30 @@ Navigate inside the acdc folder, where we are supposed to clone the repositories
 
 This only supports reading, writing, and moving files; to programmatically modify sharing settings or other metadata, use one of the other options below.
 
-Note: When using the 'Mount Drive' button in the file browser, no authentication codes are necessary for notebooks that have only been edited by the current user.    
-`from google.colab import drive\
-drive.mount('/content/drive')`            
+Note: When using the 'Mount Drive' button in the file browser, no authentication codes are necessary for notebooks that have only been edited by the current user.  
+`from google.colab import drive`  
+`drive.mount('/content/drive')`            
  
 ## Install the dependencies to run the acdc-notebooks
 1. Then navigate to the location inside the acdc-notebooks folder where requirements.txt file is located as follows
-`!ls
-!cd /MyDrive/acdc-notebooks/`
+
+`!ls`
+`!cd /MyDrive/acdc-notebooks/`
+
 2. install the all the dependencies needed to run the notebooks
+
 `!pip install -r requirements.txt`
 
 ## Clone and install the Point pillars github repositories
+
 `!pip install git+https://github.com/ika-rwth-aachen/PointPillars.git@fix/ika-changes`
 
 ## Adjust the paths to access the data from acdc-notebooks folder mounted on the drive
 Then edit the paths for the datasets stored in the google drive and colab filesystem as follows,
-DATA_ROOT = "/content/drive/MyDrive/datasets/.."
-MODEL_ROOT = "/content/.." 
+
+`DATA_ROOT = "/content/drive/MyDrive/datasets/.."`
+
+`MODEL_ROOT = "/content/.." `
 
 ## Start working on the exercise
 
