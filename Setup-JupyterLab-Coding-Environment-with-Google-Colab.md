@@ -5,13 +5,13 @@ In this unit we will setup the Google colab environment, which is cloud-based no
 - [Clone acdc-notebooks Repository](https://github.com/ika-rwth-aachen/acdc/wiki/Setup-JupyterLab-Coding-Environment#clone-acdc-notebooks-repository)
 - [Upload the acdc-notebooks folder on your own google drive account]()
 - [Start the google colab notebook environment in the web-browser](https://colab.research.google.com/)
-- [Mount the data from google drive inside the colab environment]( There are various ways to deal with external data https://colab.research.google.com/notebooks/io.ipynb)
+- [Mount the data from google drive inside the colab environment](https://colab.research.google.com/notebooks/io.ipynb)                   
 - [Install the dependencies to run the acdc-notebooks]()
 - [Clone and build the Lanelets and Point pillars github repos]()
 - [Adjust the paths to access the data from acdc-notebooks folder mounted on the drive]()
 - [Start working on excercise]()
 
-##Clone acdc-notebooks Repository
+## (Clone acdc-notebooks Repository)
 
 Start a terminal on your Linux/MacOS system and navigate to a directory where you want to store the acdc-notebooks repository. If you have never used a Unix-Shell (terminal) before, we strongly suggest you to do an [online tutorial](https://ubuntu.com/tutorials/command-line-for-beginners#1-overview) before you start this course.
 
