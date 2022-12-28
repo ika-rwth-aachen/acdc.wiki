@@ -23,7 +23,6 @@ We suggest you to navigate to the directory ~/Documents which is located in you 
 Note that you can clone the repository to any directory on your machine you want. This might be 
 ~/Documents/acdc-notebooks or ~/acdc-notebooks or some other directory.
 
-After cloning, your local acdc-notebooks directory should have the same contents like you can see in the following:
 
 Navigate inside the acdc folder, where we are supposed to clone the repositories for the lanelet from the github as follows,
 
