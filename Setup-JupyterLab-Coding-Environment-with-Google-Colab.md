@@ -25,12 +25,21 @@ Note that you can clone the repository to any directory on your machine you want
 
 
 Navigate inside the acdc folder, where we are supposed to clone the repositories for the lanelet from the github as follows,
+1. Go to acdc-notebooks/docker/
+2. Run ./run.sh 
+3. Make a directory,
+`mkdir -p lanelet2` 
+4. Navigate inside it
+`cd /lanelet2`
+5. Clone the lanelet repo and build it,
+`git clone https://github.com/fzi-forschungszentrum-informatik/Lanelet2 /lanelet2`
 
-`git clone https://github.com/fzi-forschungszentrum-informatik/Lanelet2 /lanelet2 && \
-cd /lanelet2 && \
-source /opt/ros/noetic/setup.sh && \
-catkin config --source-space /lanelet2 -DPYTHON_EXECUTABLE=/usr/bin/python3 && \
-catkin build`
+`source /opt/ros/noetic/setup.sh`
+
+`catkin config --source-space /lanelet2 -DPYTHON_EXECUTABLE=/usr/bin/python3`
+
+6. Build it now
+`catkin build`
 
 ## Upload the acdc-notebooks to google drive
 1. Open the web browser and sign into your gmail account.
