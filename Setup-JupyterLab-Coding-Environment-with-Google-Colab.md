@@ -66,7 +66,7 @@ Try to open new code cell in the colab, and run following commands,
 
 `!ls`
 
-`!cd /MyDrive/acdc-notebooks/`
+`!cd /MyDrive/acdc-notebooks/docker/`
 
 2. Install the all the dependencies needed to run the notebooks
 
