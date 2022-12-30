@@ -32,6 +32,7 @@ Navigate inside the acdc folder, where we are supposed to clone the repositories
 4. Navigate inside it
    `cd /lanelet2`
 5. Clone the lanelet repo and build it,
+
    `git clone https://github.com/fzi-forschungszentrum-informatik/Lanelet2 /lanelet2`
 
    `source /opt/ros/noetic/setup.sh`
@@ -44,11 +45,11 @@ Navigate inside the acdc folder, where we are supposed to clone the repositories
 
 ## Upload the acdc-notebooks to google drive
 1. Open the web browser and sign into your gmail account.
-2. Next to the profile picture, you would see the google apps options, click on that and choose the google drive, and navigate to the google drive or you can directly navigate to this link,[Google drive](https://drive.google.com/) 
+2. Next to the profile picture, you would see the google apps options, click on that and choose the google drive, and navigate to the google drive or you can directly navigate to this link, [Google drive](https://drive.google.com/) 
 3. Once you are in the google drive, click on the New (+) option and click on the Folder upload, now choose the acdc-notebooks folder on your system, and click upload. Once this folder upload has been completed, you can try setting up the google colab environment from the browser.
 
 ## Start the google colab notebook environment in the web-browser
-1. Go to the following link to start the notebook environment [google colab link](https://colab.research.google.com/), and  click on the new notebook and it will open the new cloud based notebook in the browser.
+Go to the following link to start the notebook environment [google colab link](https://colab.research.google.com/), and  click on the new notebook and it will open the new cloud based notebook in the browser.
 
 ## Mount the data from google drive inside the colab environment 
 1. You can now mount the Google Drive locally in the colab environment.The example below shows how to mount your Google Drive on your runtime using an authorization code, and how to write and read files there. Once executed, you will be able to see the acdc-notebooks folder at https://drive.google.com/.
@@ -58,8 +59,10 @@ This only supports reading, writing, and moving files; to programmatically modif
 Note: When using the 'Mount Drive' button in the file browser, no authentication codes are necessary for notebooks that have only been edited by the current user.  
 Try to open new code cell in the colab, and run following commands, 
 
-`from google.colab import drive`  
-`drive.mount('/content/drive')`            
+```python
+from google.colab import drive  
+drive.mount('/content/drive')
+```
  
 ## Install the dependencies to run the acdc-notebooks
 1. Then navigate to the location inside the acdc-notebooks folder where requirements.txt file is located as follows
@@ -79,9 +82,10 @@ Try to open new code cell in the colab, and run following commands,
 ## Adjust the paths to access the data from acdc-notebooks folder mounted on the drive
 Then edit the paths for the datasets stored in the google drive and colab filesystem as follows,
 
-`DATA_ROOT = "/content/drive/MyDrive/datasets/.."`
-
-`MODEL_ROOT = "/content/.." `
+```python
+DATA_ROOT = "/content/drive/MyDrive/datasets/.."
+MODEL_ROOT = "/content/.."
+```
 
 ## Start working on the exercise
 
