@@ -23,33 +23,14 @@ We suggest you to navigate to the directory ~/Documents which is located in you 
 Note that you can clone the repository to any directory on your machine you want. This might be 
 ~/Documents/acdc-notebooks or ~/acdc-notebooks or some other directory.
 
-
-Navigate inside the acdc folder, where we are supposed to clone the repositories for the lanelet from the github as follows,
-1. Go to acdc-notebooks/docker/
-2. Run ./run.sh 
-3. Make a directory,
-   `mkdir -p lanelet2` 
-4. Navigate inside it
-   `cd /lanelet2`
-5. Clone the lanelet repo and build it,
-
-   `git clone https://github.com/fzi-forschungszentrum-informatik/Lanelet2 /lanelet2`
-
-   `source /opt/ros/noetic/setup.sh`
-
-   `catkin config --source-space /lanelet2 - 
-    DPYTHON_EXECUTABLE=/usr/bin/python3`
-
-6. Build it now
-   `catkin build`
-
 ## Upload the acdc-notebooks to google drive
 1. Open the web browser and sign into your gmail account.
 2. Next to the profile picture, you would see the google apps options, click on that and choose the google drive, and navigate to the google drive or you can directly navigate to this link, [Google drive](https://drive.google.com/) 
 3. Once you are in the google drive, click on the New (+) option and click on the Folder upload, now choose the acdc-notebooks folder on your system, and click upload. Once this folder upload has been completed, you can try setting up the google colab environment from the browser.
 
 ## Start the google colab notebook environment in the web-browser
-Go to the following link to start the notebook environment [google colab link](https://colab.research.google.com/), and  click on the new notebook and it will open the new cloud based notebook in the browser.
+1. Go to the following link to start the notebook environment [google colab link](https://colab.research.google.com/), and  click on the new notebook and it will open the new cloud based notebook in the browser and upload the desired notebook there or 
+2. Navigate to that folder in drive and launch that notebook by right clicking on it and click open with >> google colabaratory
 
 ## Mount the data from google drive inside the colab environment 
 1. You can now mount the Google Drive locally in the colab environment.The example below shows how to mount your Google Drive on your runtime using an authorization code, and how to write and read files there. Once executed, you will be able to see the acdc-notebooks folder at https://drive.google.com/.
@@ -69,7 +50,7 @@ drive.mount('/content/drive')
 
 `!ls`
 
-`!cd /MyDrive/acdc-notebooks/docker/`
+`%cd /MyDrive/acdc-notebooks/docker/`
 
 2. Install the all the dependencies needed to run the notebooks
 
@@ -83,21 +64,21 @@ drive.mount('/content/drive')
 Then edit the paths for the datasets stored in the google drive and colab filesystem as follows,
 
 ```python
-DATA_ROOT = "/content/drive/MyDrive/datasets/.."
-MODEL_ROOT = "/content/.."
+%cd /content/drive/MyDrive/acdc-notebooks/section_2_sensor_data_processing/object_detection/
 ```
 
-## Start working on the exercise
-
-1. open the google colab and upload the given notebook or navigate to that folder in drive and launch that notebook by right clicking on it and click open with >> google colabaratory
-
-Note: Then comment out functions to plot the data using functions setUpPlot, plot2DVertices, plot2DLabel, plot2DBox error as they are not supported in the colab.
-
+```python
+DATA_ROOT = "/content/drive/MyDrive/datasets/kitti/"
+MODEL_ROOT = "/content/"
+```
 ## Run the the colab file and save the copy in the drive
 1. You can setup the runtime and use GPU to run your code, 
 Runtime >> Change Runtime type >> choose from the dropdown >> save
 2. you can run each cell by clicking the radio button next to the cell
 3. once you are done using the notebook, try to save it in the drive so that you could use it again.
+
+
+Note: Then comment out functions to plot the data using functions setUpPlot, plot2DVertices, plot2DLabel, plot2DBox error as they are not supported in the colab.
 
 In case, you have any difficulty setting up the environment, do let us know here with the detailed description of your error.
 
