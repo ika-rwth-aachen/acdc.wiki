@@ -9,7 +9,7 @@ In this unit we will setup the Google colab environment, which is cloud-based no
 - [Install the dependencies to run the acdc-notebooks](#install-the-dependencies-to-run-the-acdc-notebooks)
 - [Clone and install Point pillars github repos](#clone-and-install-the-Point-pillars-github-repositories)
 - [Adjust the paths to access the data from acdc-notebooks folder mounted on the drive](#adjust-the-paths-to-access-the-data-from-acdc-notebooks-folder-mounted-on-the-drive)
-- [Start working on the exercise Notebook](#start-working-on-the-exercise)
+
 - [Run and Save the notebook](#run-the-the-colab-file-and-save-the-copy-in-the-drive)
 
 ## Clone acdc-notebooks
