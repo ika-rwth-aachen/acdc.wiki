@@ -9,7 +9,7 @@ In this unit we will setup the Google colab environment, which is cloud-based no
 - [Install the dependencies to run the acdc-notebooks](#install-the-dependencies-to-run-the-acdc-notebooks)
 - [Clone and install Point pillars github repos](#clone-and-install-the-Point-pillars-github-repositories)
 - [Adjust the paths to access the data from acdc-notebooks folder mounted on the drive](#adjust-the-paths-to-access-the-data-from-acdc-notebooks-folder-mounted-on-the-drive)
-- [Import the widget to visualize the plots in the colab environment] (#Import-the-widget-to-visualize-the-plots-in-the-colab-environment)
+- [Import the widget to visualize the plots in the colab environment] (#import-the-widget-to-visualize-the-plots-in-the-colab-environment)
 - [Run and Save the notebook](#run-the-the-colab-file-and-save-the-copy-in-the-drive)
 
 ## List of Notebooks
@@ -129,11 +129,13 @@ DATA_ROOT = "/content/drive/MyDrive/acdc-notebooks/section_2_sensor_data_process
 MODEL_ROOT = "/content/drive/MyDrive/acdc-notebooks/section_2_sensor_data_processing/object_detection/model"
 ```
 
-## Import the widget to visualize the plots in the colab environment,
+## Import the widget to visualize the plots in the colab environment
 Since %matplotlib widget is not supported in the google colab environment, we need to install custom_widget_manager by runing the below command in the cell above the visualization cell,
 
-`from google.colab import output
-output.enable_custom_widget_manager()`
+```python
+from google.colab import output
+output.enable_custom_widget_manager()
+```
 
 ![image](https://user-images.githubusercontent.com/64723708/210397878-10ad6f4e-fe1a-4de0-9571-7647b91af9b4.png)
 
