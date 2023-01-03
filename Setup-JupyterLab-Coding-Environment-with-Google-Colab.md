@@ -13,7 +13,9 @@ In this unit we will setup the Google colab environment, which is cloud-based no
 - [Run and Save the notebook](#run-the-the-colab-file-and-save-the-copy-in-the-drive)
 
 Note: There are certain notebooks for which we would need the ROS dependent Lanelet model, and since we don't have an ROS support inside the colab, we would not be able to run those notebooks in the Google Colab. 
+
 The list of Exercises which can not be run in the Google Colab environment is as follows,
+
 *** Section_4_Vehicle_guidance >> 1_route_planning.ipynb
  
 
