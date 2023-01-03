@@ -40,8 +40,13 @@ Note that you can clone the repository to any directory on your machine you want
 ## Start the google colab notebook environment in the web-browser
 1. Go to the following link to start the notebook environment [google colab link](https://colab.research.google.com/), and  click on the new notebook and it will open the new cloud based notebook in the browser and upload the desired notebook there or 
 2. Navigate to that folder in drive,
+
 My Drive >> acdc-notebooks 
- and launch that notebook by right clicking on it and click open with >> google colabaratory
+
+
+ and launch that notebook by right clicking on it and click,
+
+ open with >> google colabaratory
 
 
 ![image](https://user-images.githubusercontent.com/64723708/210381900-fb75a4cf-c5df-4fd7-8ce8-d999179484e6.png)
