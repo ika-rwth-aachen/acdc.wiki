@@ -65,7 +65,10 @@ To mount the drive, please run the following commands in a code cell,
 from google.colab import drive  
 drive.mount('/content/drive')
 ```
+Now colab notebook would try to connect to your personal google drive linked to your gmail, for the click on,
+Connect to the Google Drive >> then select your email address >> Pass the security checks >> Allow
 
+with this steps, drive would be mounted inside the google colab
 ![image](https://user-images.githubusercontent.com/64723708/210384709-18eb76e7-04ca-4cbf-b27b-31f9cfdeca6a.png)
 
  
