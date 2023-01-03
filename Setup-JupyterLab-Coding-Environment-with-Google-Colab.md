@@ -81,9 +81,11 @@ with these steps, the drive would be mounted inside the google colab, which is c
 ## Install the dependencies to run the acdc-notebooks
 1. Then navigate to the location inside the acdc-notebooks folder where requirements.txt file is located as follows
 
-`!ls`
 
-`%cd /MyDrive/acdc-notebooks/docker/`
+
+`%cd /content/drive/MyDrive/acdc-notebooks/docker/`
+
+`!ls`
 
 2. Install the all the dependencies needed to run the notebooks
 
