@@ -66,12 +66,18 @@ from google.colab import drive
 drive.mount('/content/drive')
 ```
 Now colab notebook would try to connect to your personal google drive linked to your gmail, for the click on,
-Connect to the Google Drive >> then select your email address >> Pass the security checks >> Allow
+Connect to the Google Drive 
 
-with this steps, drive would be mounted inside the google colab
+
 ![image](https://user-images.githubusercontent.com/64723708/210384709-18eb76e7-04ca-4cbf-b27b-31f9cfdeca6a.png)
 
- 
+ >> then select your email address >> Pass the security checks >> Allow
+
+with these steps, the drive would be mounted inside the google colab, which is confirmed when you see this message at the output,
+
+![image](https://user-images.githubusercontent.com/64723708/210385734-646d7053-1730-4c0f-8ef1-be296e35906b.png)
+
+
 ## Install the dependencies to run the acdc-notebooks
 1. Then navigate to the location inside the acdc-notebooks folder where requirements.txt file is located as follows
 
