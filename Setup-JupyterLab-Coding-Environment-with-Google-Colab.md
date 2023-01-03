@@ -101,6 +101,8 @@ with these steps, the drive would be mounted inside the google colab, which is c
 `!pip install git+https://github.com/ika-rwth-aachen/PointPillars.git@fix/ika-changes`
 
 ## Adjust the paths to access the data from acdc-notebooks folder mounted on the drive
+
+Now Hereon-wards, you can adjust the paths to access various files in the google drive, We would show you, how you can adjust the paths to theone example of the object detection.ipynb notebook 
 Then edit the paths for the datasets stored in the google drive and colab filesystem as follows,
 
 ```python
