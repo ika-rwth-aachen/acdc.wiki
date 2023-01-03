@@ -9,7 +9,7 @@ In this unit we will setup the Google colab environment, which is cloud-based no
 - [Install the dependencies to run the acdc-notebooks](#install-the-dependencies-to-run-the-acdc-notebooks)
 - [Clone and install Point pillars github repos](#clone-and-install-the-Point-pillars-github-repositories)
 - [Adjust the paths to access the data from acdc-notebooks folder mounted on the drive](#adjust-the-paths-to-access-the-data-from-acdc-notebooks-folder-mounted-on-the-drive)
-- [Import the widget to visualize the plots in the colab environment] (#import-the-widget-to-visualize-the-plots-in-the-colab-environment)
+- [Import the widget to visualize the plots in the colab environment](#import-the-widget-to-visualize-the-plots-in-the-colab-environment)
 - [Run and Save the notebook](#run-the-the-colab-file-and-save-the-copy-in-the-drive)
 
 ## List of Notebooks
@@ -144,9 +144,6 @@ output.enable_custom_widget_manager()
 
 1. Now you can add the solution code in the desired cells and run those cells by clicking the radio button next to it or shift+Enter
 2. once you are done using the notebook, try to save it in the drive so that you could use it again.
-
-
-Note: Then comment out functions to plot the data using functions setUpPlot, plot2DVertices, plot2DLabel, plot2DBox error as they are not supported in the colab.
 
 In case, you have any difficulty setting up the environment, do let us know here with the detailed description of your error.
 
