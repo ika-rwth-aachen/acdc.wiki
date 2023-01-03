@@ -91,6 +91,11 @@ with these steps, the drive would be mounted inside the google colab, which is c
 
 `!pip install -r requirements.txt`
 
+3. Now Restart the Runtime to use the newly installed versions,
+
+![image](https://user-images.githubusercontent.com/64723708/210387817-ad8209cd-be91-4d89-a6c2-4e43dfc55ba2.png)
+
+
 ## Clone and install the Point pillars github repositories
 
 `!pip install git+https://github.com/ika-rwth-aachen/PointPillars.git@fix/ika-changes`
