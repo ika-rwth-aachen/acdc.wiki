@@ -32,15 +32,13 @@ Note that you can clone the repository to any directory on your machine you want
 
 ## Upload the acdc-notebooks to google drive
 1. Open the web browser and sign into your gmail account.
-2. Next to the profile picture, you would see the google apps options, click on that and choose the google drive, and navigate to the google drive or you can directly navigate to this link, [Google drive](https://drive.google.com/) 
-![image](https://user-images.githubusercontent.com/64723708/210377745-3d862bca-35b3-4ea8-a0bc-772109e1a70e.png)
-
+2. Next to the profile picture, you would see the google apps options, click on that and choose the google drive, and navigate to the google drive or you can directly navigate to this link, [Google drive](https://drive.google.com/)![image](https://user-images.githubusercontent.com/64723708/210379667-cdc776e3-c798-441f-be81-a2cc9252587d.png)
 3. Once you are in the google drive, click on the New (+) option and click on the Folder upload, now choose the acdc-notebooks folder on your system, and click upload. Once this folder upload has been completed, you can try setting up the google colab environment from the browser.
 
 ## Start the google colab notebook environment in the web-browser
 1. Go to the following link to start the notebook environment [google colab link](https://colab.research.google.com/), and  click on the new notebook and it will open the new cloud based notebook in the browser and upload the desired notebook there or 
 2. Navigate to that folder in drive and launch that notebook by right clicking on it and click open with >> google colabaratory
-![image](https://user-images.githubusercontent.com/64723708/210379667-cdc776e3-c798-441f-be81-a2cc9252587d.png)
+
 
 
 ## Mount the data from google drive inside the colab environment 
