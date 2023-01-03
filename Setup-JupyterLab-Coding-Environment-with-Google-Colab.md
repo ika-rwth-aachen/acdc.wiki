@@ -16,9 +16,16 @@ In this unit we will setup the Google colab environment, which is cloud-based no
 
 Start a terminal on your Linux/MacOS system and navigate to a directory where you want to store the acdc-notebooks repository. If you have never used a Unix-Shell (terminal) before, we strongly suggest you to do an [online tutorial](https://ubuntu.com/tutorials/command-line-for-beginners#1-overview) before you start this course.
 
-We suggest you to navigate to the directory ~/Documents which is located in you ~/home directory and clone the acdc-notebooks repository there with the following command
+We suggest you to navigate to the directory ~/Documents which is located in you ~/home directory,
+
+
+and clone the acdc-notebooks repository there with the following command
 
 ``git clone https://github.com/ika-rwth-aachen/acdc-notebooks.git``
+
+
+![image](https://user-images.githubusercontent.com/64723708/210377364-3c5a89d1-102a-423a-9aa3-eb33f3000021.png)
+
 
 Note that you can clone the repository to any directory on your machine you want. This might be 
 ~/Documents/acdc-notebooks or ~/acdc-notebooks or some other directory.
@@ -26,6 +33,8 @@ Note that you can clone the repository to any directory on your machine you want
 ## Upload the acdc-notebooks to google drive
 1. Open the web browser and sign into your gmail account.
 2. Next to the profile picture, you would see the google apps options, click on that and choose the google drive, and navigate to the google drive or you can directly navigate to this link, [Google drive](https://drive.google.com/) 
+![image](https://user-images.githubusercontent.com/64723708/210377745-3d862bca-35b3-4ea8-a0bc-772109e1a70e.png)
+
 3. Once you are in the google drive, click on the New (+) option and click on the Folder upload, now choose the acdc-notebooks folder on your system, and click upload. Once this folder upload has been completed, you can try setting up the google colab environment from the browser.
 
 ## Start the google colab notebook environment in the web-browser
