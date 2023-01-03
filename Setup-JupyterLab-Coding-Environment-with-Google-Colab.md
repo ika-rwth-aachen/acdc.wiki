@@ -71,7 +71,7 @@ Connect to the Google Drive
 
 ![image](https://user-images.githubusercontent.com/64723708/210384709-18eb76e7-04ca-4cbf-b27b-31f9cfdeca6a.png)
 
- >> then select your email address >> Pass the security checks >> Allow
+ Then select your email address >> Pass the security checks >> click on the "Allow" Button
 
 with these steps, the drive would be mounted inside the google colab, which is confirmed when you see this message at the output,
 
