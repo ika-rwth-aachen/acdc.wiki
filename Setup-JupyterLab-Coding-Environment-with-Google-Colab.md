@@ -1,7 +1,7 @@
 In this unit we will setup the Google colab environment, which is cloud-based notebook environment that can be used alternatively to complete the ACDC Notebook exercises.
 
 ## **Contents**
-
+- [List of Notebook that is not supported in the Google colab environment](#List-of-notebooks)
 - [Clone acdc-notebooks Repository](#clone-acdc-notebooks)
 - [Upload the acdc-notebooks folder on your own google drive account](#upload-the-acdc-notebooks-to-google-drive)
 - [Start the google colab notebook environment in the web-browser](#start-the-google-colab-notebook-environment-in-the-web-browser)
@@ -9,9 +9,10 @@ In this unit we will setup the Google colab environment, which is cloud-based no
 - [Install the dependencies to run the acdc-notebooks](#install-the-dependencies-to-run-the-acdc-notebooks)
 - [Clone and install Point pillars github repos](#clone-and-install-the-Point-pillars-github-repositories)
 - [Adjust the paths to access the data from acdc-notebooks folder mounted on the drive](#adjust-the-paths-to-access-the-data-from-acdc-notebooks-folder-mounted-on-the-drive)
-
+- [Import the widget to visualize the plots in the colab environment] (#Import-the-widget-to-visualize-the-plots-in-the-colab-environment)
 - [Run and Save the notebook](#run-the-the-colab-file-and-save-the-copy-in-the-drive)
 
+## List of Notebooks
 Note: There are certain notebooks for which we would need the ROS dependent Lanelet model, and since we don't have an ROS support inside the colab, we would not be able to run those notebooks in the Google Colab. 
 
 The list of Exercises which can not be run in the Google Colab environment is as follows,
@@ -127,6 +128,14 @@ section_2_sensor_data_processing where our object_detection.ipynb exercise is lo
 DATA_ROOT = "/content/drive/MyDrive/acdc-notebooks/section_2_sensor_data_processing/datasets/kitti/"
 MODEL_ROOT = "/content/drive/MyDrive/acdc-notebooks/section_2_sensor_data_processing/object_detection/model"
 ```
+
+## Import the widget to visualize the plots in the colab environment,
+Since %matplotlib widget is not supported in the google colab environment, we need to install custom_widget_manager by runing the below command in the cell above the visualization cell,
+
+`from google.colab import output
+output.enable_custom_widget_manager()`
+
+![image](https://user-images.githubusercontent.com/64723708/210397878-10ad6f4e-fe1a-4de0-9571-7647b91af9b4.png)
 
 
 ## Run the the colab file and save the copy in the drive
