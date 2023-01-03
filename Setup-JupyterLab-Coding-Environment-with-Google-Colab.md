@@ -40,6 +40,8 @@ Note that you can clone the repository to any directory on your machine you want
 ## Start the google colab notebook environment in the web-browser
 1. Go to the following link to start the notebook environment [google colab link](https://colab.research.google.com/), and  click on the new notebook and it will open the new cloud based notebook in the browser and upload the desired notebook there or 
 2. Navigate to that folder in drive and launch that notebook by right clicking on it and click open with >> google colabaratory
+![image](https://user-images.githubusercontent.com/64723708/210379667-cdc776e3-c798-441f-be81-a2cc9252587d.png)
+
 
 ## Mount the data from google drive inside the colab environment 
 1. You can now mount the Google Drive locally in the colab environment.The example below shows how to mount your Google Drive on your runtime using an authorization code, and how to write and read files there. Once executed, you will be able to see the acdc-notebooks folder at https://drive.google.com/.
