@@ -65,6 +65,9 @@ To mount the drive, please run the following commands in a code cell,
 from google.colab import drive  
 drive.mount('/content/drive')
 ```
+
+![image](https://user-images.githubusercontent.com/64723708/210384709-18eb76e7-04ca-4cbf-b27b-31f9cfdeca6a.png)
+
  
 ## Install the dependencies to run the acdc-notebooks
 1. Then navigate to the location inside the acdc-notebooks folder where requirements.txt file is located as follows
