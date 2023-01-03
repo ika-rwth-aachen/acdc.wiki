@@ -41,12 +41,12 @@ Note that you can clone the repository to any directory on your machine you want
 1. Go to the following link to start the notebook environment [google colab link](https://colab.research.google.com/), and  click on the new notebook and it will open the new cloud based notebook in the browser and upload the desired notebook there or 
 2. Navigate to that folder in drive,
 
-My Drive >> acdc-notebooks 
+My Drive >> acdc-notebooks >> <Desired section of the course, i.e, section_1_introduction_and_tools>
 
 
  and launch that notebook by right clicking on it and click,
 
- open with >> google colabaratory
+ Open with >> Google Colabaratory
 
 
 ![image](https://user-images.githubusercontent.com/64723708/210381900-fb75a4cf-c5df-4fd7-8ce8-d999179484e6.png)
