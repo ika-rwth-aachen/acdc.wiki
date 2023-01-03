@@ -41,6 +41,9 @@ Note that you can clone the repository to any directory on your machine you want
 1. Go to the following link to start the notebook environment [google colab link](https://colab.research.google.com/), and  click on the new notebook and it will open the new cloud based notebook in the browser and upload the desired notebook there or 
 2. Navigate to that folder in drive and launch that notebook by right clicking on it and click open with >> google colabaratory
 
+![image](https://user-images.githubusercontent.com/64723708/210380984-236b0c58-7bdf-445c-9fdf-b63eedfa4082.png)
+
+
 
 
 ## Mount the data from google drive inside the colab environment 
