@@ -54,12 +54,12 @@ My Drive >> acdc-notebooks >> <Desired section of the course, i.e, section_1_int
 
 
 ## Mount the data from google drive inside the colab environment 
-1. You can now mount the Google Drive locally in the colab environment.The example below shows how to mount your Google Drive on your runtime using an authorization code, and how to write and read files there. Once executed, you will be able to see the acdc-notebooks folder at https://drive.google.com/.
+1. You are supposed to add a few empty code cells by clicking the Code cell button at the beginning of the notebook to mount the acdc-notebooks folder inside the colab environment.
+![image](https://user-images.githubusercontent.com/64723708/210383588-a9d9c51d-fa79-4d64-bd9a-9db7eaa94db8.png)
+ 
+2.You can now mount the Google Drive locally in the colab environment.The example below shows how to mount your Google Drive on your runtime using an authorization code, and how to write and read files there. Once executed, you will be able to see the acdc-notebooks folder at https://drive.google.com/.
 
-This only supports reading, writing, and moving files; to programmatically modify sharing settings or other metadata, use one of the other options below.
-
-Note: When using the 'Mount Drive' button in the file browser, no authentication codes are necessary for notebooks that have only been edited by the current user.  
-Try to open new code cell in the colab, and run following commands, 
+To mount the drive, please run the following commands in a code cell, 
 
 ```python
 from google.colab import drive  
