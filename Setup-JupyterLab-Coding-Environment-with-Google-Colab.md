@@ -51,7 +51,8 @@ My Drive >> acdc-notebooks >> <Desired section of the course, i.e, section_1_int
 
 ![image](https://user-images.githubusercontent.com/64723708/210381900-fb75a4cf-c5df-4fd7-8ce8-d999179484e6.png)
 
-
+3. You can setup the runtime and use GPU to run your code, 
+Runtime >> Change Runtime type >> choose from the dropdown >> save
 
 ## Mount the data from google drive inside the colab environment 
 1. You are supposed to add a few empty code cells by clicking the Code cell button at the beginning of the notebook to mount the acdc-notebooks folder inside the colab environment.
@@ -102,22 +103,29 @@ with these steps, the drive would be mounted inside the google colab, which is c
 
 ## Adjust the paths to access the data from acdc-notebooks folder mounted on the drive
 
-Now Hereon-wards, you can adjust the paths to access various files in the google drive, We would show you, how you can adjust the paths to theone example of the object detection.ipynb notebook 
-Then edit the paths for the datasets stored in the google drive and colab filesystem as follows,
+Now hereon-wards, you can adjust the paths to access various files in the google drive depending on the exercise you are solving.
+
+We would show you, how you can adjust the paths with the example of the object detection.ipynb notebook,
+ 
+1. First of all, Navigate to the directory,
+section_2_sensor_data_processing where our object_detection.ipynb exercise is located using the %cd command as follows,
 
 ```python
-%cd /content/drive/MyDrive/acdc-notebooks/section_2_sensor_data_processing/object_detection/
+%cd /content/drive/MyDrive/acdc-notebooks/section_2_sensor_data_processing/
+!ls
 ```
+2. Now store the path to datsets and pretrained model in the DATA_ROOT and MODEL_ROOT variables as follows,
 
 ```python
-DATA_ROOT = "/content/drive/MyDrive/datasets/kitti/"
-MODEL_ROOT = "/content/"
+DATA_ROOT = "/content/drive/MyDrive/acdc-notebooks/section_2_sensor_data_processing/datasets/kitti/"
+MODEL_ROOT = "/content/drive/MyDrive/acdc-notebooks/section_2_sensor_data_processing/object_detection/model"
 ```
+
+
 ## Run the the colab file and save the copy in the drive
-1. You can setup the runtime and use GPU to run your code, 
-Runtime >> Change Runtime type >> choose from the dropdown >> save
-2. you can run each cell by clicking the radio button next to the cell
-3. once you are done using the notebook, try to save it in the drive so that you could use it again.
+
+1. Now you can add the solution code in the desired cells and run those cells by clicking the radio button next to it or shift+Enter
+2. once you are done using the notebook, try to save it in the drive so that you could use it again.
 
 
 Note: Then comment out functions to plot the data using functions setUpPlot, plot2DVertices, plot2DLabel, plot2DBox error as they are not supported in the colab.
