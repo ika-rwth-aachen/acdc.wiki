@@ -59,7 +59,7 @@ The **mqtt_launchpack** package contains an example launch file with a demo conf
 
 Your task is to create a new parameter file to receive the object lists of the infrastructure sensors. The best way to do this is to use the demo configuration file (`section_5/mqtt_launchpack/config/example_params.yaml`) as a reference. More information can be found in the [git repository of the **mqtt_client**](https://github.com/ika-rwth-aachen/mqtt_client#configuration).
 Use the following information for setting the parameters:
-- the broker runs on a public server with this address `test.mosquitto.org`
+- the broker runs on a public server with this address `broker.hivemq.com`
 - you don't need any credentials to connect to the broker
 - you can subscribe to the object lists on the following topics:
   - Station A: `ika_acdc_22/objectList_a`
@@ -77,7 +77,7 @@ If you are done with that, you can start your launch file by:
 roslaunch mqtt_launchpack ${YourLaunchFile}.launch # make sure you have included the right parameter file
 ```
 
-If everything was done correctly, the node should have started with the information `Connected to broker at 'tcp://test.mosquitto.org:1883'`. Afterwards you can check with `rqt` if the messages arrive on the ROS topics you have chosen. This should look like this:
+If everything was done correctly, the node should have started with the information `Connected to broker at 'tcp://broker.hivemq.com:1883'`. Afterwards you can check with `rqt` if the messages arrive on the ROS topics you have chosen. This should look like this:
 
 ![object_lists_rqt](uploads/connected_driving/rqt_object_list.png)
 
@@ -141,6 +141,6 @@ In this workshop you learned...
 
 ## References
 - [mqtt_client](https://github.com/ika-rwth-aachen/mqtt_client)
-- [test.mosquitto.org](https://test.mosquitto.org/)
+- [broker.hivemq.com](https://broker.hivemq.com/)
 - [ETSI standards](https://www.etsi.org/committee/its)
 - [ROS](https://www.ros.org)
