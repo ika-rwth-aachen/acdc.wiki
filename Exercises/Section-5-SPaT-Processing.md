@@ -39,7 +39,7 @@ You can take a closer look at all ROS message formats in this [folder](https://g
 
 To receive the messages you have to use the **mqtt_client**, which you should know from the last subsection.
 Analogous to the [procedure](https://github.com/ika-rwth-aachen/acdc/wiki/Section-5-Cloud-Based-Object-Fusion#task-1-configure-the-bridge-so-that-you-receive-the-two-object-lists) described there, you have to create a new configuration or extend your existing one accordingly. Use the following information for setting the parameters:
-- the broker runs on a public server with this address `test.mosquitto.org`
+- the broker runs on a public server with this address `broker.hivemq.com`
 - you don't need any credentials to connect to the broker
 - you can subscribe to the messages on the following topics:
   - Signal Phase and Timing Message (SPATEM): `ika_acdc_22/SPATEM`
@@ -50,7 +50,7 @@ If you are done with that, you can start your launch file by:
 roslaunch mqtt_launchpack ${YourLaunchFile}.launch # make sure you have included the right parameter file
 ```
 
-If everything was done correctly, the node should have started with the information `Connected to broker at 'tcp://test.mosquitto.org:1883'`. Afterwards you can check with `rqt` if the messages arrive on the ROS topics you have chosen.
+If everything was done correctly, the node should have started with the information `Connected to broker at 'tcp://broker.hivemq.com:1883'`. Afterwards you can check with `rqt` if the messages arrive on the ROS topics you have chosen.
 
 
 ## Task 2: Visualize the messages (SPATEM/MAPEM) in RVIZ
@@ -284,7 +284,7 @@ In this workshop you learned...
 
 ## References
 - [mqtt_client](https://github.com/ika-rwth-aachen/mqtt_client)
-- [test.mosquitto.org](https://test.mosquitto.org/)
+- [broker.hivemq.com](https://broker.hivemq.com/)
 - [ETSI standards](https://www.etsi.org/committee/its)
 - [ROS](https://www.ros.org)
 - [Flatland](https://github.com/avidbots/flatland)
