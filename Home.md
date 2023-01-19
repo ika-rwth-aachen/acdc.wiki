@@ -46,7 +46,7 @@ Have a look at [this](https://github.com/ika-rwth-aachen/acdc/wiki/FAQ) page whi
 *  [Exercise - ROS Setup](https://github.com/ika-rwth-aachen/acdc/wiki/Section-1-ROS-Setup)
 *  [Exercise - ROS Foundations](https://github.com/ika-rwth-aachen/acdc/wiki/Section-1-ROS-Foundations)
 *  [Exercise - ROS GUI Tools](https://github.com/ika-rwth-aachen/acdc/wiki/Section-1-ROS-GUI-Tools)
-*  [Exercise - ROS Nodes in C++](https://github.com/ika-rwth-aachen/acdc/wiki/Section-1-ROS-Nodes-in-C++)
+*  [Exercise - ROS Nodes in C++](https://github.com/ika-rwth-aachen/acdc/wiki/Section-1-ROS-Nodes-in-Cpp)
 *  [Exercise - ROS Bags](https://github.com/ika-rwth-aachen/acdc/wiki/Section-1-ROS-Bags)
 *  [Exercise - ROS Application](https://github.com/ika-rwth-aachen/acdc/wiki/Section-1-ROS-Application)
 *  [Exercise - ROS Outlook](https://github.com/ika-rwth-aachen/acdc/wiki/Section-1-ROS2-Outlook)
