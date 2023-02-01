@@ -21,14 +21,14 @@ In order to run the code in the acdc github repository, it is necessary to insta
 ## Set up the WSL 2 Environment
 - Step 0 - Open the powershell with administrator rights and For simplicity, we generally recommend using the 
 
-     ```powershell 
+     ```bash 
          wsl --install
      ```
 
 [wsl install](https://learn.microsoft.com/en-us/windows/wsl/install) to install Windows Subsystem for Linux, but if you're running an older build of Windows, that may not be supported. We have included the manual installation steps below.
 
 - Step 1 - Enable the Windows Subsystem for Linux
-   ```powershell
+   ```bash
        dism.exe /online /enable-feature /featurename:Microsoft-Windows-Subsystem-Linux /all /norestart
    ```
 
@@ -45,19 +45,24 @@ Before installing WSL 2, you must enable the Virtual Machine Platform optional f
 
 Open PowerShell as Administrator and run:
 
-    ```powershell
+    ```bash
         dism.exe /online /enable-feature /featurename:VirtualMachinePlatform /all /norestart
     ```
 
 Restart your machine to complete the WSL install and update to WSL 2.
 
 - Step 4 - Download the Linux kernel update package
-Check the version of the wsl as 2 using ```PowerShell wsl -l -v```, if it is 2 that is fine, if not try to install the neccesary kernel from this website
+Check the version of the wsl as 2 using 
+
+```bash
+   wsl -l -v
+```
+if it is 2 that is fine, if not try to install the neccesary kernel from this website
 
     Download the latest package:
         [WSL2 Linux kernel update package for x64 machines](https://wslstorestorage.blob.core.windows.net/wslblob/wsl_update_x64.msi)
 Note:
-If you're using an ARM64 machine, please download the [ARM64 package](https://wslstorestorage.blob.core.windows.net/wslblob/wsl_update_arm64.msi) instead. If you're not sure what kind of machine you have, open Command Prompt or PowerShell and enter: ```powershell systeminfo | find"System Type"```. Caveat: On non-English Windows versions, you might have to modify the search text, translating the "System Type" string. You may also need to escape the quotations for the find command.
+If you're using an ARM64 machine, please download the [ARM64 package](https://wslstorestorage.blob.core.windows.net/wslblob/wsl_update_arm64.msi) instead. If you're not sure what kind of machine you have, open Command Prompt or PowerShell and enter: ```bash systeminfo | find"System Type"```. Caveat: On non-English Windows versions, you might have to modify the search text, translating the "System Type" string. You may also need to escape the quotations for the find command.
     Run the update package downloaded in the previous step. (Double-click to run - you will be prompted for elevated permissions, select ‘yes’ to approve this installation.)
 
 Once the installation is complete, move on to the next step - setting WSL 2 as your default version when installing new Linux distributions. (Skip this step if you want your new Linux installs to be set to WSL 1).
@@ -65,12 +70,12 @@ Once the installation is complete, move on to the next step - setting WSL 2 as y
 - Step 5 - Set WSL 2 as your default version
 
 Open PowerShell and run this command to set WSL 2 as the default version when installing a new Linux distribution:
-```PowerShell
+```bash
     wsl --set-default-version 2
 ```
 
 - Step 6 - Install your Linux distribution of choice
-```PowerShell
+```bash
     wsl --set-version Ubuntu-20.04 2
 ```
 
