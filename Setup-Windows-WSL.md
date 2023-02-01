@@ -6,7 +6,8 @@ In this unit we will setup the WSL2(Windows Subsystem for Linux version2) enviro
 <!-- MarkdownTOC autolink="true" -->
 
 - [Set up the WSL2 Environment](#set-up-the-WSL-2-Environment)
-- [Clone `acdc-notebooks` Repository](#clone-acdc-notebooks-repository)
+- [Install the git and Clone `acdc` Repository](#clone-acdc-repository)
+- [Install: VcXSrv X-Server- test it](#Install-VcXSrv-X-Server-test-it)
 - [Install Docker](#install-docker)
 - [Download Docker Images](#download-docker-images)
 - [Start Docker Container](#start-docker-container)
@@ -65,7 +66,7 @@ wsl --set-default-version 2
 
 - set the linux distribution to the ubuntu
 - check the version of the wsl as 2 using wsl -l -v, if it is 2 that is fine, if not try to install the neccesary kernel from this website
-## install git and clone the repository
+## install git and clone the acdc repository
 ## Install: VcXSrv X-Server- test it with the x clock
 
     Launch-Options: :0 -multiwindow -clipboard -nowgl -ac 
