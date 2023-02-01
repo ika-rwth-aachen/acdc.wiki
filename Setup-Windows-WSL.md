@@ -1,15 +1,14 @@
 
 In this unit we will setup the WSL2(Windows Subsystem for Linux version2) environment, which is necessary to complete the ROS exercises.
 
-
 ## Contents
 <!-- MarkdownTOC autolink="true" -->
 
 - [Set up the WSL2 Environment](#set-up-the-WSL-2-Environment)
-- [Install the git and Clone `acdc` Repository](#clone-acdc-repository)
-- [Install: VcXSrv X-Server- test it](#Install-VcXSrv-X-Server-test-it)
 - [Install Docker](#install-docker)
 - [Download Docker Images](#download-docker-images)
+- [Install the git and Clone `acdc` Repository](#clone-acdc-repository)
+- [Install: VcXSrv X-Server- test it](#Install-VcXSrv-X-Server-test-it)
 - [Start Docker Container](#start-docker-container)
 - [Start the ros environment](#start-the-ros-environment)
 
@@ -20,7 +19,7 @@ In order to run the code in the acdc github repository, it is necessary to insta
   
 ## Set up the WSL 2 Environment
 - Step 0 - Open the powershell with administrator rights and For simplicity, we generally recommend using the 
-     wsl --install
+     ```wsl --install```
 [wsl install](https://learn.microsoft.com/en-us/windows/wsl/install) to install Windows Subsystem for Linux, but if you're running an older build of Windows, that may not be supported. We have included the manual installation steps below.
 - Step 1 - Enable the Windows Subsystem for Linux - dism.exe /online /enable-feature /featurename:Microsoft-Windows-Subsystem-Linux /all /norestart
 - Step 2 - Check requirements for running WSL 2
