@@ -88,11 +88,6 @@ Open PowerShell and run this command to set WSL 2 as the default version when in
 ```
 ![grafik](https://user-images.githubusercontent.com/64723708/216049260-5155bae3-9454-4975-bc04-6b9103697df3.png)
 
-
-## install git and clone the acdc repository
-## Install: VcXSrv X-Server- test it with the x clock
-
-    Launch-Options: :0 -multiwindow -clipboard -nowgl -ac 
 ## install Docker
 
 Now lets install the docker tool inside the WSL Ubuntu environment,
@@ -101,7 +96,8 @@ Now lets install the docker tool inside the WSL Ubuntu environment,
 ```
 
 if you are using the docker desktop then make sure you remove the wsl2 as it's backend.
-## Install software packages via apt on Ubuntu
+
+## install git and clone the acdc repository
 
 In Ubuntu, you can install and update software packages via the terminal ([Tutorial](https://tutorials.ubuntu.com/tutorial/command-line-for-beginners#2)), which is called **bash** in our case. The "Advanced Package Tool" apt is called from the terminal (terminal=command line interface).
 Download information and updates about new packages from remote package-hosting repositories:
@@ -130,8 +126,13 @@ sudo apt install git-all
 ```
 
 Other libraries are currently not necessary to install, because we will use a Docker environment to compile and run our exercises.
+
+
 ## Download the docker image
 ## build it and Run the container
+## Install: VcXSrv X-Server- test it with the x clock
+
+    Launch-Options: :0 -multiwindow -clipboard -nowgl -ac 
 ## Test it
 
 
