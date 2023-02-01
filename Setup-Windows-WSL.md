@@ -5,6 +5,7 @@ In this unit we will setup the WSL2(Windows Subsystem for Linux version2) enviro
 ## Contents
 <!-- MarkdownTOC autolink="true" -->
 
+- [Set up the WSL2 Environment](#set-up-the-WSL-2-Environment)
 - [Clone `acdc-notebooks` Repository](#clone-acdc-notebooks-repository)
 - [Install Docker](#install-docker)
 - [Download Docker Images](#download-docker-images)
@@ -15,7 +16,7 @@ In this unit we will setup the WSL2(Windows Subsystem for Linux version2) enviro
 
 
 
-## Clone `acdc-notebooks` Repository
+## Set up the WSL2 Environment
 Start a terminal on your Linux/MacOS system and navigate to a directory where you want to store the `acdc-notebooks` repository. If you have never used a Unix-Shell (terminal) before, we strongly suggest you to do an [online tutorial](https://ubuntu.com/tutorials/command-line-for-beginners#1-overview) before you start this course. 
 
 We suggest you to navigate to the directory `~/Documents` which is located in you `~/home` directory and clone the `acdc-notebooks` repository there with the following command
