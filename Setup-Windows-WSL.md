@@ -122,58 +122,14 @@ sudo apt install git-all
 
 Other libraries are currently not necessary to install, because we will use a Docker environment to compile and run our exercises.
 
-We suggest you to navigate to the directory `~/Documents` which is located in you `~/home` directory and clone the `acdc-notebooks` repository there with the following command
+We suggest you to navigate to the directory `~/Documents` which is located in you `~/home` directory and clone the `acdc` repository there with the following command
 
 
 ```bash 
-git clone https://github.com/ika-rwth-aachen/acdc-notebooks.git
+git clone https://github.com/ika-rwth-aachen/acdc.git
 ```
 
-* Note that you can clone the repository to any directory on your machine you want. This might be `~/Documents/acdc-notebooks` or `~/acdc-notebooks` or some other directory.
-
-After cloning, your local `acdc-notebooks` directory should have the same contents like you can see in the following:
-
-```
-.
-├── assets
-├── docker
-│   ├── docker_build.sh
-│   ├── Dockerfile
-│   ├── docker_push.sh
-│   ├── docker_run.sh
-│   ├── docker_run_tests.sh
-│   └── requirements.txt
-├── index.ipynb
-├── README.md
-├── section_1_introduction_and_ros
-│   ├── 1_introduction_to_python_and_jupyter_notebooks.ipynb
-│   ├── 2_introduction_to_numpy.ipynb
-│   └── images
-├── section_2_sensor_data_processing
-│   ├── 1_semantic_image_segmentation.ipynb
-│   ├── 2_augmentation_semantic_image_segmentation.ipynb
-│   ├── 3_semantic_pcl_segmentation.ipynb
-│   ├── 4_semantic_pcl_segmentation_boosting.ipynb
-│   ├── 5_object_detection.ipynb
-│   ├── 6_grid_mapping.ipynb
-│   ├── 7_cam_semantic_grid_mapping.ipynb
-│   ├── datasets
-│   ├── grid_mapping
-│   ├── ipm_assets
-│   ├── object_detection
-│   ├── object_detection_pretrained_model
-│   ├── point_pillars_repo
-│   ├── segmentation_utils
-│   └── tensorflow_datasets
-├── section_3_data_fusion
-├── section_4_vehicle_guidance
-│   ├── 1_route_planning.ipynb
-│   ├── maps
-│   └── route_planning_utils.py
-└── section_5_connected_driving
-
-```
-
+* Note that you can clone the repository to any directory on your machine you want. This might be `~/Documents/acdc` or `~/acdc` or some other directory.
 
 ## Install Docker
 Docker is a tool designed to make it easier to create, deploy, and run applications by using **containers**. Containers are a **standardized unit** of software that allows developers to isolate their application from its environment and distribute safely it to any other environment. For the ACDC course, we created such a standardized container that allows every student to run our code without any manual installations of libraries or other programs. The requirements to use our container are an installation of **Docker Version 19.03 or later**. 
@@ -182,7 +138,7 @@ Docker is a tool designed to make it easier to create, deploy, and run applicati
 2. install the vscode and add wsl extension
 3. update the daemon.json file
 For the installation of docker, we refer to the official installation guide:
- 
+# Im stuck here
 - **Ubuntu**: [https://docs.docker.com/engine/install/ubuntu/](https://docs.docker.com/engine/install/ubuntu/)
 - **MacOS**: [https://docs.docker.com/desktop/install/mac-install/](https://docs.docker.com/desktop/install/mac-install/)
 - Test your installation of docker with 
