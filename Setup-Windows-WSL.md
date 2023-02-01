@@ -197,46 +197,22 @@ For the installation of docker, we refer to the official installation guide:
 
 
 ## Download Docker Images
-For the ACDC Notebook exercises we already created and compiled a container and uploaded it to [Dockerhub](https://hub.docker.com/). Dockerhub is a public registry where it is possible to upload and download docker images. You can find the docker image that is necessary for executing this repository in the following link
+For the ACDC exercises we already created and compiled a container and uploaded it to [Dockerhub](https://hub.docker.com/). Dockerhub is a public registry where it is possible to upload and download docker images. You can find the docker image that is necessary for executing this repository in the following link
 
-- [https://hub.docker.com/r/rwthika/acdc-notebooks/tags](https://hub.docker.com/r/rwthika/acdc-notebooks/tags)
+- [https://hub.docker.com/r/rwthika/acdc/tags](https://hub.docker.com/r/rwthika/acdc/tags)
 
 All libraries to run the notebooks are already compiled into the image and you can simply download it and use it on your linux machine.
 You can __pull__ (download) the image with the following command
 
 ```bash
-docker pull rwthika/acdc-notebooks:latest
+docker pull rwthika/acdc:latest
 ```
 This might need some time, depending on your internet connection. Also make sure, that you Linux/MacOS system has enough disk space available.
 
 
 ## Start Docker Container
-Navigate to the local directory `${REPOSITORY}/docker` and execute `./run.sh`. This will start an **Docker container** instance based on the **Docker image** `rwthika/acdc-notebooks:latest`, in which all required libraries are preinstalled. You can stop the container by pressing <kbd>Ctrl</kbd>+<kbd>C</kbd> in the terminal. If everything is setup correctly you will see the following:
+Navigate to the local directory `${REPOSITORY}/docker` and execute `./run.sh`. This will start an **Docker container** instance based on the **Docker image** `rwthika/acdc:latest`, in which all required libraries are preinstalled. You can stop the container by pressing <kbd>Ctrl</kbd>+<kbd>C</kbd> in the terminal. If everything is setup correctly you will see the following:
 
-![](uploads/terminal_start_jupterlab.png)
+# Install: VcXSrv X-Server
 
-The run script will invoke `jupyter lab` and a unique link is created for your personal Jupyter Hub instance that is now running on your machine. You will see something like the following output:
-
-```bash
-To access the server, open this file in a browser:
-    file:///home/jovyan/.local/share/jupyter/runtime/jpserver-7-open.html
-Or copy and paste one of these URLs:
-    http://85149ed6c0bf:8888/lab?token=3441575a9ce46b834f6cc5423f37f4234a522d655d7e6d74
- or http://127.0.0.1:8888/lab?token=3441575a9ce46b834f6cc5423f37f4234a522d655d7e6d74
-```
-
-Now you can click on one of the links which will open a new window with JupyterLab in your browser. 
-
-![](uploads/jupyterlab.png)
-
-Note, the whole `acdc-notebooks` folder is mounted from your host file system into the container. That means, all changes in the source codes or Jupyter Notebooks or other files are mirrored into the container, and vice-versa!
-
-
-__Perfect! Your JupyterLab is now setup. You can now navigate with file manager to the directory `acdc` and start with your first coding task.__
-
-
-## Start the JupyterLab introduction notebook
-
-Use the JupyterLab environment to navigate to the directory `section_1_introduction_and_ros` then open the notebook `1_introduction_to_python_and_jupyter_notebooks.ipynb` to start with an optional introduction to JupyterLab, Jupyter Notebooks and Python. You should see something like in the following image. This exercise is optional and only recommended if you do not have any exdpierences with JupyterLab, Jupyter Notebooks and Python.
-
-![](uploads/jupyterlab_start.png)
+    Launch-Options: :0 -multiwindow -clipboard -nowgl -ac 
