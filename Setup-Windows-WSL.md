@@ -19,7 +19,10 @@ In order to run the code in the acdc github repository, it is necessary to insta
   
 
 ## Set up the WSL 2 Environment
-- Step 0 - Open the powershell with administrator rights and For simplicity, we generally recommend using the 
+- Step 0 - Open the powershell with administrator rights 
+![grafik](https://user-images.githubusercontent.com/64723708/216048085-21fd0feb-f60c-4541-9987-399e5bbfc1aa.png)
+
+ and For simplicity, we generally recommend using the 
 
      ```bash 
          wsl --install
