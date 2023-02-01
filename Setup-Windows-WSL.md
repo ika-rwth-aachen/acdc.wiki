@@ -44,10 +44,9 @@ In order to run the code in the acdc github repository, it is necessary to insta
 Before installing WSL 2, you must enable the Virtual Machine Platform optional feature. Your machine will require [virtualization capabilities](https://learn.microsoft.com/en-us/windows/wsl/troubleshooting#error-0x80370102-the-virtual-machine-could-not-be-started-because-a-required-feature-is-not-installed) to use this feature.
 
 Open PowerShell as Administrator and run:
-
-    ```bash
-        dism.exe /online /enable-feature /featurename:VirtualMachinePlatform /all /norestart
-    ```
+```bash
+    dism.exe /online /enable-feature /featurename:VirtualMachinePlatform /all /norestart
+```
 
 Restart your machine to complete the WSL install and update to WSL 2.
 
@@ -58,8 +57,7 @@ Check the version of the wsl as 2 using
    wsl -l -v
 ```
 if it is 2 that is fine, if not try to install the neccesary kernel from this website
-
-    Download the latest package:
+Download the latest package:
         [WSL2 Linux kernel update package for x64 machines](https://wslstorestorage.blob.core.windows.net/wslblob/wsl_update_x64.msi)
 Note:
 If you're using an ARM64 machine, please download the [ARM64 package](https://wslstorestorage.blob.core.windows.net/wslblob/wsl_update_arm64.msi) instead. If you're not sure what kind of machine you have, open Command Prompt or PowerShell and enter: ```bash systeminfo | find"System Type"```. Caveat: On non-English Windows versions, you might have to modify the search text, translating the "System Type" string. You may also need to escape the quotations for the find command.
