@@ -88,15 +88,10 @@ Open PowerShell and run this command to set WSL 2 as the default version when in
 ```
 ![grafik](https://user-images.githubusercontent.com/64723708/216049260-5155bae3-9454-4975-bc04-6b9103697df3.png)
 
-## install Docker
-
-Now lets install the docker tool inside the WSL Ubuntu environment,
+First navigate to the Ubuntu with the following command,
 ```bash
-    sudo apt install docker.io
+ wsl
 ```
-
-if you are using the docker desktop then make sure you remove the wsl2 as it's backend.
-
 ## install git and clone the acdc repository
 
 In Ubuntu, you can install and update software packages via the terminal ([Tutorial](https://tutorials.ubuntu.com/tutorial/command-line-for-beginners#2)), which is called **bash** in our case. The "Advanced Package Tool" apt is called from the terminal (terminal=command line interface).
@@ -127,21 +122,8 @@ sudo apt install git-all
 
 Other libraries are currently not necessary to install, because we will use a Docker environment to compile and run our exercises.
 
-
-## Download the docker image
-## build it and Run the container
-## Install: VcXSrv X-Server- test it with the x clock
-
-    Launch-Options: :0 -multiwindow -clipboard -nowgl -ac 
-## Test it
-
-
-
-
-
-Start a terminal on your Linux/MacOS system and navigate to a directory where you want to store the `acdc-notebooks` repository. If you have never used a Unix-Shell (terminal) before, we strongly suggest you to do an [online tutorial](https://ubuntu.com/tutorials/command-line-for-beginners#1-overview) before you start this course. 
-
 We suggest you to navigate to the directory `~/Documents` which is located in you `~/home` directory and clone the `acdc-notebooks` repository there with the following command
+
 
 ```bash 
 git clone https://github.com/ika-rwth-aachen/acdc-notebooks.git
@@ -196,6 +178,14 @@ After cloning, your local `acdc-notebooks` directory should have the same conten
 ## Install Docker
 Docker is a tool designed to make it easier to create, deploy, and run applications by using **containers**. Containers are a **standardized unit** of software that allows developers to isolate their application from its environment and distribute safely it to any other environment. For the ACDC course, we created such a standardized container that allows every student to run our code without any manual installations of libraries or other programs. The requirements to use our container are an installation of **Docker Version 19.03 or later**. 
 
+## install Docker
+
+Now lets install the docker tool inside the WSL Ubuntu environment,
+```bash
+    sudo apt install docker.io
+```
+
+if you are using the docker desktop then make sure you remove the wsl2 as it's backend. 
 For the installation of docker, we refer to the official installation guide:
  
 - **Ubuntu**: [https://docs.docker.com/engine/install/ubuntu/](https://docs.docker.com/engine/install/ubuntu/)
