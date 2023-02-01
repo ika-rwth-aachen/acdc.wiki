@@ -177,8 +177,10 @@ After cloning, your local `acdc-notebooks` directory should have the same conten
 
 ## Install Docker
 Docker is a tool designed to make it easier to create, deploy, and run applications by using **containers**. Containers are a **standardized unit** of software that allows developers to isolate their application from its environment and distribute safely it to any other environment. For the ACDC course, we created such a standardized container that allows every student to run our code without any manual installations of libraries or other programs. The requirements to use our container are an installation of **Docker Version 19.03 or later**. 
-
-
+1. install the docker
+[install docker](https://dev.solita.fi/2021/12/21/docker-on-wsl2-without-docker-desktop.html)
+2. install the vscode and add wsl extension
+3. update the daemon.json file
 For the installation of docker, we refer to the official installation guide:
  
 - **Ubuntu**: [https://docs.docker.com/engine/install/ubuntu/](https://docs.docker.com/engine/install/ubuntu/)
