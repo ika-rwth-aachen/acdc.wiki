@@ -25,9 +25,12 @@ In order to run the code in the acdc github repository, it is necessary to insta
 
  and For simplicity, we generally recommend using the 
 
+
      ```bash 
-         wsl --install
+         wsl --install -d Ubuntu
      ```
+
+
 ![grafik](https://user-images.githubusercontent.com/64723708/216048550-cb894080-4af8-4d4b-9fdf-d1665545f15b.png)
 
 ### If this instruction works then you should skip step 1-step 3
