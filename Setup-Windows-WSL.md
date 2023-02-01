@@ -11,7 +11,7 @@ In this unit we will setup the WSL2(Windows Subsystem for Linux version2) enviro
 - [Install Docker](#install-docker)
 - [Download Docker Images](#download-docker-images)
 - [Start Docker Container](#start-docker-container)
-- [Start the JupyterLab introduction notebook](#start-the-jupyterlab-introduction-notebook)
+- [Start the ros environment](#start-the-ros-environment)
 
 <!-- /MarkdownTOC -->
 
