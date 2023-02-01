@@ -21,12 +21,14 @@ In order to run the code in the acdc github repository, it is necessary to insta
 ## Set up the WSL 2 Environment
 - Step 0 - Open the powershell with administrator rights 
 ![grafik](https://user-images.githubusercontent.com/64723708/216048085-21fd0feb-f60c-4541-9987-399e5bbfc1aa.png)
+![grafik](https://user-images.githubusercontent.com/64723708/216048361-5e34f8da-9742-4537-96eb-3d7241b191c2.png)
 
  and For simplicity, we generally recommend using the 
 
      ```bash 
          wsl --install
      ```
+![grafik](https://user-images.githubusercontent.com/64723708/216048550-cb894080-4af8-4d4b-9fdf-d1665545f15b.png)
 
 ### If this instruction works then you should skip step 1-step 3
 
@@ -61,6 +63,8 @@ Check the version of the wsl as 2 using
 ```bash
    wsl -l -v
 ```
+![grafik](https://user-images.githubusercontent.com/64723708/216049491-96713cdf-a597-4109-b2cf-b2b9a291f2a7.png)
+
 if it is 2 that is fine, if not try to install the neccesary kernel from this website
 Download the latest package:
         [WSL2 Linux kernel update package for x64 machines](https://wslstorestorage.blob.core.windows.net/wslblob/wsl_update_x64.msi)
@@ -80,6 +84,7 @@ Open PowerShell and run this command to set WSL 2 as the default version when in
 ```bash
     wsl --set-default-version 2
 ```
+![grafik](https://user-images.githubusercontent.com/64723708/216049260-5155bae3-9454-4975-bc04-6b9103697df3.png)
 
 - Step 6 - Install your Linux distribution of choice
 ```bash
