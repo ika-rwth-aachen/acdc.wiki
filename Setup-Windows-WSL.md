@@ -88,10 +88,6 @@ Open PowerShell and run this command to set WSL 2 as the default version when in
 ```
 ![grafik](https://user-images.githubusercontent.com/64723708/216049260-5155bae3-9454-4975-bc04-6b9103697df3.png)
 
-- Step 6 - Install your Linux distribution of choice
-```bash
-    wsl --set-version Ubuntu-20.04 2
-```
 
 ## install git and clone the acdc repository
 ## Install: VcXSrv X-Server- test it with the x clock
