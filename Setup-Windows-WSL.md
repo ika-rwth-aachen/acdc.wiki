@@ -25,6 +25,7 @@ In order to run the code in the acdc github repository, it is necessary to insta
          wsl --install
      ```
 
+#If this instruction works then you should skip step 1-step 3
 [wsl install](https://learn.microsoft.com/en-us/windows/wsl/install) to install Windows Subsystem for Linux, but if you're running an older build of Windows, that may not be supported. We have included the manual installation steps below.
 
 - Step 1 - Enable the Windows Subsystem for Linux
