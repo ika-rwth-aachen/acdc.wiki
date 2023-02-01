@@ -15,7 +15,7 @@ In this unit we will setup the WSL2(Windows Subsystem for Linux version2) enviro
 <!-- /MarkdownTOC -->
 
 
-In order use the ROS(Robot operating system) to run the code in the acdc github repository, it is necessary to install the ROS inside the Linux distribution Ubuntu. However for the Windows users, it will demand them to either dual-boot system or install the Virtual Machine inside the windows to use the Ubuntu. The one of the alternative for them, is to use the WSL provided by the Windows from the command line. Below we have provided the steps on how they can set up the WSL 2 for the windows and use it to run the acdc code inside it.
+In order to run the code in the acdc github repository, it is necessary to install the ROS(Robot operating system) inside the Linux distribution Ubuntu. However for the Windows users, it will demand them to either dual-boot system or install the Virtual Machine inside the windows to use the Ubuntu. The one of the alternative for them, is to use the WSL provided by the Windows from the command line. Below we have provided the steps on how they can set up the WSL 2 for the windows and use it to run the acdc code inside it.
   
 ## Set up the WSL 2 Environment
 - Step 0 - Open the powershell with administrator rights and For simplicity, we generally recommend using the [wsl --install](https://learn.microsoft.com/en-us/windows/wsl/install) to install Windows Subsystem for Linux, but if you're running an older build of Windows, that may not be supported. We have included the manual installation steps below.
