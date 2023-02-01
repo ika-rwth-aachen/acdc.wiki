@@ -5,9 +5,9 @@ In this unit we will setup the WSL2(Windows Subsystem for Linux version2) enviro
 <!-- MarkdownTOC autolink="true" -->
 
 - [Set up the WSL2 Environment](#set-up-the-WSL-2-Environment)
+- [Install the git and Clone `acdc` Repository](#clone-acdc-repository)
 - [Install Docker](#install-docker)
 - [Download Docker Images](#download-docker-images)
-- [Install the git and Clone `acdc` Repository](#clone-acdc-repository)
 - [Install: VcXSrv X-Server- test it](#Install-VcXSrv-X-Server-test-it)
 - [Start Docker Container](#start-docker-container)
 - [Start the ros environment](#start-the-ros-environment)
@@ -178,14 +178,7 @@ After cloning, your local `acdc-notebooks` directory should have the same conten
 ## Install Docker
 Docker is a tool designed to make it easier to create, deploy, and run applications by using **containers**. Containers are a **standardized unit** of software that allows developers to isolate their application from its environment and distribute safely it to any other environment. For the ACDC course, we created such a standardized container that allows every student to run our code without any manual installations of libraries or other programs. The requirements to use our container are an installation of **Docker Version 19.03 or later**. 
 
-## install Docker
 
-Now lets install the docker tool inside the WSL Ubuntu environment,
-```bash
-    sudo apt install docker.io
-```
-
-if you are using the docker desktop then make sure you remove the wsl2 as it's backend. 
 For the installation of docker, we refer to the official installation guide:
  
 - **Ubuntu**: [https://docs.docker.com/engine/install/ubuntu/](https://docs.docker.com/engine/install/ubuntu/)
