@@ -94,6 +94,42 @@ Open PowerShell and run this command to set WSL 2 as the default version when in
 
     Launch-Options: :0 -multiwindow -clipboard -nowgl -ac 
 ## install Docker
+
+Now lets install the docker tool inside the WSL Ubuntu environment,
+```bash
+    sudo apt install docker.io
+```
+
+if you are using the docker desktop then make sure you remove the wsl2 as it's backend.
+## Install software packages via apt on Ubuntu
+
+In Ubuntu, you can install and update software packages via the terminal ([Tutorial](https://tutorials.ubuntu.com/tutorial/command-line-for-beginners#2)), which is called **bash** in our case. The "Advanced Package Tool" apt is called from the terminal (terminal=command line interface).
+Download information and updates about new packages from remote package-hosting repositories:
+
+```bash
+sudo apt update
+```
+
+Now, install the latest package versions.
+
+```bash
+sudo apt upgrade
+```
+
+Now that you have an up-to-date Ubuntu distribution, you can install additional packages that might be required to clone our repositories or to execute Docker. 
+
+*  Git (package `git`) is a version control system, which we use for
+   * exchanging source code in between tutors and students
+   * tracking changes in the source code during development
+   * creating different so-called branches of the code, e.g. for individual exercises
+   * If needed, check out this [cheat sheet](https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=1&ved=2ahUKEwjRt92FycPlAhUBYlAKHToOBREQFjAAegQIABAC&url=https%3A%2F%2Fabout.gitlab.com%2Fimages%2Fpress%2Fgit-cheat-sheet.pdf&usg=AOvVaw2aQ2fhWOuLJ1WkQ6bZGjQu) for the most important git commands.
+
+Install `git` on Ubuntu using the following command:
+```bash
+sudo apt install git-all
+```
+
+Other libraries are currently not necessary to install, because we will use a Docker environment to compile and run our exercises.
 ## Download the docker image
 ## build it and Run the container
 ## Test it
