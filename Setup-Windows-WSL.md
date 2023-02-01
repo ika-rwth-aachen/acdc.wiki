@@ -170,5 +170,6 @@ This might need some time, depending on your internet connection. Also make sure
 Navigate to the local directory `${REPOSITORY}/docker` and execute `./run.sh`. This will start an **Docker container** instance based on the **Docker image** `rwthika/acdc:latest`, in which all required libraries are preinstalled. You can stop the container by pressing <kbd>Ctrl</kbd>+<kbd>C</kbd> in the terminal. If everything is setup correctly you will see the following:
 
 # Install: VcXSrv X-Server
+[install vcx server](https://sourceforge.net/projects/vcxsrv/)
 
     Launch-Options: :0 -multiwindow -clipboard -nowgl -ac 
