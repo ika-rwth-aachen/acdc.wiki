@@ -150,62 +150,66 @@ A. install the docker [install docker](https://dev.solita.fi/2021/12/21/docker-o
 
 a. Install pre-required packages\
 
-        ```bash
+```bash
           sudo apt update
           sudo apt install --no-install-recommends apt-transport-https ca-certificates curl gnupg2
-        ```
+```
 b. Configure package repository\
 
-        ```bash
+```bash
             source /etc/os-release
             curl -fsSL https://download.docker.com/linux/${ID}/gpg | sudo apt-key add -
             echo "deb [arch=amd64] https://download.docker.com/linux/${ID} ${VERSION_CODENAME} stable" | sudo tee /etc/apt/sources.list.d  /docker.list
            sudo apt update
-        ```
+```
 
 c. Install Docker\
 
-        ```bash
+```bash
             sudo apt install docker-ce docker-ce-cli containerd.io
-        ```
+```
    
 d. Add user to group\
 
-       ```bash
+```bash
             sudo usermod -aG docker $USER
-       ```
+```
 
 e. Configure dockerd\
 
-        ```bash
+```bash
             DOCKER_DIR=/mnt/wsl/shared-docker
             mkdir -pm o=,ug=rwx "$DOCKER_DIR"
             sudo chgrp docker "$DOCKER_DIR"
             sudo mkdir /etc/docker
-        ```
+```
 
 f. Edit docker daemon.json file \
-        ```bash
+
+```bash
             sudo <your_text_editor> /etc/docker/daemon.json
-        ```
+```
+
  Add the following code to this json file and save it\
-         ```bash
+```bash
              {
                 "hosts": ["unix:///mnt/wsl/shared-docker/docker.sock"]
              }
-         ```
+ ```
  
 ## Install the vscode and add wsl extension
-1. Install the [vscode](https://code.visualstudio.com/download) for the windows from available options, 
+
+1. Install the [vscode](https://code.visualstudio.com/download) for the windows from available options, follow the instructions and set it up .
+
 ![grafik](https://user-images.githubusercontent.com/64723708/217212511-c54ad6cb-b1d7-4e99-9554-7294afca9d49.png)
 
-follow the instructions and set it up .
+
 2. In order to use the vs code inside the wsl, you will need the WSL extension for the VS Code, 
-   Open Visual studio code from command line >> click on "Extensions" >> Search for "WSL" >> Click on the Install
+
+  ### Open Visual studio code from command line >> click on "Extensions" >> Search for "WSL" and click on it >> Click on the Install
    
    ![grafik](https://user-images.githubusercontent.com/64723708/217215336-ecd32a9a-caa0-4486-8da8-03f609aac732.png)
 
-3. update the daemon.json file, here open wsl and type this and save it,  code /etc/docker/daemon.json
 For the installation of docker,
 [another try](https://medium.com/geekculture/run-docker-in-windows-10-11-wsl-without-docker-desktop-a2a7eb90556d) we refer to the official installation guide:
 # Im stuck here
