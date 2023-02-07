@@ -143,10 +143,7 @@ A. Install the docker [install docker](https://dev.solita.fi/2021/12/21/docker-o
 
 1. Start by removing any old Docker related installations
 
-On Windows:
-```bash
-uninstall Docker Desktop
-```
+On Windows: From the powershell, go to the Docker Desktop and uninstall it
     
 On WSL2:
 
