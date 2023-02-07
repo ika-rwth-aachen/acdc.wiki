@@ -239,7 +239,137 @@ This might need some time, depending on your internet connection. Also make sure
     Launch-Options: :0 -multiwindow -clipboard -nowgl -ac 
 
 ## Start Docker Container
-Navigate to the local directory `${REPOSITORY}/docker` and execute `./run.sh`. This will start an **Docker container** instance based on the **Docker image** `rwthika/acdc:latest`, in which all required libraries are preinstalled. You can stop the container by pressing <kbd>Ctrl</kbd>+<kbd>C</kbd> in the terminal. 
+Navigate to the local directory `${REPOSITORY}/docker` and execute `./run.sh`. This will start an **Docker container** instance based on the **Docker image** `rwthika/acdc:latest`, in which ROS and all required libraries are preinstalled. You can stop the container by pressing <kbd>Ctrl</kbd>+<kbd>C</kbd> in the terminal. If everything is setup correctly you will see the following:
+
+```bash
+GPUs: none
+
+Starting container ...
+  Name: ros
+  Image: rwthika/acdc:latest
+
+
+The container is running.
+
+Execute the run script again from another terminal to open a shell in the container.
+Alternatively, the container could have been launched with '-a' to attach directly.
+Press Ctrl+Z followed and issue 'bg' to put this process into the background.
+Press Ctrl+C to stop the container.
+```
+
+Now, open a second terminal and navigate again to `${REPOSITORY}/docker`. Then, execute `./run.sh` again to open a shell inside the running container. You should see this:
+
+```bash
+Attaching to running container ...
+  Name: ros
+  Image: rwthika/acdc:latest
+
+=== ROS Docker Container =======================================================
+
+Container setup:
+- Ubuntu: 20.04.4 LTS (Focal Fossa) (user: rosuser, password: rosuser)
+- Architecture: x86_64
+- CUDA: 11.2.152
+- cuDNN: 8.1.0
+- TensorRT: 7.2.2
+- Python: 3.8.10
+- TensorFlow Python: 2.8.0
+- TensorFlow C/C++: 2.8
+- ROS: noetic
+- CMake: 3.16.3
+
+Available GPUs: 0
+
+
+Template Commands: (https://gitlab.ika.rwth-aachen.de/automated-driving/docker#templates)
+- Create new ROS package:            ros-add-package
+  - Add node to package:               ros-add-node
+  - Add nodelet to package:            ros-add-nodelet
+- Initialize ROS GitLab repository:  ros-init-repo
+
+rosuser@<HOST>:~/ws/catkin_workspace$ 
+```
+
+The whole `acdc` folder is mounted from your host file system into the container. That means, all changes in the source codes or other files are mirrored into the container, and vice-versa! Note that your current working directory *inside the container* is `/home/rosuser/ws/catkin_workspace`. You basically have now a second Linux System running on your machine inside a Docker container.
+
+
+## Docker GUI Test
+Please test if the GUI is working for you. Please run `rqt` in the terminal. An empty window should pop up now:
+
+![image](uploads/b96405868b7b90f78e5b6495d92c0038/image.png)
+
+:warning: In case you experienced errors during the GUI test, please revise the **Troubleshooting** section below.
+
+
+## Docker RVIZ Test
+We also want to test if [RVIZ](https://wiki.ros.org/rviz) is working for you. RVIZ is an important 3D visualization tool for ROS. Now, you can press <kbd>Ctrl</kbd>+<kbd>C</kbd> in the terminal where you ran `rqt` in order to cancel it. Open another (3rd) terminal and run `./run.sh` to enter the container. 
+
+Now you have three terminals. Execute `roscore` in the second one to start a ROS Master and execute `rviz` in the third one to start RVIZ:
+
+1. Initial `./run.sh`
+2. Execute `roscore` in the container
+3. Execute `rviz` in the container
+
+You should now see an empty RVIZ window as in the image below
+
+![image](uploads/empty_rviz.png)
+
+
+Congratulations, you successfully set up your coding environment! You may now press <kbd>Ctrl</kbd>+<kbd>C</kbd> in the terminal where you opened `rviz` to close the application again.
+
+If that is working, please read the `Hints` below and continue with the next tutorial. There, we will compile the code in the workspace and then test the first ROS application.
+
+:warning: In case you experienced errors during the RVIZ test, please revise the **Troubleshooting** section below.
+
+
+##  Hints
+- You can escape the container by just writing ```exit``` or pressing <kbd>Ctrl</kbd>+<kbd>C</kbd> in the container's terminal.
+- You can attach to the same container multiple times by calling ```./run.sh``` again in several terminals.
+- When using the `./run.sh` script: directories `catkin_workspace` and `bag` are shared both on your host machine and the docker container! That means you can drop of files (such as `.bag` files) into `bag` and access them from the container. Further, you can edit the code from your local machine and all changes also happen in the container.
+
+
+## Troubleshooting GUI and Docker
+Check if your error matches one of the following common errors. If you still have problems open an issue on Github.
+
+### GUI does not work using Docker
+You might see an error message similar to this:
+```
+QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-root'
+No protocol specified
+QXcbConnection: Could not connect to display :0
+Could not connect to any X display.
+```
+Execute the command in Ubuntu before you start the docker container
+```bash
+xhost +local:root
+```
+After working with the docker container you should remove the non-network local connections from the access control list 
+```bash
+xhost -local:root
+```
+
+But there are also some other solutions. You may check out this [Link](https://wiki.ros.org/docker/Tutorials/GUI).
+
+### GUI does not work using Docker and a GPU
+A different error might occur when you are using a GPU and if you want to start RVIZ
+![image](uploads/ba89bead505f21961dbcdbd1a8a78eb4/image.png)
+
+
+Please rebuild the docker container on you computer in that case! Execute the following commands:
+
+```bash
+${repository}/docker$ make clean
+${repository}/docker$ make build
+```
+
+### RVIZ is not showing content correctly
+If the LIDAR-points are hardly visible (unlike in the images above), you are probably facing and issue with RVIZ and software emulated hardware acceleration. E
+
+Execute the following line on your host machine
+```bash
+echo "export LIBGL_ALWAYS_SOFTWARE=1" >> ~/.bashrc
+```
+to turn off hardware acceleration for the visualization, which usually causes this bug and restart your terminal.
 
 Thank You!
 
