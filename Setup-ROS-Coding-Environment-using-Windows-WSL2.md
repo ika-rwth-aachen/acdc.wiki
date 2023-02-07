@@ -81,7 +81,7 @@ Caveat: On non-English Windows versions, you might have to modify the search tex
 
 Once the installation is complete, move on to the next step - setting WSL 2 as your default version when installing new Linux distributions. (Skip this step if you want your new Linux installs to be set to WSL 1).
 
-- **Step 5 **- Set WSL 2 as your default version
+- **Step 5 ** - Set WSL 2 as your default version
 
 Open PowerShell and run this command to set WSL 2 as the default version when installing a new Linux distribution:
 ```bash
@@ -89,7 +89,7 @@ Open PowerShell and run this command to set WSL 2 as the default version when in
 ```
 ![grafik](https://user-images.githubusercontent.com/64723708/216049260-5155bae3-9454-4975-bc04-6b9103697df3.png)
 
--**Step 6** - First navigate to the Ubuntu with the following command,
+- **Step 6** - First navigate to the Ubuntu with the following command,
 ```bash
  wsl
 ```
