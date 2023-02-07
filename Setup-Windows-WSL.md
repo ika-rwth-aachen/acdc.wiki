@@ -6,6 +6,7 @@ In this unit we will setup the WSL2(Windows Subsystem for Linux version2) enviro
 - [Set up the WSL2 Environment](#set-up-the-WSL-2-Environment)
 - [Install the git and Clone `acdc` Repository](#clone-acdc-repository)
 - [Install Docker](#install-docker)
+- [Install the vscode and add wsl extension](#install the vscode and add wsl extension)
 - [Download Docker Images](#download-docker-images)
 - [Install: VcXSrv X-Server- test it](#Install-VcXSrv-X-Server-test-it)
 - [Start Docker Container](#start-docker-container)
@@ -196,7 +197,12 @@ f. Edit docker daemon.json file \
                 "hosts": ["unix:///mnt/wsl/shared-docker/docker.sock"]
              }
  ```
- 
+ - Test your installation of docker with 
+
+  ```bash
+  docker run hello-world
+  ```
+
 ## Install the vscode and add wsl extension
 
 1. Install the [vscode](https://code.visualstudio.com/download) for the windows from available options, follow the instructions and set it up .
@@ -211,11 +217,7 @@ f. Edit docker daemon.json file \
    ![grafik](https://user-images.githubusercontent.com/64723708/217215336-ecd32a9a-caa0-4486-8da8-03f609aac732.png)
 
 
-- Test your installation of docker with 
 
-  ```bash
-  docker run hello-world
-  ```
 
 
 ## Download Docker Images
@@ -231,8 +233,8 @@ docker pull rwthika/acdc:latest
 ```
 This might need some time, depending on your internet connection. Also make sure, that you Linux/MacOS system has enough disk space available.
 
-## Install: [VcXSrv X-Server](https://sourceforge.net/projects/vcxsrv/)
-1. Download the VcXSrv X-server from the above link and click on the executable in the download folder and complete the installation
+## Install VcXSrv X-Server: 
+1. Download the VcXSrv X-server from the [link](https://sourceforge.net/projects/vcxsrv/) and click on the executable in the download folder and complete the installation
 
     Launch-Options: :0 -multiwindow -clipboard -nowgl -ac 
 
