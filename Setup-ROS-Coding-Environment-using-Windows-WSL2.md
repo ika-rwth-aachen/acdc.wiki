@@ -1,4 +1,4 @@
-In this unit we will setup the WSL2(Windows Subsystem for Linux version2) environment, which is necessary to complete the ROS exercises.
+In this unit we will setup the WSL2 (Windows Subsystem for Linux version2) environment, which is necessary to complete the ROS exercises.
 
 ## Contents
 <!-- MarkdownTOC autolink="true" -->
@@ -19,27 +19,28 @@ In order to run the code in the acdc github repository, it is necessary to insta
   
 
 ## Set up the WSL 2 Environment
-- Step 0 - Open the powershell with administrator rights 
+
+- **Step 0** - Open the powershell with administrator rights 
 ![grafik](https://user-images.githubusercontent.com/64723708/216048085-21fd0feb-f60c-4541-9987-399e5bbfc1aa.png)
 ![grafik](https://user-images.githubusercontent.com/64723708/216048361-5e34f8da-9742-4537-96eb-3d7241b191c2.png)
 
  and For simplicity, we generally recommend using the 
 
-   ```bash 
-         wsl --install -d Ubuntu
-   ```
+```bash 
+     wsl --install -d Ubuntu
+```
 
 
-![grafik](https://user-images.githubusercontent.com/64723708/216050390-c54dfffb-aa05-4757-9f41-701aa362003a.png)
 
-### If this instruction works then you should skip step 1-step 3
 
-[wsl install](https://learn.microsoft.com/en-us/windows/wsl/install) to install Windows Subsystem for Linux, but if you're running an older build of Windows, that may not be supported. We have included the manual installation steps below.
+### If this instruction works then you should skip **Step 1 to Step 3**
+
+[WSL2 install](https://learn.microsoft.com/en-us/windows/wsl/install) to install Windows Subsystem for Linux, but if you're running an older build of Windows, that may not be supported. We have included the manual installation steps below.
 
 - **Step 1** - Enable the Windows Subsystem for Linux
-   ```bash
-       dism.exe /online /enable-feature /featurename:Microsoft-Windows-Subsystem-Linux /all /norestart
-   ```
+```bash
+     dism.exe /online /enable-feature /featurename:Microsoft-Windows-Subsystem-Linux /all /norestart
+```
 
 - **Step 2** - Check requirements for running WSL 2
 
@@ -67,7 +68,7 @@ Check the version of the wsl as 2 using
 ```
 ![grafik](https://user-images.githubusercontent.com/64723708/216049491-96713cdf-a597-4109-b2cf-b2b9a291f2a7.png)
 
-if it is 2 that is fine, if not try to install the neccesary kernel from this website
+If it is 2 that is fine, if not try to install the neccesary kernel from this website
 Download the latest package:
         [WSL2 Linux kernel update package for x64 machines](https://wslstorestorage.blob.core.windows.net/wslblob/wsl_update_x64.msi)
 Note:
@@ -80,7 +81,7 @@ Caveat: On non-English Windows versions, you might have to modify the search tex
 
 Once the installation is complete, move on to the next step - setting WSL 2 as your default version when installing new Linux distributions. (Skip this step if you want your new Linux installs to be set to WSL 1).
 
-- Step 5 - Set WSL 2 as your default version
+- **Step 5 **- Set WSL 2 as your default version
 
 Open PowerShell and run this command to set WSL 2 as the default version when installing a new Linux distribution:
 ```bash
@@ -88,7 +89,7 @@ Open PowerShell and run this command to set WSL 2 as the default version when in
 ```
 ![grafik](https://user-images.githubusercontent.com/64723708/216049260-5155bae3-9454-4975-bc04-6b9103697df3.png)
 
-First navigate to the Ubuntu with the following command,
+-**Step 6** - First navigate to the Ubuntu with the following command,
 ```bash
  wsl
 ```
@@ -136,7 +137,7 @@ git clone --recurse-submodules https://github.com/ika-rwth-aachen/acdc.git
 ## Install Docker
 Docker is a tool designed to make it easier to create, deploy, and run applications by using **containers**. Containers are a **standardized unit** of software that allows developers to isolate their application from its environment and distribute safely it to any other environment. For the ACDC course, we created such a standardized container that allows every student to run our code without any manual installations of libraries or other programs. The requirements to use our container are an installation of **Docker Version 19.03 or later**. 
 
-A. install the docker [install docker](https://dev.solita.fi/2021/12/21/docker-on-wsl2-without-docker-desktop.html)
+A. Install the docker [install docker](https://dev.solita.fi/2021/12/21/docker-on-wsl2-without-docker-desktop.html)
 
 1. Start by removing any old Docker related installations
 
@@ -238,9 +239,28 @@ docker pull rwthika/acdc:latest
 This might need some time, depending on your internet connection. Also make sure, that you Linux/MacOS system has enough disk space available.
 
 ## Install VcXSrv X-Server: 
-Explain why we need this software
+To run applications with graphical output (RViz), you need to install an X Server on Windows. 
 
 Download the VcXSrv X-server from the [link](https://sourceforge.net/projects/vcxsrv/) and click on the executable in the download folder and complete the installation
+After you have installed VcXsrv, you also need to configure WSL to use it. To do so modify you .bashrc as follows
+```bash
+echo "export DISPLAY=:0" >> ~/.bashrc
+source ~/.bashrc
+```
+
+enable X-forwarindg by setting DISPLAY in .bashrc
+open the /.bashrc and paste following code at the end,
+```bash
+  # WSL2 (only works with OpenConnect)
+  export DISPLAY=$(ip route list default | awk '{print $3}'):0 # WSL2
+
+  # WSL1 (also works with Cisco AnyConnect)
+  export DISPLAY="localhost:0.0"
+```
+```
+Finally, launch VcXsrv from the start menu. You can keep all default settings except Native opengl which needs to be unchecked. Otherwise applications such as rviz do not run as expected.
+
+
 
 
 ## Start Docker Container
