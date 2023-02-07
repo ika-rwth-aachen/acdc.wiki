@@ -27,7 +27,7 @@ In order to run the code in the acdc github repository, it is necessary to insta
  and For simplicity, we generally recommend using the 
 
 ```bash 
-     wsl --install -d Ubuntu
+wsl --install -d Ubuntu
 ```
 
 
@@ -39,7 +39,7 @@ In order to run the code in the acdc github repository, it is necessary to insta
 
 - **Step 1** - Enable the Windows Subsystem for Linux
 ```bash
-     dism.exe /online /enable-feature /featurename:Microsoft-Windows-Subsystem-Linux /all /norestart
+dism.exe /online /enable-feature /featurename:Microsoft-Windows-Subsystem-Linux /all /norestart
 ```
 
 - **Step 2** - Check requirements for running WSL 2
@@ -55,7 +55,7 @@ Before installing WSL 2, you must enable the Virtual Machine Platform optional f
 
 Open PowerShell as Administrator and run:
 ```bash
-    dism.exe /online /enable-feature /featurename:VirtualMachinePlatform /all /norestart
+dism.exe /online /enable-feature /featurename:VirtualMachinePlatform /all /norestart
 ```
 
 Restart your machine to complete the WSL install and update to WSL 2.
@@ -64,7 +64,7 @@ Restart your machine to complete the WSL install and update to WSL 2.
 Check the version of the wsl as 2 using 
 
 ```bash
-   wsl -l -v
+wsl -l -v
 ```
 ![grafik](https://user-images.githubusercontent.com/64723708/216049491-96713cdf-a597-4109-b2cf-b2b9a291f2a7.png)
 
@@ -74,7 +74,7 @@ Download the latest package:
 Note:
 If you're using an ARM64 machine, please download the [ARM64 package](https://wslstorestorage.blob.core.windows.net/wslblob/wsl_update_arm64.msi) instead. If you're not sure what kind of machine you have, open Command Prompt or PowerShell and enter: 
 ```bash
-    systeminfo | find"System Type" 
+ systeminfo | find"System Type" 
 ``` 
 Caveat: On non-English Windows versions, you might have to modify the search text, translating the "System Type" string. You may also need to escape the quotations for the find command.
     Run the update package downloaded in the previous step. (Double-click to run - you will be prompted for elevated permissions, select ‘yes’ to approve this installation.)
@@ -85,13 +85,13 @@ Once the installation is complete, move on to the next step - setting WSL 2 as y
 
 Open PowerShell and run this command to set WSL 2 as the default version when installing a new Linux distribution:
 ```bash
-    wsl --set-default-version 2
+wsl --set-default-version 2
 ```
 ![grafik](https://user-images.githubusercontent.com/64723708/216049260-5155bae3-9454-4975-bc04-6b9103697df3.png)
 
 - **Step 6** - First navigate to the Ubuntu with the following command,
 ```bash
- wsl
+wsl
 ```
 ## Install git and clone the acdc repository
 
