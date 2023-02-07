@@ -62,11 +62,13 @@ dism.exe /online /enable-feature /featurename:VirtualMachinePlatform /all /nores
 Restart your machine to complete the WSL install and update to WSL 2.
 
 - **Step 4** - Download the Linux kernel update package
-Check the version of the wsl as 2 using 
+Check the version of the wsl as 2 using following command from the powershell/command-line
 
 ```bash
 wsl -l -v
 ```
+![grafik](https://user-images.githubusercontent.com/64723708/217278372-b346fa85-1b33-4537-8ea0-5073a162ae91.png)
+
 ![grafik](https://user-images.githubusercontent.com/64723708/216049491-96713cdf-a597-4109-b2cf-b2b9a291f2a7.png)
 
 If it is 2 that is fine, if not try to install the neccesary kernel from this website
