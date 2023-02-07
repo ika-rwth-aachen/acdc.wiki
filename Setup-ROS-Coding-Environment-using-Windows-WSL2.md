@@ -8,7 +8,7 @@ In this unit we will setup the WSL2(Windows Subsystem for Linux version2) enviro
 - [Install Docker](#install-docker)
 - [Install the vscode and add wsl extension](#install-the-vscode-and-add-wsl-extension)
 - [Download Docker Images](#download-docker-images)
-- [Install: VcXSrv X-Server- test it](#Install-VcXSrv-X-Server-test-it)
+- [Install: VcXSrv X-Server](#Install-VcXSrv-X-Server)
 - [Start Docker Container](#start-docker-container)
 
 
