@@ -67,7 +67,6 @@ Check the version of the wsl as 2 using following command from the powershell/co
 ```bash
 wsl -l -v
 ```
-![grafik](https://user-images.githubusercontent.com/64723708/217278372-b346fa85-1b33-4537-8ea0-5073a162ae91.png)
 
 ![grafik](https://user-images.githubusercontent.com/64723708/216049491-96713cdf-a597-4109-b2cf-b2b9a291f2a7.png)
 
