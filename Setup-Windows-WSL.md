@@ -6,7 +6,7 @@ In this unit we will setup the WSL2(Windows Subsystem for Linux version2) enviro
 - [Set up the WSL2 Environment](#set-up-the-WSL-2-Environment)
 - [Install the git and Clone `acdc` Repository](#clone-acdc-repository)
 - [Install Docker](#install-docker)
-- [Install the vscode and add wsl extension](#install the vscode and add wsl extension)
+- [Install the vscode and add wsl extension](#install-the-vscode-and-add-wsl-extension)
 - [Download Docker Images](#download-docker-images)
 - [Install: VcXSrv X-Server- test it](#Install-VcXSrv-X-Server-test-it)
 - [Start Docker Container](#start-docker-container)
