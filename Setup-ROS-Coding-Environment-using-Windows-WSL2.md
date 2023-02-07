@@ -36,19 +36,19 @@ In order to run the code in the acdc github repository, it is necessary to insta
 
 [wsl install](https://learn.microsoft.com/en-us/windows/wsl/install) to install Windows Subsystem for Linux, but if you're running an older build of Windows, that may not be supported. We have included the manual installation steps below.
 
-- Step 1 - Enable the Windows Subsystem for Linux
+- **Step 1** - Enable the Windows Subsystem for Linux
    ```bash
        dism.exe /online /enable-feature /featurename:Microsoft-Windows-Subsystem-Linux /all /norestart
    ```
 
-- Step 2 - Check requirements for running WSL 2
+- **Step 2** - Check requirements for running WSL 2
 
    To update to WSL 2, you must be running Windows 10...
 
     For x64 systems: Version 1903 or later, with Build 18362 or later.
     For ARM64 systems: Version 2004 or later, with Build 19041 or later.
 
-- Step 3 - Enable Virtual Machine feature
+- **Step 3** - Enable Virtual Machine feature
 
 Before installing WSL 2, you must enable the Virtual Machine Platform optional feature. Your machine will require [virtualization capabilities](https://learn.microsoft.com/en-us/windows/wsl/troubleshooting#error-0x80370102-the-virtual-machine-could-not-be-started-because-a-required-feature-is-not-installed) to use this feature.
 
@@ -59,7 +59,7 @@ Open PowerShell as Administrator and run:
 
 Restart your machine to complete the WSL install and update to WSL 2.
 
-- Step 4 - Download the Linux kernel update package
+- **Step 4** - Download the Linux kernel update package
 Check the version of the wsl as 2 using 
 
 ```bash
@@ -128,10 +128,10 @@ cd Documents/
 ```
 
 ```bash 
-git clone https://github.com/ika-rwth-aachen/acdc.git
+git clone --recurse-submodules https://github.com/ika-rwth-aachen/acdc.git
 ```
 
-* Note that you can clone the repository to any directory on your machine you want. This might be `~/Documents/acdc` or `~/acdc` or some other directory.
+**Note** that you can clone the repository to any directory on your machine you want. This might be `~/Documents/acdc` or `~/acdc` or some other directory.
 
 ## Install Docker
 Docker is a tool designed to make it easier to create, deploy, and run applications by using **containers**. Containers are a **standardized unit** of software that allows developers to isolate their application from its environment and distribute safely it to any other environment. For the ACDC course, we created such a standardized container that allows every student to run our code without any manual installations of libraries or other programs. The requirements to use our container are an installation of **Docker Version 19.03 or later**. 
@@ -140,66 +140,68 @@ A. install the docker [install docker](https://dev.solita.fi/2021/12/21/docker-o
 
 1. Start by removing any old Docker related installations
 
-    On Windows:
-    ```bash
-        uninstall Docker Desktop
-    ```
-    
-    On WSL2:
-   ```bash
-       sudo apt remove docker docker-engine docker.io containerd runc
-   ```
-2. Continue on WSL2 with the following,\
-
-a. Install pre-required packages\
-
+On Windows:
 ```bash
-          sudo apt update
-          sudo apt install --no-install-recommends apt-transport-https ca-certificates curl gnupg2
+uninstall Docker Desktop
 ```
-b. Configure package repository\
+    
+On WSL2:
 
 ```bash
-            source /etc/os-release
-            curl -fsSL https://download.docker.com/linux/${ID}/gpg | sudo apt-key add -
-            echo "deb [arch=amd64] https://download.docker.com/linux/${ID} ${VERSION_CODENAME} stable" | sudo tee /etc/apt/sources.list.d  /docker.list
+sudo apt remove docker docker-engine docker.io containerd runc
+```
+
+2. Continue on WSL2 with the following,
+
+a. Install pre-required packages
+
+```bash
+sudo apt update
+sudo apt install --no-install-recommends apt-transport-https ca-certificates curl gnupg2
+```
+b. Configure package repository
+
+```bash
+source /etc/os-release
+curl -fsSL https://download.docker.com/linux/${ID}/gpg | sudo apt-key add -
+echo "deb [arch=amd64] https://download.docker.com/linux/${ID} ${VERSION_CODENAME} stable" | sudo tee /etc/apt/sources.list.d  /docker.list
            sudo apt update
 ```
 
-c. Install Docker\
+c. Install Docker
 
 ```bash
-            sudo apt install docker-ce docker-ce-cli containerd.io
+sudo apt install docker-ce docker-ce-cli containerd.io
 ```
    
-d. Add user to group\
+d. Add user to group
 
 ```bash
-            sudo usermod -aG docker $USER
+sudo usermod -aG docker $USER
 ```
 
-e. Configure dockerd\
+e. Configure dockerd
 
 ```bash
-            DOCKER_DIR=/mnt/wsl/shared-docker
-            mkdir -pm o=,ug=rwx "$DOCKER_DIR"
-            sudo chgrp docker "$DOCKER_DIR"
-            sudo mkdir /etc/docker
+DOCKER_DIR=/mnt/wsl/shared-docker
+mkdir -pm o=,ug=rwx "$DOCKER_DIR"
+sudo chgrp docker "$DOCKER_DIR"
+sudo mkdir /etc/docker
 ```
 
-f. Edit docker daemon.json file \
+f. Edit docker daemon.json file 
 
 ```bash
-            sudo <your_text_editor> /etc/docker/daemon.json
+sudo <your_text_editor> /etc/docker/daemon.json
 ```
 
- Add the following code to this json file and save it\
+ Add the following code to this json file and save it
 ```bash
-             {
-                "hosts": ["unix:///mnt/wsl/shared-docker/docker.sock"]
-             }
+{
+    "hosts": ["unix:///mnt/wsl/shared-docker/docker.sock"]
+}
  ```
- - Test your installation of docker with 
+ Test your installation of docker with 
 
   ```bash
   docker run hello-world
@@ -236,7 +238,9 @@ docker pull rwthika/acdc:latest
 This might need some time, depending on your internet connection. Also make sure, that you Linux/MacOS system has enough disk space available.
 
 ## Install VcXSrv X-Server: 
-1. Download the VcXSrv X-server from the [link](https://sourceforge.net/projects/vcxsrv/) and click on the executable in the download folder and complete the installation
+Explain why we need this software
+
+Download the VcXSrv X-server from the [link](https://sourceforge.net/projects/vcxsrv/) and click on the executable in the download folder and complete the installation
 
 
 ## Start Docker Container
@@ -346,49 +350,6 @@ If that is working, please read the `Hints` below and continue with the next tut
 - You can attach to the same container multiple times by calling ```./run.sh``` again in several terminals.
 - When using the `./run.sh` script: directories `catkin_workspace` and `bag` are shared both on your host machine and the docker container! That means you can drop of files (such as `.bag` files) into `bag` and access them from the container. Further, you can edit the code from your local machine and all changes also happen in the container.
 
-
-## Troubleshooting GUI and Docker
-Check if your error matches one of the following common errors. If you still have problems open an issue on Github.
-
-### GUI does not work using Docker
-You might see an error message similar to this:
-```
-QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-root'
-No protocol specified
-QXcbConnection: Could not connect to display :0
-Could not connect to any X display.
-```
-Execute the command in Ubuntu before you start the docker container
-```bash
-xhost +local:root
-```
-After working with the docker container you should remove the non-network local connections from the access control list 
-```bash
-xhost -local:root
-```
-
-But there are also some other solutions. You may check out this [Link](https://wiki.ros.org/docker/Tutorials/GUI).
-
-### GUI does not work using Docker and a GPU
-A different error might occur when you are using a GPU and if you want to start RVIZ
-![image](uploads/ba89bead505f21961dbcdbd1a8a78eb4/image.png)
-
-
-Please rebuild the docker container on you computer in that case! Execute the following commands:
-
-```bash
-${repository}/docker$ make clean
-${repository}/docker$ make build
-```
-
-### RVIZ is not showing content correctly
-If the LIDAR-points are hardly visible (unlike in the images above), you are probably facing and issue with RVIZ and software emulated hardware acceleration. E
-
-Execute the following line on your host machine
-```bash
-echo "export LIBGL_ALWAYS_SOFTWARE=1" >> ~/.bashrc
-```
-to turn off hardware acceleration for the visualization, which usually causes this bug and restart your terminal.
 
 Thank You!
 
