@@ -1,4 +1,3 @@
-
 In this unit we will setup the WSL2(Windows Subsystem for Linux version2) environment, which is necessary to complete the ROS exercises.
 
 ## Contents
@@ -133,9 +132,63 @@ git clone https://github.com/ika-rwth-aachen/acdc.git
 
 ## Install Docker
 Docker is a tool designed to make it easier to create, deploy, and run applications by using **containers**. Containers are a **standardized unit** of software that allows developers to isolate their application from its environment and distribute safely it to any other environment. For the ACDC course, we created such a standardized container that allows every student to run our code without any manual installations of libraries or other programs. The requirements to use our container are an installation of **Docker Version 19.03 or later**. 
-1. install the docker
-[install docker](https://dev.solita.fi/2021/12/21/docker-on-wsl2-without-docker-desktop.html)
-2. install the vscode and add wsl extension
+
+A. install the docker [install docker](https://dev.solita.fi/2021/12/21/docker-on-wsl2-without-docker-desktop.html)
+
+1. Start by removing any old Docker related installations
+
+    On Windows: ```bash uninstall Docker Desktop```
+    On WSL2: ```bash sudo apt remove docker docker-engine docker.io containerd runc```
+2. Continue on WSL2 with the following
+
+a. Install pre-required packages
+        ```bash
+        sudo apt update
+        sudo apt install --no-install-recommends apt-transport-https ca-certificates curl gnupg2
+        ```
+b. Configure package repository
+        ```bash
+        source /etc/os-release
+        curl -fsSL https://download.docker.com/linux/${ID}/gpg | sudo apt-key add -
+        echo "deb [arch=amd64] https://download.docker.com/linux/${ID} ${VERSION_CODENAME} stable" | sudo tee /etc/apt/sources.list.d/docker.list
+        sudo apt update
+        ```
+
+c. Install Docker
+        ```bash
+            sudo apt install docker-ce docker-ce-cli containerd.io
+        ```
+   
+d. Add user to group
+       ```bash
+            sudo usermod -aG docker $USER
+       ```
+
+e. Configure dockerd
+        ```bash
+        DOCKER_DIR=/mnt/wsl/shared-docker
+        mkdir -pm o=,ug=rwx "$DOCKER_DIR"
+        sudo chgrp docker "$DOCKER_DIR"
+        sudo mkdir /etc/docker
+        ```
+
+f. Edit docker daemon.json file 
+        ```bash
+            sudo <your_text_editor> /etc/docker/daemon.json
+        ```
+ Add the following code to this json file and save it
+         ```bash
+             {
+                "hosts": ["unix:///mnt/wsl/shared-docker/docker.sock"]
+             }
+         ```
+ 
+## Install the vscode and add wsl extension
+1. Install the [vscode](https://code.visualstudio.com/download) for the windows from available options, 
+![grafik](https://user-images.githubusercontent.com/64723708/217212511-c54ad6cb-b1d7-4e99-9554-7294afca9d49.png)
+
+follow the instructions and set it up .
+2. In order to use the vs code inside the wsl, you will need the WSL extension for the 
 3. update the daemon.json file, here open wsl and type this and save it,  code /etc/docker/daemon.json
 For the installation of docker,
 [another try](https://medium.com/geekculture/run-docker-in-windows-10-11-wsl-without-docker-desktop-a2a7eb90556d) we refer to the official installation guide:
