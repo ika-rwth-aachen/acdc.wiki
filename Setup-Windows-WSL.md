@@ -10,7 +10,7 @@ In this unit we will setup the WSL2(Windows Subsystem for Linux version2) enviro
 - [Download Docker Images](#download-docker-images)
 - [Install: VcXSrv X-Server- test it](#Install-VcXSrv-X-Server-test-it)
 - [Start Docker Container](#start-docker-container)
-- [Start the ros environment](#start-the-ros-environment)
+
 
 <!-- /MarkdownTOC -->
 
