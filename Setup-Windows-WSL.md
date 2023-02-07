@@ -210,17 +210,9 @@ f. Edit docker daemon.json file \
    
    ![grafik](https://user-images.githubusercontent.com/64723708/217215336-ecd32a9a-caa0-4486-8da8-03f609aac732.png)
 
-For the installation of docker,
-[another try](https://medium.com/geekculture/run-docker-in-windows-10-11-wsl-without-docker-desktop-a2a7eb90556d) we refer to the official installation guide:
-# Im stuck here
-- **Ubuntu**: [https://docs.docker.com/engine/install/ubuntu/](https://docs.docker.com/engine/install/ubuntu/)
-- **MacOS**: [https://docs.docker.com/desktop/install/mac-install/](https://docs.docker.com/desktop/install/mac-install/)
+
 - Test your installation of docker with 
-  ```bash
-  sudo docker run hello-world
-  ```
-- **Note** that you will have to execute the docker commands with **root-privileges** (`sudo`) if you have not added your user to a docker group [https://docs.docker.com/engine/install/linux-postinstall/#manage-docker-as-a-non-root-user](https://docs.docker.com/engine/install/linux-postinstall/#manage-docker-as-a-non-root-user)
-- Now it should work without `sudo`(You need to restart your machine after the previous step): 
+
   ```bash
   docker run hello-world
   ```
@@ -239,12 +231,14 @@ docker pull rwthika/acdc:latest
 ```
 This might need some time, depending on your internet connection. Also make sure, that you Linux/MacOS system has enough disk space available.
 
-# Install: VcXSrv X-Server
-[install vcx server](https://sourceforge.net/projects/vcxsrv/)
+## Install: [VcXSrv X-Server](https://sourceforge.net/projects/vcxsrv/)
+1. Download the VcXSrv X-server from the above link and click on the executable in the download folder and complete the installation
 
     Launch-Options: :0 -multiwindow -clipboard -nowgl -ac 
 
 ## Start Docker Container
-Navigate to the local directory `${REPOSITORY}/docker` and execute `./run.sh`. This will start an **Docker container** instance based on the **Docker image** `rwthika/acdc:latest`, in which all required libraries are preinstalled. You can stop the container by pressing <kbd>Ctrl</kbd>+<kbd>C</kbd> in the terminal. If everything is setup correctly you will see the following:
+Navigate to the local directory `${REPOSITORY}/docker` and execute `./run.sh`. This will start an **Docker container** instance based on the **Docker image** `rwthika/acdc:latest`, in which all required libraries are preinstalled. You can stop the container by pressing <kbd>Ctrl</kbd>+<kbd>C</kbd> in the terminal. 
+
+Thank You!
 
 
