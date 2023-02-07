@@ -136,7 +136,7 @@ git clone --recurse-submodules https://github.com/ika-rwth-aachen/acdc.git
 
 **Note** that you can clone the repository to any directory on your machine you want. This might be `~/Documents/acdc` or `~/acdc` or some other directory.
 
-## Install Docker
+## Install Docker[fix](https://nickjanetakis.com/blog/install-docker-in-wsl-2-without-docker-desktop)
 Docker is a tool designed to make it easier to create, deploy, and run applications by using **containers**. Containers are a **standardized unit** of software that allows developers to isolate their application from its environment and distribute safely it to any other environment. For the ACDC course, we created such a standardized container that allows every student to run our code without any manual installations of libraries or other programs. The requirements to use our container are an installation of **Docker Version 19.03 or later**. 
 
 A. Install the docker [install docker](https://dev.solita.fi/2021/12/21/docker-on-wsl2-without-docker-desktop.html)
