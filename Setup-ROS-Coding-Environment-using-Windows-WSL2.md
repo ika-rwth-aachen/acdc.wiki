@@ -93,7 +93,7 @@ Open PowerShell and run this command to set WSL 2 as the default version when in
 ```bash
  wsl
 ```
-## install git and clone the acdc repository
+## Install git and clone the acdc repository
 
 In Ubuntu, you can install and update software packages via the terminal ([Tutorial](https://tutorials.ubuntu.com/tutorial/command-line-for-beginners#2)), which is called **bash** in our case. The "Advanced Package Tool" apt is called from the terminal (terminal=command line interface).
 Download information and updates about new packages from remote package-hosting repositories:
