@@ -257,7 +257,7 @@ open the /.bashrc and paste following code at the end,
   # WSL1 (also works with Cisco AnyConnect)
   export DISPLAY="localhost:0.0"
 ```
-```
+
 Finally, launch VcXsrv from the start menu. You can keep all default settings except Native opengl which needs to be unchecked. Otherwise applications such as rviz do not run as expected.
 
 
