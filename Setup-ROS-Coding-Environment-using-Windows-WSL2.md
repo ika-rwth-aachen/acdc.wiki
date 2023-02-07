@@ -157,15 +157,27 @@ a. Install pre-required packages
 
 ```bash
 sudo apt update
+```
+
+```bash
 sudo apt install --no-install-recommends apt-transport-https ca-certificates curl gnupg2
 ```
+
 b. Configure package repository
 
 ```bash
 source /etc/os-release
+```
+
+```bash
 curl -fsSL https://download.docker.com/linux/${ID}/gpg | sudo apt-key add -
+```
+
+```bash
 echo "deb [arch=amd64] https://download.docker.com/linux/${ID} ${VERSION_CODENAME} stable" | sudo tee /etc/apt/sources.list.d  /docker.list
-           sudo apt update
+```
+```bash
+sudo apt update
 ```
 
 c. Install Docker
@@ -184,15 +196,30 @@ e. Configure dockerd
 
 ```bash
 DOCKER_DIR=/mnt/wsl/shared-docker
+```
+
+```bash
 mkdir -pm o=,ug=rwx "$DOCKER_DIR"
+```
+
+```bash
 sudo chgrp docker "$DOCKER_DIR"
+```
+
+```bash
 sudo mkdir /etc/docker
 ```
 
-f. Edit docker daemon.json file 
+f. install the gedit editor,
 
 ```bash
-sudo <your_text_editor> /etc/docker/daemon.json
+sudo apt-get install gedit
+```
+
+Edit docker daemon.json file 
+
+```bash
+sudo gedit /etc/docker/daemon.json
 ```
 
  Add the following code to this json file and save it
