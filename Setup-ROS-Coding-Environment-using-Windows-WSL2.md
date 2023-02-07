@@ -123,7 +123,9 @@ sudo apt install git-all
 Other libraries are currently not necessary to install, because we will use a Docker environment to compile and run our exercises.
 
 We suggest you to navigate to the directory `~/Documents` which is located in you `~/home` directory and clone the `acdc` repository there with the following command
-
+```bash 
+cd Documents/
+```
 
 ```bash 
 git clone https://github.com/ika-rwth-aachen/acdc.git
@@ -236,10 +238,19 @@ This might need some time, depending on your internet connection. Also make sure
 ## Install VcXSrv X-Server: 
 1. Download the VcXSrv X-server from the [link](https://sourceforge.net/projects/vcxsrv/) and click on the executable in the download folder and complete the installation
 
-    Launch-Options: :0 -multiwindow -clipboard -nowgl -ac 
 
 ## Start Docker Container
-Navigate to the local directory `${REPOSITORY}/docker` and execute `./run.sh`. This will start an **Docker container** instance based on the **Docker image** `rwthika/acdc:latest`, in which ROS and all required libraries are preinstalled. You can stop the container by pressing <kbd>Ctrl</kbd>+<kbd>C</kbd> in the terminal. If everything is setup correctly you will see the following:
+Every time To open the new terminal, open the powershell/command line >> type "wsl" >>enter
+ 
+Navigate to the local directory `Documents/acdc/docker/` and execute `./run.sh`.
+
+```bash 
+cd Documents/acdc/docker/
+```
+./run.sh
+```
+
+This will start an **Docker container** instance based on the **Docker image** `rwthika/acdc:latest`, in which ROS and all required libraries are preinstalled. You can stop the container by pressing <kbd>Ctrl</kbd>+<kbd>C</kbd> in the terminal. If everything is setup correctly you will see the following:
 
 ```bash
 GPUs: none
@@ -257,7 +268,15 @@ Press Ctrl+Z followed and issue 'bg' to put this process into the background.
 Press Ctrl+C to stop the container.
 ```
 
-Now, open a second terminal and navigate again to `${REPOSITORY}/docker`. Then, execute `./run.sh` again to open a shell inside the running container. You should see this:
+Now, open a second terminal(open the powershell/command line >> type "wsl" >>enter) and navigate again to  `Documents/acdc/docker/` . Then, execute `./run.sh` again to open a shell inside the running container.
+
+
+```bash 
+cd Documents/acdc/docker/
+```
+./run.sh
+```
+ You should see this:
 
 ```bash
 Attaching to running container ...
