@@ -31,7 +31,7 @@ wsl --install -d Ubuntu
 ```
 ![grafik](https://user-images.githubusercontent.com/64723708/217277295-2b6fba0d-2ff5-46dc-8191-faaf8fae98c8.png)
 
-#Create the username and password for the WSL Ubuntu instance and click ok(Do remember them) 
+# Create the username and password for the WSL Ubuntu instance and click ok(Do remember them) 
 
 
 ### If this instruction works then you should skip **Step 1 to Step 3**
