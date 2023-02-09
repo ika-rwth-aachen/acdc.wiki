@@ -178,7 +178,7 @@ sudo apt remove docker docker-engine docker.io containerd runc
 
 Before you install Docker Engine for the first time on a new host machine, you need to set up the Docker repository. Afterward, you can install and update Docker from the repository.
 
-## Set up the repository
+**Set up the repository**
 
 a. Add Docker’s official GPG key:
 
