@@ -174,7 +174,7 @@ You must delete any edited configuration files manually.
 sudo apt remove docker docker-engine docker.io containerd runc
 ```
 
-2. Install using the repository
+2. Install using the repository [Reference link](https://docs.docker.com/engine/install/ubuntu/#install-using-the-convenience-script)
 
 Before you install Docker Engine for the first time on a new host machine, you need to set up the Docker repository. Afterward, you can install and update Docker from the repository.
 
