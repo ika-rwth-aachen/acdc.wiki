@@ -10,6 +10,7 @@ In this unit we will setup the WSL2 (Windows Subsystem for Linux version2) envir
 - [Install the vscode and add wsl extension](#install-the-vscode-and-add-wsl-extension)
 - [Download Docker Images](#download-docker-images)
 - [Start Docker Container](#start-docker-container)
+- [Debugging Errors](#debugging-Errors)
 
 
 <!-- /MarkdownTOC -->
@@ -288,11 +289,78 @@ sudo service docker start
 docker run hello-world
 ```
 
+## Install VcXSrv X-Server: 
+1. To run applications with graphical output (RViz), you need to install an X Server on Windows. 
 
--------
+Download the VcXSrv X-server from the [link](https://sourceforge.net/projects/vcxsrv/) and click on the executable in the download folder and complete the installation
+
+2. After you have installed VcXsrv, you also need to configure WSL to use it. To do so modify you .bashrc as follows and enable X-forwarindg,
+
+go to the powershell and go inside the wsl,
+```bash
+wsl
+```
 
 
-----
+```bash
+echo "export DISPLAY=:0" >> ~/.bashrc
+source ~/.bashrc
+```
+
+3. We need to create either an XLaunch configuration file (i.e. config.xlaunch ) or a shortcut to VcXSrv.exe with the desired command line args. XLaunch is a simple launcher that assists in setting up the arguments and in turn calls vcxsrv.exe. We'll ingore using XLaunch and just create our own shortcut with the appropriate arguments.
+
+We want to run VcXSrv.exe with these args:
+
+```bash
+vcxsrv.exe -multiwindow -clipboard -wgl -auth {.XAuthority file} -logfile {A Log file} -logverbose {int log level}
+```
+
+From above, we copied the .Xauthority file to your Windows 10 userprofile directory which will be something like /mnt/c/Users/{WindowsUserName}/.Xauthority which means our desired command line is:
+
+```bash
+%ProgramFiles%\VcXsrv\vcxsrv.exe -multiwindow -clipboard -wgl -auth "%USERPROFILE%\.Xauthority" -logfile "%USERPROFILE%\VcXSrv.log" -logverbose 5
+```
+
+We use the Windows 10 environment variables %ProgramFiles% and %USERPROFILE% to get the location of the Program Files folder and UserProfile folder under Windows 10. Feel free to omit the logfile and logverbose options if you're not debugging any issues. So you can just do:
+
+```bash
+%ProgramFiles%\VcXsrv\vcxsrv.exe -multiwindow -clipboard -wgl -auth "%USERPROFILE%\.Xauthority" 
+```
+
+To create the shortcut, navigate to where VcXSrv.exe is installed. The default location of this is
+
+```bash
+%ProgramFiles%\VcXSrv\VcXSrv.exe
+```
+
+In the explorer file window, right click on the VcXSrv.exe and click "Create Shortcut" . This will create a shortcut on your desktop.
+
+Right click over the created shortcut icon, and select properties.
+
+In the Shortcut tab, append the arguments above after the executable . It should look something like:
+
+```bash
+%ProgramFiles%\VcXsrv\vcxsrv.exe -multiwindow -clipboard -wgl -auth "%USERPROFILE%\.Xauthority" 
+```
+In the General tab of the Properties dialog, change the name to be "VcXSrv with XAuthority" .
+
+Click ok.
+
+Now you can start the X11 server by double clicking on the shortcut.
+
+4. Finally, launch VcXsrv from the start menu or the shortcut on the desktop,
+ you should follow the steps and while setting up, please **checked**
+
+## **Disable access control** option
+
+which will allow all clients to share data with the X-server.
+
+
+ You can keep all default settings except Native opengl which needs to be unchecked. Otherwise applications such as rviz do not run as expected.
+ 
+Now you can use rqt and rviz inside the wsl with graphical output.
+
+
 
 ## Install the vscode and add wsl extension
 
@@ -308,9 +376,6 @@ docker run hello-world
    ![grafik](https://user-images.githubusercontent.com/64723708/217215336-ecd32a9a-caa0-4486-8da8-03f609aac732.png)
 
 
-
-
-
 ## Download Docker Images
 For the ACDC exercises we already created and compiled a container and uploaded it to [Dockerhub](https://hub.docker.com/). Dockerhub is a public registry where it is possible to upload and download docker images. You can find the docker image that is necessary for executing this repository in the following link
 
@@ -323,30 +388,6 @@ You can __pull__ (download) the image with the following command
 docker pull rwthika/acdc:latest
 ```
 This might need some time, depending on your internet connection. Also make sure, that you Linux/MacOS system has enough disk space available.
-
-## Install VcXSrv X-Server: 
-To run applications with graphical output (RViz), you need to install an X Server on Windows. 
-
-Download the VcXSrv X-server from the [link](https://sourceforge.net/projects/vcxsrv/) and click on the executable in the download folder and complete the installation
-After you have installed VcXsrv, you also need to configure WSL to use it. To do so modify you .bashrc as follows
-```bash
-echo "export DISPLAY=:0" >> ~/.bashrc
-source ~/.bashrc
-```
-
-enable X-forwarindg by setting DISPLAY in .bashrc
-open the /.bashrc and paste following code at the end,
-```bash
-  # WSL2 (only works with OpenConnect)
-  export DISPLAY=$(ip route list default | awk '{print $3}'):0 # WSL2
-
-  # WSL1 (also works with Cisco AnyConnect)
-  export DISPLAY="localhost:0.0"
-```
-
-Finally, launch VcXsrv from the start menu. You can keep all default settings except Native opengl which needs to be unchecked. Otherwise applications such as rviz do not run as expected.
-
-
 
 
 ## Start Docker Container
@@ -459,7 +500,7 @@ If that is working, please read the `Hints` below and continue with the next tut
 
 Thank You!
 
-Debugging Errors:
+## Debugging Errors:
 1. If you get following error because of the incorrect timezone,
 
 ```bash
@@ -481,9 +522,3 @@ you can use the following commands to fix this,
 sudo apt install ntp 
 sudo service ntp restart 
 ```
-
-[1](https://pureinfotech.com/uninstall-wsl2-windows-10/)
-[2](https://pureinfotech.com/install-wsl-windows-11/)
-[3](https://learn.microsoft.com/en-us/windows/wsl/install)
-[4](https://docs.docker.com/engine/install/ubuntu/#install-from-a-package)
-[5](https://docs.docker.com/engine/install/linux-postinstall/)
