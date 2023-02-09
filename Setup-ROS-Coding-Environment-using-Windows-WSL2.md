@@ -137,8 +137,154 @@ git clone --recurse-submodules https://github.com/ika-rwth-aachen/acdc.git
 **Note** that you can clone the repository to any directory on your machine you want. This might be `~/Documents/acdc` or `~/acdc` or some other directory.
 
 ## Install Docker
-[fix](https://nickjanetakis.com/blog/install-docker-in-wsl-2-without-docker-desktop)
 Docker is a tool designed to make it easier to create, deploy, and run applications by using **containers**. Containers are a **standardized unit** of software that allows developers to isolate their application from its environment and distribute safely it to any other environment. For the ACDC course, we created such a standardized container that allows every student to run our code without any manual installations of libraries or other programs. The requirements to use our container are an installation of **Docker Version 19.03 or later**. 
+
+A. Install Docker:
+
+1. Start by removing any old Docker related installations
+
+On Windows: From the powershell, go to the Docker Desktop and uninstall it
+
+On WSL2:
+
+Uninstall the Docker Engine, CLI, containerd, and Docker Compose packages:
+
+ 
+```bash
+sudo apt-get purge docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin docker-ce-rootless-extras
+```
+
+
+Images, containers, volumes, or custom configuration files on your host aren’t automatically removed. To delete all images, containers, and volumes:
+
+```bash
+sudo rm -rf /var/lib/docker
+```
+
+```bash
+sudo rm -rf /var/lib/containerd
+```
+
+You must delete any edited configuration files manually.
+
+ test whether docker has been uninstalled or not with the following command,
+
+```bash
+sudo apt remove docker docker-engine docker.io containerd runc
+```
+
+2. Install using the repository
+
+Before you install Docker Engine for the first time on a new host machine, you need to set up the Docker repository. Afterward, you can install and update Docker from the repository.
+
+##Set up the repository
+
+a. Add Docker’s official GPG key:
+
+```bash
+sudo mkdir -m 0755 -p /etc/apt/keyrings
+```
+
+```bash
+curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor -o /etc/apt/keyrings/docker.gpg
+```
+
+b. Update the apt package index and install packages to allow apt to use a repository over HTTPS:
+
+```bash
+sudo apt-get update
+```
+
+```bash
+sudo apt-get install \
+    ca-certificates \
+    curl \
+    gnupg \
+    lsb-release
+```
+
+c. Use the following command to set up the repository:
+
+```bash
+echo \
+  "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.gpg] https://download.docker.com/linux/ubuntu \
+  $(lsb_release -cs) stable" | sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
+```
+
+d. Install Docker Engine
+
+ Update the apt package index:
+
+```bash
+sudo apt-get update
+```
+
+** Receiving a GPG error when running apt-get update?
+
+Your default [umask](https://en.wikipedia.org/wiki/Umask) may be incorrectly configured, preventing detection of the repository public key file. Try granting read permission for the Docker public key file before updating the package index:
+```bash
+sudo chmod a+r /etc/apt/keyrings/docker.gpg
+sudo apt-get update
+```
+
+e. Install Docker Engine, containerd, and Docker Compose.
+
+```bash
+sudo apt-get install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+```
+
+f. First run the docker service,
+```bash
+sudo service docker start
+```
+
+
+Verify that the Docker Engine installation is successful by running the hello-world image:
+
+```bash
+sudo docker run hello-world
+```
+
+
+3. To [Run the Docker daemon as a non-root user (Rootless mode)](https://docs.docker.com/engine/security/rootless/).
+
+To create the docker group and add your user:
+
+Create the docker group.
+
+```bash
+sudo groupadd docker
+```
+
+Add your user to the docker group.
+
+```bash
+sudo usermod -aG docker $USER
+```
+
+Log out and log back in so that your group membership is re-evaluated.
+
+```bash
+exit
+```
+
+```bash
+wsl --shutdown
+```
+and again open the powershell/command line, enter the wsl
+
+```bash
+wsl
+```
+
+4. Verify that you can run docker commands without sudo.
+
+```bash
+docker run hello-world
+```
+
+
+-------
 
 A. Install Docker:
 
@@ -289,6 +435,8 @@ sudo gedit /etc/docker/daemon.json
   ```bash
   docker run hello-world
   ```
+
+----
 
 ## Install the vscode and add wsl extension
 
