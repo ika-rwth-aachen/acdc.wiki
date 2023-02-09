@@ -6,9 +6,9 @@ In this unit we will setup the WSL2 (Windows Subsystem for Linux version2) envir
 - [Set up the WSL2 Environment](#set-up-the-WSL-2-Environment)
 - [Install the git and Clone `acdc` Repository](#clone-acdc-repository)
 - [Install Docker](#install-docker)
+- [Install: VcXSrv X-Server](#Install-VcXSrv-X-Server)
 - [Install the vscode and add wsl extension](#install-the-vscode-and-add-wsl-extension)
 - [Download Docker Images](#download-docker-images)
-- [Install: VcXSrv X-Server](#Install-VcXSrv-X-Server)
 - [Start Docker Container](#start-docker-container)
 
 
@@ -219,7 +219,7 @@ d. Install Docker Engine
 sudo apt-get update
 ```
 
-** Receiving a GPG error when running apt-get update?
+## If you are receiving a GPG error when running apt-get update, then try below fix otherwise skip that step,
 
 Your default [umask](https://en.wikipedia.org/wiki/Umask) may be incorrectly configured, preventing detection of the repository public key file. Try granting read permission for the Docker public key file before updating the package index:
 ```bash
@@ -278,6 +278,11 @@ wsl
 ```
 
 4. Verify that you can run docker commands without sudo.
+First run the docker service,
+
+```bash
+sudo service docker start
+```
 
 ```bash
 docker run hello-world
