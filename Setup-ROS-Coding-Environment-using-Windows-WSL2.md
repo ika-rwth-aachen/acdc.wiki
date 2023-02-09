@@ -455,4 +455,8 @@ If that is working, please read the `Hints` below and continue with the next tut
 
 Thank You!
 
-
+[1](https://pureinfotech.com/uninstall-wsl2-windows-10/)
+[2](https://pureinfotech.com/install-wsl-windows-11/)
+[3](https://learn.microsoft.com/en-us/windows/wsl/install)
+[4](https://docs.docker.com/engine/install/ubuntu/#install-from-a-package)
+[5](https://docs.docker.com/engine/install/linux-postinstall/)
