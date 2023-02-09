@@ -314,8 +314,7 @@ i. go to powershell >> search for vcxsrv server, and click on the >> open file l
 
 
 In the explorer file window, right click on the VcXSrv.exe and click "Create Shortcut" . This will create a shortcut on your desktop.
-![grafik](https://user-images.githubusercontent.com/64723708/217869701-621ecbf9-726e-4c07-9fca-7bf4e6b1dcdb.png)
-
+![grafik](https://user-images.githubusercontent.com/64723708/217870305-b01da214-b319-4e51-a498-553587f5a075.png)
 
 
 click over the created shortcut icon on the desktop and Now you can start the X11 server by double clicking on the shortcut.
