@@ -220,7 +220,7 @@ d. Install Docker Engine
 sudo apt-get update
 ```
 
-## If you are receiving a GPG error when running apt-get update, then try below fix otherwise skip that step,
+#### If you are receiving a GPG error when running apt-get update, then try below fix otherwise skip that step,
 
 Your default [umask](https://en.wikipedia.org/wiki/Umask) may be incorrectly configured, preventing detection of the repository public key file. Try granting read permission for the Docker public key file before updating the package index:
 ```bash
@@ -314,8 +314,8 @@ i. go to powershell >> search for vcxsrv server, and click on the >> open file l
 
 
 In the explorer file window, right click on the VcXSrv.exe and click "Create Shortcut" . This will create a shortcut on your desktop.
+![grafik](https://user-images.githubusercontent.com/64723708/217869701-621ecbf9-726e-4c07-9fca-7bf4e6b1dcdb.png)
 
-![grafik](https://user-images.githubusercontent.com/64723708/217863286-42d7d8c0-6de0-4b40-8b66-2819d2a32ce5.png)
 
 
 click over the created shortcut icon on the desktop and Now you can start the X11 server by double clicking on the shortcut.
