@@ -178,7 +178,7 @@ sudo apt remove docker docker-engine docker.io containerd runc
 
 Before you install Docker Engine for the first time on a new host machine, you need to set up the Docker repository. Afterward, you can install and update Docker from the repository.
 
-##Set up the repository
+## Set up the repository
 
 a. Add Docker’s official GPG key:
 
@@ -309,7 +309,7 @@ source ~/.bashrc
 
 3. We need to create either an XLaunch configuration file (i.e. config.xlaunch ) or a shortcut to VcXSrv.exe with the desired command line args. XLaunch is a simple launcher that assists in setting up the arguments and in turn calls vcxsrv.exe. We'll ingore using XLaunch and just create our own shortcut.
 
-i. go to powershell >> search for vcxsrv server, and click on the >> open file location
+go to powershell >> search for vcxsrv server, and click on the >> open file location
 ![grafik](https://user-images.githubusercontent.com/64723708/217862838-6813e781-0a6f-49a4-95cf-1a1109c9bcf1.png)
 
 
@@ -322,10 +322,11 @@ click over the created shortcut icon on the desktop and Now you can start the X1
 ![grafik](https://user-images.githubusercontent.com/64723708/217863638-4e6f3280-77ce-49db-99b3-aa4c3063a962.png)
 
 and select properties.
->>Next
+click on >>Next
 
 ![grafik](https://user-images.githubusercontent.com/64723708/217863744-0e380da0-ba18-4fa7-a276-5d165f552873.png)
->>Next
+
+click on >>Next
 
 ![grafik](https://user-images.githubusercontent.com/64723708/217863808-5692bc36-9aa3-4e08-954e-867386e549ab.png)
 
@@ -333,7 +334,8 @@ and select properties.
 
 
 ![grafik](https://user-images.githubusercontent.com/64723708/217864238-513d5591-9840-4a0e-a8d0-d5824b1e196d.png)
->>Next
+
+click on >>Next
 
 click on save configuration >> Finish
 
