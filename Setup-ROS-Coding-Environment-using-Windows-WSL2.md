@@ -339,10 +339,14 @@ and select properties.
 click on save configuration >> Finish
 
 ![grafik](https://user-images.githubusercontent.com/64723708/217864934-54d27855-8f0e-4173-9dda-508e27da0aae.png)
-![grafik](https://user-images.githubusercontent.com/64723708/217864935-108a62f2-b284-45a7-a668-c8a88e361a68.png)
 
 
-Then you can see X server icon at right corner of your screen and Now you can use rqt and rviz inside the wsl with graphical output.
+Then you can see X server icon at right corner of your screen
+
+![grafik](https://user-images.githubusercontent.com/64723708/217865739-5e66af75-2064-471d-880a-8977dab2611a.png)
+
+
+and Now you can use rqt and rviz inside the wsl with graphical output.
 
 
 
