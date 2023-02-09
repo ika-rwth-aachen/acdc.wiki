@@ -307,58 +307,42 @@ echo "export DISPLAY=:0" >> ~/.bashrc
 source ~/.bashrc
 ```
 
-3. We need to create either an XLaunch configuration file (i.e. config.xlaunch ) or a shortcut to VcXSrv.exe with the desired command line args. XLaunch is a simple launcher that assists in setting up the arguments and in turn calls vcxsrv.exe. We'll ingore using XLaunch and just create our own shortcut with the appropriate arguments.
+3. We need to create either an XLaunch configuration file (i.e. config.xlaunch ) or a shortcut to VcXSrv.exe with the desired command line args. XLaunch is a simple launcher that assists in setting up the arguments and in turn calls vcxsrv.exe. We'll ingore using XLaunch and just create our own shortcut.
 
-We want to run VcXSrv.exe with these args:
+i. go to powershell >> search for vcxsrv server, and click on the >> open file location
+![grafik](https://user-images.githubusercontent.com/64723708/217862838-6813e781-0a6f-49a4-95cf-1a1109c9bcf1.png)
 
-```bash
-vcxsrv.exe -multiwindow -clipboard -wgl -auth {.XAuthority file} -logfile {A Log file} -logverbose {int log level}
-```
-
-From above, we copied the .Xauthority file to your Windows 10 userprofile directory which will be something like /mnt/c/Users/{WindowsUserName}/.Xauthority which means our desired command line is:
-
-```bash
-%ProgramFiles%\VcXsrv\vcxsrv.exe -multiwindow -clipboard -wgl -auth "%USERPROFILE%\.Xauthority" -logfile "%USERPROFILE%\VcXSrv.log" -logverbose 5
-```
-
-We use the Windows 10 environment variables %ProgramFiles% and %USERPROFILE% to get the location of the Program Files folder and UserProfile folder under Windows 10. Feel free to omit the logfile and logverbose options if you're not debugging any issues. So you can just do:
-
-```bash
-%ProgramFiles%\VcXsrv\vcxsrv.exe -multiwindow -clipboard -wgl -auth "%USERPROFILE%\.Xauthority" 
-```
-
-To create the shortcut, navigate to where VcXSrv.exe is installed. The default location of this is
-
-```bash
-%ProgramFiles%\VcXSrv\VcXSrv.exe
-```
 
 In the explorer file window, right click on the VcXSrv.exe and click "Create Shortcut" . This will create a shortcut on your desktop.
 
-Right click over the created shortcut icon, and select properties.
+![grafik](https://user-images.githubusercontent.com/64723708/217863286-42d7d8c0-6de0-4b40-8b66-2819d2a32ce5.png)
 
-In the Shortcut tab, append the arguments above after the executable . It should look something like:
 
-```bash
-%ProgramFiles%\VcXsrv\vcxsrv.exe -multiwindow -clipboard -wgl -auth "%USERPROFILE%\.Xauthority" 
-```
-In the General tab of the Properties dialog, change the name to be "VcXSrv with XAuthority" .
+click over the created shortcut icon on the desktop and Now you can start the X11 server by double clicking on the shortcut.
 
-Click ok.
+![grafik](https://user-images.githubusercontent.com/64723708/217863638-4e6f3280-77ce-49db-99b3-aa4c3063a962.png)
 
-Now you can start the X11 server by double clicking on the shortcut.
+and select properties.
+>>Next
 
-4. Finally, launch VcXsrv from the start menu or the shortcut on the desktop,
- you should follow the steps and while setting up, please **checked**
+![grafik](https://user-images.githubusercontent.com/64723708/217863744-0e380da0-ba18-4fa7-a276-5d165f552873.png)
+>>Next
 
-## **Disable access control** option
-
-which will allow all clients to share data with the X-server.
-
+![grafik](https://user-images.githubusercontent.com/64723708/217863808-5692bc36-9aa3-4e08-954e-867386e549ab.png)
 
  You can keep all default settings except Native opengl which needs to be unchecked. Otherwise applications such as rviz do not run as expected.
- 
-Now you can use rqt and rviz inside the wsl with graphical output.
+
+
+![grafik](https://user-images.githubusercontent.com/64723708/217864238-513d5591-9840-4a0e-a8d0-d5824b1e196d.png)
+>>Next
+
+click on save configuration >> Finish
+
+![grafik](https://user-images.githubusercontent.com/64723708/217864934-54d27855-8f0e-4173-9dda-508e27da0aae.png)
+![grafik](https://user-images.githubusercontent.com/64723708/217864935-108a62f2-b284-45a7-a668-c8a88e361a68.png)
+
+
+Then you can see X server icon at right corner of your screen and Now you can use rqt and rviz inside the wsl with graphical output.
 
 
 
