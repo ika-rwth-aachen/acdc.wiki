@@ -455,6 +455,29 @@ If that is working, please read the `Hints` below and continue with the next tut
 
 Thank You!
 
+Debugging Errors:
+1. If you get following error because of the incorrect timezone,
+
+```bash
+Hit:1 ubuntu bionic InRelease
+Ign:3 linux/chrome/deb stable InRelease                   
+Get:2 /ubuntu bionic-updates InRelease [88.7 kB]   
+Get:5 /linux/chrome/deb stable Release [943 B]             
+Get:6 http://dl.google.com/linux/chrome/deb stable Release.gpg [819 B]         
+Get:4 http://us.archive.ubuntu.com/ubuntu bionic-backports InRelease [74.6 kB] 
+Get:7 http://security.ubuntu.com/ubuntu bionic-security InRelease [83.2 kB]    
+Reading package lists... Done                                 
+E: Release file for http://dl.google.com/linux/chrome/deb/dists/stable/Release is not valid yet (invalid for another 2h 45min 28s). Updates for this repository will not be applied.
+E: Release file for http://us.archive.ubuntu.com/ubuntu/dists/bionic-updates/InRelease is not valid yet (invalid for another 4h 34min 33s). Updates for this repository will not be applied.
+E: Release file for http://us.archive.ubuntu.com/ubuntu/dists/bionic-backports/InRelease is not valid yet (invalid for another 1h 22min 16s). Updates for this repository will not be applied.
+E: Release file for http://security.ubuntu.com/ubuntu/dists/bionic-security/InRelease is not valid yet (invalid for another 4h 32min 36s). 
+```
+you can use the following commands to fix this,
+```bash
+sudo apt install ntp 
+sudo service ntp restart 
+```
+
 [1](https://pureinfotech.com/uninstall-wsl2-windows-10/)
 [2](https://pureinfotech.com/install-wsl-windows-11/)
 [3](https://learn.microsoft.com/en-us/windows/wsl/install)
