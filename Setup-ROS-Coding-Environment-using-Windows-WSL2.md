@@ -140,6 +140,61 @@ git clone --recurse-submodules https://github.com/ika-rwth-aachen/acdc.git
 [fix](https://nickjanetakis.com/blog/install-docker-in-wsl-2-without-docker-desktop)
 Docker is a tool designed to make it easier to create, deploy, and run applications by using **containers**. Containers are a **standardized unit** of software that allows developers to isolate their application from its environment and distribute safely it to any other environment. For the ACDC course, we created such a standardized container that allows every student to run our code without any manual installations of libraries or other programs. The requirements to use our container are an installation of **Docker Version 19.03 or later**. 
 
+A. Install Docker:
+
+1. Start by removing any old Docker related installations
+
+On Windows: From the powershell, go to the Docker Desktop and uninstall it
+    
+On WSL2:
+
+```bash
+sudo apt remove docker docker-engine docker.io containerd runc
+```
+
+2. Install Docker, you can ignore the warning from Docker about using WSL
+```bash
+curl -fsSL https://get.docker.com -o get-docker.sh
+```
+
+```bash
+sudo sh get-docker.sh
+```
+
+3. Add your user to the Docker group
+```bash
+sudo usermod -aG docker $USER
+```
+
+4. Install Docker Compose v2
+```bash
+sudo apt-get update && sudo apt-get install docker-compose-plugin
+```
+
+5. Sanity check that both tools were installed successfully
+```bash
+docker --version
+```
+
+```bash
+docker compose version
+```
+6. Using Ubuntu 22.04 or Debian 10 / 11? You need to do 1 extra step for iptables
+ compatibility, you'll want to choose option (1) from the prompt to use iptables-legacy.
+
+```bash
+sudo update-alternatives --config iptables
+```
+7. 
+```bash
+sudo dockerd
+```
+
+and then open the neew terminal, powershell >> wsl >> then use docker in this terminal
+
+```bash
+docker ps
+```
 A. Install the docker [install docker](https://dev.solita.fi/2021/12/21/docker-on-wsl2-without-docker-desktop.html)
 
 1. Start by removing any old Docker related installations
