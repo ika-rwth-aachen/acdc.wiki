@@ -97,7 +97,7 @@ wsl --set-default-version 2
 wsl
 ```
 
-## Install git and clone the acdc repository
+# Install git and clone the acdc repository
 
 In Ubuntu, you can install and update software packages via the terminal ([Tutorial](https://tutorials.ubuntu.com/tutorial/command-line-for-beginners#2)), which is called **bash** in our case. The "Advanced Package Tool" apt is called from the terminal (terminal=command line interface).
 Download information and updates about new packages from remote package-hosting repositories:
@@ -138,7 +138,7 @@ git clone --recurse-submodules https://github.com/ika-rwth-aachen/acdc.git
 
 **Note** that you can clone the repository to any directory on your machine you want. This might be `~/Documents/acdc` or `~/acdc` or some other directory.
 
-## Install Docker
+# Install Docker
 Docker is a tool designed to make it easier to create, deploy, and run applications by using **containers**. Containers are a **standardized unit** of software that allows developers to isolate their application from its environment and distribute safely it to any other environment. For the ACDC course, we created such a standardized container that allows every student to run our code without any manual installations of libraries or other programs. The requirements to use our container are an installation of **Docker Version 19.03 or later**. 
 
 A. Install Docker:
