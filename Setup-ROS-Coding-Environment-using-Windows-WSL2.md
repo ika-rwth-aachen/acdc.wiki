@@ -348,22 +348,22 @@ Then you can see X server icon at right corner of your screen
 ![grafik](https://user-images.githubusercontent.com/64723708/217865739-5e66af75-2064-471d-880a-8977dab2611a.png)
 
 
-and Now you can use rqt and rviz inside the wsl with graphical output.
+and now you can use `rqt` and `rviz` inside wsl with graphical output.
 
 
 
 ## Install the vscode and add wsl extension
 
-1. Install the [vscode](https://code.visualstudio.com/download) for the windows from available options, follow the instructions and set it up .
+1. Install the [vscode](https://code.visualstudio.com/download) for Windows from available options, follow the instructions and set it up.
 
-![grafik](https://user-images.githubusercontent.com/64723708/217212511-c54ad6cb-b1d7-4e99-9554-7294afca9d49.png)
+    ![grafik](https://user-images.githubusercontent.com/64723708/217212511-c54ad6cb-b1d7-4e99-9554-7294afca9d49.png)
 
 
 2. In order to use the vs code inside the wsl, you will need the WSL extension for the VS Code, 
 
-  ### Open Visual studio code from command line >> click on "Extensions" >> Search for "WSL" and click on it >> Click on the Install
+    **Open Visual studio code from command line >> click on "Extensions" >> Search for "WSL" and click on it >> Click on the Install**
    
-   ![grafik](https://user-images.githubusercontent.com/64723708/217215336-ecd32a9a-caa0-4486-8da8-03f609aac732.png)
+    ![grafik](https://user-images.githubusercontent.com/64723708/217215336-ecd32a9a-caa0-4486-8da8-03f609aac732.png)
 
 
 ## Download Docker Images
@@ -387,7 +387,6 @@ Navigate to the local directory `Documents/acdc/docker/` and execute `./run.sh`.
 
 ```bash 
 cd Documents/acdc/docker/
-```
 ./run.sh
 ```
 
@@ -409,15 +408,14 @@ Press Ctrl+Z followed and issue 'bg' to put this process into the background.
 Press Ctrl+C to stop the container.
 ```
 
-Now, open a second terminal(open the powershell/command line >> type "wsl" >>enter) and navigate again to  `Documents/acdc/docker/` . Then, execute `./run.sh` again to open a shell inside the running container.
-
+Now, open a second terminal (open the powershell/command line >> type "wsl" >> enter) and navigate again to `Documents/acdc/docker/`. Then, execute `./run.sh` again to open a shell inside the running container.
 
 ```bash 
 cd Documents/acdc/docker/
-```
 ./run.sh
 ```
- You should see this:
+
+You should see this:
 
 ```bash
 Attaching to running container ...
@@ -507,7 +505,9 @@ E: Release file for http://us.archive.ubuntu.com/ubuntu/dists/bionic-updates/InR
 E: Release file for http://us.archive.ubuntu.com/ubuntu/dists/bionic-backports/InRelease is not valid yet (invalid for another 1h 22min 16s). Updates for this repository will not be applied.
 E: Release file for http://security.ubuntu.com/ubuntu/dists/bionic-security/InRelease is not valid yet (invalid for another 4h 32min 36s). 
 ```
+
 you can use the following commands to fix this,
+
 ```bash
 sudo apt install ntp 
 sudo service ntp restart 
