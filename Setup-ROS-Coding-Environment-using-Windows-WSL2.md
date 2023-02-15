@@ -32,7 +32,7 @@ wsl --install -d Ubuntu
 **Create the username and password for the WSL Ubuntu instance and click ok (Do remember them)**
 
 
-### If this instruction works then you should skip **Step 1 to Step 3**
+**If this instruction works then you should skip **Step 1 to Step 3****
 
 [WSL2 install](https://learn.microsoft.com/en-us/windows/wsl/install) to install Windows Subsystem for Linux, but if you're running an older build of Windows, that may not be supported. We have included the manual installation steps below.
 
@@ -45,8 +45,8 @@ dism.exe /online /enable-feature /featurename:Microsoft-Windows-Subsystem-Linux 
 
    To update to WSL 2, you must be running Windows 10...
 
-    For x64 systems: Version 1903 or later, with Build 18362 or later.
-    For ARM64 systems: Version 2004 or later, with Build 19041 or later.
+   For x64 systems: Version 1903 or later, with Build 18362 or later.
+   For ARM64 systems: Version 2004 or later, with Build 19041 or later.
 
 - **Step 3** - Enable Virtual Machine feature
 
@@ -57,10 +57,10 @@ Open PowerShell as Administrator and run:
 dism.exe /online /enable-feature /featurename:VirtualMachinePlatform /all /norestart
 ```
 
-Restart your machine to complete the WSL install and update to WSL 2.
+Restart your machine to complete the WSL install and update to WSL2.
 
 - **Step 4** - Download the Linux kernel update package
-Check the version of the wsl as 2 using following command from the powershell/command-line
+Check the version of the WSL using following command from the powershell/command-line
 
 ```bash
 wsl -l -v
@@ -70,14 +70,17 @@ wsl -l -v
 
 If it is 2 that is fine, if not try to install the neccesary kernel from this website
 Download the latest package:
-        [WSL2 Linux kernel update package for x64 machines](https://wslstorestorage.blob.core.windows.net/wslblob/wsl_update_x64.msi)
-Note:
+
+[WSL2 Linux kernel update package for x64 machines](https://wslstorestorage.blob.core.windows.net/wslblob/wsl_update_x64.msi)
+
+**Note:**
 If you're using an ARM64 machine, please download the [ARM64 package](https://wslstorestorage.blob.core.windows.net/wslblob/wsl_update_arm64.msi) instead. If you're not sure what kind of machine you have, open Command Prompt or PowerShell and enter: 
 ```bash
  systeminfo | find"System Type" 
 ``` 
 Caveat: On non-English Windows versions, you might have to modify the search text, translating the "System Type" string. You may also need to escape the quotations for the find command.
-    Run the update package downloaded in the previous step. (Double-click to run - you will be prompted for elevated permissions, select ‘yes’ to approve this installation.)
+
+Run the update package downloaded in the previous step. (Double-click to run - you will be prompted for elevated permissions, select ‘yes’ to approve this installation.)
 
 Once the installation is complete, move on to the next step - setting WSL 2 as your default version when installing new Linux distributions. (Skip this step if you want your new Linux installs to be set to WSL 1).
 
@@ -93,6 +96,7 @@ wsl --set-default-version 2
 ```bash
 wsl
 ```
+
 ## Install git and clone the acdc repository
 
 In Ubuntu, you can install and update software packages via the terminal ([Tutorial](https://tutorials.ubuntu.com/tutorial/command-line-for-beginners#2)), which is called **bash** in our case. The "Advanced Package Tool" apt is called from the terminal (terminal=command line interface).
