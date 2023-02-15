@@ -1,7 +1,6 @@
-In this unit we will setup the WSL2 (Windows Subsystem for Linux version2) environment, which is necessary to complete the ROS exercises.
+In this unit we will setup the WSL2 (Windows Subsystem for Linux Version 2) environment, which is necessary to complete the ROS exercises.
 
-## Contents
-<!-- MarkdownTOC autolink="true" -->
+# Contents
 
 - [Set up the WSL2 Environment](#set-up-the-WSL-2-Environment)
 - [Install the git and Clone `acdc` Repository](#clone-acdc-repository)
@@ -13,13 +12,11 @@ In this unit we will setup the WSL2 (Windows Subsystem for Linux version2) envir
 - [Debugging Errors](#debugging-Errors)
 
 
-<!-- /MarkdownTOC -->
-
 
 In order to run the code in the acdc github repository, it is necessary to install the ROS(Robot operating system) inside the Linux distribution Ubuntu. However for the Windows users, it will demand them to either dual-boot system or install the Virtual Machine inside the windows to use the Ubuntu. The one of the alternative for them, is to use the WSL provided by the Windows from the command line. Below we have provided the steps on how they can set up the WSL 2 for the windows and use it to run the acdc code inside it.
   
 
-## Set up the WSL 2 Environment
+# Set up the WSL2 Environment
 
 - **Step 0** - Open the powershell with administrator rights 
 ![grafik](https://user-images.githubusercontent.com/64723708/216048085-21fd0feb-f60c-4541-9987-399e5bbfc1aa.png)
@@ -32,7 +29,7 @@ wsl --install -d Ubuntu
 ```
 ![grafik](https://user-images.githubusercontent.com/64723708/217277295-2b6fba0d-2ff5-46dc-8191-faaf8fae98c8.png)
 
-# Create the username and password for the WSL Ubuntu instance and click ok(Do remember them) 
+**Create the username and password for the WSL Ubuntu instance and click ok (Do remember them)**
 
 
 ### If this instruction works then you should skip **Step 1 to Step 3**
