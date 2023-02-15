@@ -221,7 +221,7 @@ d. Install Docker Engine
 sudo apt-get update
 ```
 
-#### If you are receiving a GPG error when running apt-get update, then try below fix otherwise skip that step,
+**If you are receiving a GPG error when running apt-get update, then try below fix otherwise skip that step**
 
 Your default [umask](https://en.wikipedia.org/wiki/Umask) may be incorrectly configured, preventing detection of the repository public key file. Try granting read permission for the Docker public key file before updating the package index:
 ```bash
@@ -290,7 +290,7 @@ sudo service docker start
 docker run hello-world
 ```
 
-## Install VcXSrv X-Server: 
+# Install VcXSrv X-Server: 
 1. To run applications with graphical output (RViz), you need to install an X Server on Windows. 
 
 Download the VcXSrv X-server from the [link](https://sourceforge.net/projects/vcxsrv/) and click on the executable in the download folder and complete the installation
@@ -352,7 +352,7 @@ and now you can use `rqt` and `rviz` inside wsl with graphical output.
 
 
 
-## Install the vscode and add wsl extension
+# Install the vscode and add wsl extension
 
 1. Install the [vscode](https://code.visualstudio.com/download) for Windows from available options, follow the instructions and set it up.
 
@@ -366,7 +366,7 @@ and now you can use `rqt` and `rviz` inside wsl with graphical output.
     ![grafik](https://user-images.githubusercontent.com/64723708/217215336-ecd32a9a-caa0-4486-8da8-03f609aac732.png)
 
 
-## Download Docker Images
+# Download Docker Images
 For the ACDC exercises we already created and compiled a container and uploaded it to [Dockerhub](https://hub.docker.com/). Dockerhub is a public registry where it is possible to upload and download docker images. You can find the docker image that is necessary for executing this repository in the following link
 
 - [https://hub.docker.com/r/rwthika/acdc/tags](https://hub.docker.com/r/rwthika/acdc/tags)
@@ -380,7 +380,7 @@ docker pull rwthika/acdc:latest
 This might need some time, depending on your internet connection. Also make sure, that you Linux/MacOS system has enough disk space available.
 
 
-## Start Docker Container
+# Start Docker Container
 Every time To open the new terminal, open the powershell/command line >> type "wsl" >>enter
  
 Navigate to the local directory `Documents/acdc/docker/` and execute `./run.sh`.
@@ -451,7 +451,7 @@ rosuser@<HOST>:~/ws/catkin_workspace$
 The whole `acdc` folder is mounted from your host file system into the container. That means, all changes in the source codes or other files are mirrored into the container, and vice-versa! Note that your current working directory *inside the container* is `/home/rosuser/ws/catkin_workspace`. You basically have now a second Linux System running on your machine inside a Docker container.
 
 
-## Docker GUI Test
+# Docker GUI Test
 Please test if the GUI is working for you. Please run `rqt` in the terminal. An empty window should pop up now:
 
 ![image](uploads/b96405868b7b90f78e5b6495d92c0038/image.png)
@@ -459,7 +459,7 @@ Please test if the GUI is working for you. Please run `rqt` in the terminal. An 
 :warning: In case you experienced errors during the GUI test, please revise the **Troubleshooting** section below.
 
 
-## Docker RVIZ Test
+# Docker RVIZ Test
 We also want to test if [RVIZ](https://wiki.ros.org/rviz) is working for you. RVIZ is an important 3D visualization tool for ROS. Now, you can press <kbd>Ctrl</kbd>+<kbd>C</kbd> in the terminal where you ran `rqt` in order to cancel it. Open another (3rd) terminal and run `./run.sh` to enter the container. 
 
 Now you have three terminals. Execute `roscore` in the second one to start a ROS Master and execute `rviz` in the third one to start RVIZ:
@@ -480,15 +480,13 @@ If that is working, please read the `Hints` below and continue with the next tut
 :warning: In case you experienced errors during the RVIZ test, please revise the **Troubleshooting** section below.
 
 
-##  Hints
+#  Hints
 - You can escape the container by just writing ```exit``` or pressing <kbd>Ctrl</kbd>+<kbd>C</kbd> in the container's terminal.
 - You can attach to the same container multiple times by calling ```./run.sh``` again in several terminals.
 - When using the `./run.sh` script: directories `catkin_workspace` and `bag` are shared both on your host machine and the docker container! That means you can drop of files (such as `.bag` files) into `bag` and access them from the container. Further, you can edit the code from your local machine and all changes also happen in the container.
 
 
-Thank You!
-
-## Debugging Errors:
+# Debugging Errors:
 1. If you get following error because of the incorrect timezone,
 
 ```bash
