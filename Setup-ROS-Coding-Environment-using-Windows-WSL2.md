@@ -6,7 +6,7 @@ In this unit we will setup the WSL2 (Windows Subsystem for Linux Version 2) envi
 - [Install the git and Clone `acdc` Repository](#clone-acdc-repository)
 - [Install Docker](#install-docker)
 - [Install: VcXSrv X-Server](#Install-VcXSrv-X-Server)
-- [Install the vscode and add wsl extension](#install-the-vscode-and-add-wsl-extension)
+- [Install the VS Code and add WSL extension](#install-the-vs-code-and-add-wsl-extension)
 - [Download Docker Images](#download-docker-images)
 - [Start Docker Container](#start-docker-container)
 - [Debugging Errors](#debugging-Errors)
@@ -352,9 +352,9 @@ and now you can use `rqt` and `rviz` inside wsl with graphical output.
 
 
 
-# Install the vscode and add wsl extension
+# Install the VS Code and add WSL extension
 
-1. Install the [vscode](https://code.visualstudio.com/download) for Windows from available options, follow the instructions and set it up.
+1. Install the [VS Code](https://code.visualstudio.com/download) for Windows from available options, follow the instructions and set it up.
 
     ![grafik](https://user-images.githubusercontent.com/64723708/217212511-c54ad6cb-b1d7-4e99-9554-7294afca9d49.png)
 
@@ -486,7 +486,7 @@ If that is working, please read the `Hints` below and continue with the next tut
 - When using the `./run.sh` script: directories `catkin_workspace` and `bag` are shared both on your host machine and the docker container! That means you can drop of files (such as `.bag` files) into `bag` and access them from the container. Further, you can edit the code from your local machine and all changes also happen in the container.
 
 
-# Debugging Errors:
+# Debugging Errors
 1. If you get following error because of the incorrect timezone,
 
 ```bash
