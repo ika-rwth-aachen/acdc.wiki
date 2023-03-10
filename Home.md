@@ -27,13 +27,13 @@ This programming lab provides students the possibility to develop and test an au
 *  **Theoretical questions** should be posted in the edX discussions directly below the respective unit
 
 
-## FAQ
-Have a look at [this](https://github.com/ika-rwth-aachen/acdc/wiki/FAQ) page which is collection of common questions.
 
 ## Installations
 *  [Setup OS](https://github.com/ika-rwth-aachen/acdc/wiki/Setup-OS)
 *  [Setup ROS Coding Environment](https://github.com/ika-rwth-aachen/acdc/wiki/Setup-ROS-Coding-Environment)
+*  [Setup ROS Coding Environment using Windows WSL2](https://github.com/ika-rwth-aachen/acdc/wiki/Setup-ROS-Coding-Environment-using-Windows-WSL2)
 *  [Setup JupyterLab Coding Environment](https://github.com/ika-rwth-aachen/acdc/wiki/Setup-JupyterLab-Coding-Environment)
+*  [Setup Jupyterlab Coding Environment with Google Colab](https://github.com/ika-rwth-aachen/acdc/wiki/Setup-JupyterLab-Coding-Environment-with-Google-Colab)
 
 
 ## Additional pages
@@ -74,6 +74,8 @@ Have a look at [this](https://github.com/ika-rwth-aachen/acdc/wiki/FAQ) page whi
 *  [Exercise - SPaT Processing](https://github.com/ika-rwth-aachen/acdc/wiki/Section-5-SPaT-Processing)
 
 
+## FAQ
+Have a look at [this](https://github.com/ika-rwth-aachen/acdc/wiki/FAQ) page which is collection of common questions.
 
 ## References
 Used software packages in the `acdc` repository and their license
