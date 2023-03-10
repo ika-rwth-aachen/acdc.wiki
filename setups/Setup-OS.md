@@ -1,6 +1,6 @@
 ![](uploads/catkin_build.png)
 
-In this unit we will describes the requirements, which are necessary in order to be able to execute the Robot Operating System and the Jupyter Notebook exercises.
+In this unit, we will describe the requirements that need to be met in order to execute the Robot Operating System tasks and the Jupyter Notebook tasks of this course.
 
 
 ## Contents
