@@ -5,21 +5,21 @@
 This programming lab provides students the possibility to develop and test an automated driving function step by step. The lab provides insights into the prototypical development of an automated vehicle. The software modules are implemented in the so-called **Robot Operating System (ROS)**. Students learn how automated vehicles process sensor data, how they compute an environment model and how they plan and follow trajectories.
 
 ## Contents
-<!-- MarkdownTOC autolink="true" -->
 
-- [Communication](#communication)
-- [FAQ](#faq)
-- [Installations](#installations)
-- [Additional pages](#additional-pages)
+- [Automated and Connected Driving Challenges - Wiki](#automated-and-connected-driving-challenges---wiki)
+  - [Contents](#contents)
+  - [Communication](#communication)
+  - [Installations](#installations)
+  - [Additional pages](#additional-pages)
 - [ACDC ROS Exercises](#acdc-ros-exercises)
-    - [Section 1: Introduction & Robot Operating System](#section-1-introduction--robot-operating-system)
+    - [Section 1: Introduction \& Robot Operating System](#section-1-introduction--robot-operating-system)
     - [Section 2: Sensor Data Processing](#section-2-sensor-data-processing)
     - [Section 3: Object Fusion and Tracking](#section-3-object-fusion-and-tracking)
     - [Section 4: Vehicle Guidance](#section-4-vehicle-guidance)
     - [Section 5: Connected Driving](#section-5-connected-driving)
-- [References](#references)
+  - [FAQ](#faq)
+  - [References](#references)
 
-<!-- /MarkdownTOC -->
 
 
 ## Communication
