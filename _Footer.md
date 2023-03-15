@@ -1,1 +1,1 @@
-TEST
+![Automated and Connected Driving Challenges](uploads/assets/header_image.png)
