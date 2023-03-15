@@ -3,7 +3,10 @@ import glob
 
 
 if __name__ == "__main__":
-
+    """
+    Deletes unused images in the directories uploads and removes empty directories
+    """
+    
     uploads_dir = "./uploads"
     
     # get a list of all markdownfiles
