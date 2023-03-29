@@ -37,7 +37,7 @@ The architecture of the controller is given by the following illustration:
 The gaps for the tasks are located in the [TrajectoryCtrl.cpp](https://github.com/ika-rwth-aachen/acdc/blob/main/catkin_workspace/src/workshops/section_4/trajectory_ctrl/src/TrajectoryCtrl.cpp) and in the [PID.cpp](https://github.com/ika-rwth-aachen/acdc/blob/main/catkin_workspace/src/workshops/section_4/trajectory_ctrl/src/PID.cpp)-file.
 
 ## Task 1: Implementation of odometry equations
-In this task you have to implement the odometry equations to calculate the lateral and heading deviation of the vehicle to the trajectory. Therefore, open the [TrajectoryCtrl.cpp at Line 222](https://github.com/ika-rwth-aachen/acdc/blob/main/catkin_workspace/src/workshops/section_4/trajectory_ctrl/src/TrajectoryCtrl.cpp#L222) and fill in the gaps.
+In this task you have to implement the odometry equations to calculate the lateral and heading deviation of the vehicle to the trajectory. Therefore, open the [TrajectoryCtrl.cpp at Line 242](https://github.com/ika-rwth-aachen/acdc/blob/main/catkin_workspace/src/workshops/section_4/trajectory_ctrl/src/TrajectoryCtrl.cpp#L242) and fill in the gaps.
 
 ```c++
 // START TASK 1 CODE HERE
@@ -58,7 +58,7 @@ odom_dpsi_ += ?;
 
 ## Task 2: Calculate the control deviations
 
-Now that you've implemented the odometry equations, we can use the odometry output to calculate the deviations of the vehicle to the current trajectory. Therefore, open the [TrajectoryCtrl.cpp at Line 176](https://github.com/ika-rwth-aachen/acdc/blob/main/catkin_workspace/src/workshops/section_4/trajectory_ctrl/src/TrajectoryCtrl.cpp#L176) and fill in the gaps. Use the following illustration as a hint for the implementation.
+Now that you've implemented the odometry equations, we can use the odometry output to calculate the deviations of the vehicle to the current trajectory. Therefore, open the [TrajectoryCtrl.cpp at Line 196](https://github.com/ika-rwth-aachen/acdc/blob/main/catkin_workspace/src/workshops/section_4/trajectory_ctrl/src/TrajectoryCtrl.cpp#L196) and fill in the gaps. Use the following illustration as a hint for the implementation.
 
 ![trj_dev](uploads/section_4/trj_dev.PNG)
 
@@ -92,7 +92,7 @@ return ?;
 
 ## Task 4: Longitudinal velocity controller
 
-With the PID-Controller done, we can start implementing the actual control loop. We will start with an easy example which implements a longitudinal velocity controller. Therefore, open the [TrajectoryCtrl.cpp at Line 325](https://github.com/ika-rwth-aachen/acdc/blob/main/catkin_workspace/src/workshops/section_4/trajectory_ctrl/src/TrajectoryCtrl.cpp#L325) and fill in the gaps. Use the shown illustration as a hint for the implementation.
+With the PID-Controller done, we can start implementing the actual control loop. We will start with an easy example which implements a longitudinal velocity controller. Therefore, open the [TrajectoryCtrl.cpp at Line 345](https://github.com/ika-rwth-aachen/acdc/blob/main/catkin_workspace/src/workshops/section_4/trajectory_ctrl/src/TrajectoryCtrl.cpp#L345) and fill in the gaps. Use the shown illustration as a hint for the implementation.
 
 ![lon_ctr](uploads/section_4/lon_ctr.PNG)
 
@@ -117,7 +117,7 @@ double a_fb_v = ?;
 
 ## Task 5: Cascaded lateral controller
 
-Now that the basic implementation of the PID controller is done, we can start with implementing the cascaded lateral feedback-controller. Open the [TrajectoryCtrl.cpp at Line 242](https://github.com/ika-rwth-aachen/acdc/blob/main/catkin_workspace/src/workshops/section_4/trajectory_ctrl/src/TrajectoryCtrl.cpp#L242) and fill in the gaps. Use the following illustration as a hint for the implementation.
+Now that the basic implementation of the PID controller is done, we can start with implementing the cascaded lateral feedback-controller. Open the [TrajectoryCtrl.cpp at Line 262](https://github.com/ika-rwth-aachen/acdc/blob/main/catkin_workspace/src/workshops/section_4/trajectory_ctrl/src/TrajectoryCtrl.cpp#L262) and fill in the gaps. Use the following illustration as a hint for the implementation.
 
 ![lat_ctr](uploads/section_4/lat_ctr.PNG)
 
@@ -144,7 +144,7 @@ double psi_dot_des = ?;
 
 ## Task 6: Inverse single-track model
 
-The cascaded lateral controller implemented in task 4.5 computes the desired yaw-rate, but in our case, the output of the lateral controller should be the steering angle. Therefore, you have to implement an inverse single-track model to calculate the steering angle from a desired yaw-rate. Open the [TrajectoryCtrl.cpp at Line 267](https://github.com/ika-rwth-aachen/acdc/blob/main/catkin_workspace/src/workshops/section_4/trajectory_ctrl/src/TrajectoryCtrl.cpp#L267) and fill in the gaps.
+The cascaded lateral controller implemented in task 4.5 computes the desired yaw-rate, but in our case, the output of the lateral controller should be the steering angle. Therefore, you have to implement an inverse single-track model to calculate the steering angle from a desired yaw-rate. Open the [TrajectoryCtrl.cpp at Line 287](https://github.com/ika-rwth-aachen/acdc/blob/main/catkin_workspace/src/workshops/section_4/trajectory_ctrl/src/TrajectoryCtrl.cpp#L287) and fill in the gaps.
 
 ```c++
 // START TASK 6 CODE HERE
@@ -175,7 +175,7 @@ roslaunch trajectory_planner vehicle_guidance.launch
 
 If you need a dynamic object which you can follow, play the bag-file from the previous workshops in another terminal (inside the docker container) when the first trajectory appears:
 ```bash
-rosbag play vehicle_guidance.bag
+rosbag play ~/ws/bag/acdc_fusion_guidance_noise.bag
 ```
 
 The overall result should look like this:
