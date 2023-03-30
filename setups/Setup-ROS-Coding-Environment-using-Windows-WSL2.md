@@ -93,6 +93,20 @@ wsl --set-default-version 2
 ![grafik](https://user-images.githubusercontent.com/64723708/216049260-5155bae3-9454-4975-bc04-6b9103697df3.png)
 
 - **Step 6** - First navigate to the Ubuntu with the following command,
+open the powershell,Then Navigate to the
+```bash
+cd Documents
+mkdir -p acdc1
+```
+then run this command,
+```bash
+fsutil.exe file setCaseSensitiveInfo acdc1 enable
+```
+Navigate to the acdc1
+```bash
+cd acdc1
+```
+then open the wsl,
 ```bash
 wsl
 ```
