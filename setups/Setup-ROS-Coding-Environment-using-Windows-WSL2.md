@@ -97,7 +97,7 @@ wsl --set-default-version 2
 cd Documents
 mkdir -p acdc1
 ```
-#Case sensitive filesystem - Since Window filesystem is a case insensitive, we would need to make it a case sensitive as we would need that to compiling the ct model package while building the ros workspace, 
+**Case sensitive filesystem** - Since Window filesystem is a case insensitive, we would need to make it a case sensitive as we would need that to compiling the ct model package while building the ros workspace, 
 Now run this command,
 ```bash
 fsutil.exe file setCaseSensitiveInfo acdc1 enable
