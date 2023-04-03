@@ -1,39 +1,36 @@
-# External Documentation
+# Course Prerequisites
 
-If you want or need more information about the used software and tools, you can usually 
-*  [google](https://www.google.com/) the issue, ...
-*  ..., which often leads you to [https://stackoverflow.com](https://stackoverflow.com),
-*  or check out the following collection of links
+As described in the [course overview](https://www.edx.org/course/automated-and-connected-driving-challenges), to successfully complete this course,
+- basic programming skills with **Python** and **C++**, and
+- basic skills in using **Linux** and **command line interfaces** 
 
-## ROS
-*  Official website: [https://www.ros.org](https://www.ros.org)
-*  Official tutorials: [https://wiki.ros.org/ROS/Tutorials](https://wiki.ros.org/ROS/Tutorials)
-*  Official forum: [https://answers.ros.org/questions/](https://answers.ros.org/questions/)
-*  List of available packages in ROS Noetic: [https://index.ros.org/packages/page/1/time/#noetic](https://index.ros.org/packages/page/1/time/#noetic)
-*  Podcast: [https://open.spotify.com/show/0FQqQaqHmhO37iVd0BklOx](https://open.spotify.com/show/0FQqQaqHmhO37iVd0BklOx)
+are advantageous. During our course, if you notice that you lack these skills or you just want to refresh these skills, come back to this page and **follow these tutorials**:
 
-## Git
-*  [Introductory videos](https://git-scm.com/doc) 
-*  Official git book [https://git-scm.com/book/](https://git-scm.com/book/) 
+* **C++**: [Tutorial on w3schools.com](https://www.w3schools.com/cpp/default.asp)
+* **Python**: [Tutorial on w3schools.com](https://www.w3schools.com/python/default.asp)
+* **Command Line Interface**: [Tutorial on ubuntu.com](https://ubuntu.com/tutorials/command-line-for-beginners)
 
-## C++
+# Integrated Development Environment (IDE)
+Since we recommend to use [Visual Studio Code](https://code.visualstudio.com/) as your [IDE](https://en.wikipedia.org/wiki/Integrated_development_environment), we also recommend the following tutorial:
 
-*  Tutorial [w3schools.com](https://www.w3schools.com/cpp/default.asp)
-*  Tutorial [cplusplus.com](https://www.cplusplus.com/doc/tutorial/)
-*  [Documentation of cplusplus.com](https://www.cplusplus.com/reference/)
-*  [Google C++ Style Guide](https://google.github.io/styleguide/cppguide.html): recommendation for sticking to a common style of naming variables, formatting code, ...
+* **VS Code**: [Tutorial on visualstudio.com](https://code.visualstudio.com/learn/get-started/basics)
 
-## Linux (Ubuntu 20.04)
+If you haven't already, install VS Code now and get to know the basic features by following the above tutorial.
 
-*  [Official Ubuntu documentation](https://help.ubuntu.com/lts/ubuntu-help/index.html)
-*  [YouTube video about the Linux file system](https://www.youtube.com/watch?v=HbgzrKJvDRw)
+# Version Control with Git
+During the course, you will interact with the version control system **Git**. If you are interested to get to know more about Git, we recommend to follow this tutorial:
 
-## Bash (Terminal in Linux)
-*  [YouTube video about most common bash commands](https://www.youtube.com/watch?v=oxuRxtrO2Ag)
+*  **Git**: [Introductory videos on git-scm.com](https://git-scm.com/doc)
 
-## Helpful developer tools
-Once you are familiar with the pre-installed basic tools, we recommend these advanced tools:
-*  [Visual Studio Code](https://code.visualstudio.com/): Powerful IDE (integrated development environment) that runs on all important operating systems.
-   * [ROS Extension VSCode](https://marketplace.visualstudio.com/items?itemName=ms-iot.vscode-ros): This extension for VSCode provides support for ROS1 and ROS2
-*  [Gitkraken](https://www.gitkraken.com/): A GUI for Git independent of your file explorer 
-*  [Terminator](https://gnometerminator.blogspot.com/p/introduction.html): For using multiple terminals side by side in one window
+# Dealing with errors or being stuck when developing software
+During the course, you will probably come across errors or you will not know how to approach a task when developing code. This is completely normal and dealing with these situations is an essential skill of software developers.
+
+There are several ways to deal with these situations that you may try:
+
+* Revisit your code and try to find the correct approach on your own.
+* For errors, debug your software using the debug tools of your IDE.
+* Explain your situation to someone else, e.g. using [this method](https://en.wikipedia.org/wiki/Rubber_duck_debugging).
+* Take a look at the relevant software documentation.
+* Type in error messages in a search engine.
+* Describe your situation to modern AI tools such as [ChatGPT](https://en.wikipedia.org/wiki/ChatGPT): Start Chat [here](https://chat.openai.com). (Requires registration with OpenAI).
+* Describe your situation on the edX course forum.
