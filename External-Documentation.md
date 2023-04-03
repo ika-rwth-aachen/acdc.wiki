@@ -22,6 +22,11 @@ During the course, you will interact with the version control system **Git**. If
 
 *  **Git**: [Introductory videos on git-scm.com](https://git-scm.com/doc)
 
+# Building and Running Docker Images
+The course materials are provided via [Docker](https://www.docker.com/) images. If you want to know more about Docker and be able to build your own applications with Docker, you may follow this tutorial:
+
+* **Docker**: [Tutorial on docker.com](https://docs.docker.com/get-started/)
+
 # Dealing with errors or being stuck when developing software
 During the course, you will probably come across errors or you will not know how to approach a task when developing code. This is completely normal and dealing with these situations is an essential skill of software developers.
 
