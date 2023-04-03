@@ -2,7 +2,7 @@
 
 # Automated and Connected Driving Challenges - Wiki
 
-This programming lab provides students the possibility to develop and test an automated driving function step by step. The lab provides insights into the prototypical development of an automated vehicle. The software modules are implemented in the so-called **Robot Operating System (ROS)**. Students learn how automated vehicles process sensor data, how they compute an environment model and how they plan and follow trajectories.
+Our course provides students the possibility to develop and test automated driving functions step by step. We provide insights into the prototypical development of an automated vehicle. The software modules are implemented in the so-called **Robot Operating System (ROS)**. Students learn how automated vehicles process sensor data, how they compute an environment model and how they plan and follow trajectories.
 
 ## Contents
 
@@ -23,10 +23,17 @@ This programming lab provides students the possibility to develop and test an au
 
 
 ## Communication
-*  **Technical questions** should be posted as an [Issue](https://github.com/ika-rwth-aachen/acdc/issues)
-*  **Theoretical questions** should be posted in the edX discussions directly below the respective unit
 
+If you have **questions** regarding the theory presented in the course, feel free to open a new topic in the edX forum. You can access the forum at the bottom of each unit. You may also try to help others who have questions regarding the theory. Again, we are happy for any collaboration happening between students.
 
+* [ACDC MOOC forum on edX](https://discussions.edx.org/course-v1:RWTHx+ACDC+1T2023)
+
+If you find **errors** in our code, or you have suggestions for code improvement, and you have created a GitHub account, feel free to create an issue in our repositories, depending on whether your problem concerns the notebooks or the ROS code.
+
+* [Issues regarding ACDC Notebooks](https://github.com/ika-rwth-aachen/acdc-notebooks/issues)
+* [Issues regarding ACDC ROS](https://github.com/ika-rwth-aachen/acdc/issues)
+
+Feel free to take a look at other participants' issues and try to help them. We are happy for any collaboration happening between students.
 
 ## Installations
 *  [Setup OS](https://github.com/ika-rwth-aachen/acdc/wiki/Setup-OS)
