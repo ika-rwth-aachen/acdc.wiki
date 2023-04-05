@@ -21,6 +21,21 @@ In this unit, we will describe the requirements that need to be met in order to 
 Depending on your operating system, there are several possibilities how to setup the ACDC programming exercises. The following chart should give you an overview about the possibilities and current limitations.
 
 
+```mermaid
+flowchart TD
+    classDef bad fill:#f96
+    classDef good fill:#99ff66
+    A[Windows] --> D(Ubuntu on Dual Boot):::good
+    A[Windows] --> W(WSL2):::good
+
+    M[MacOS] --> MIntel[Intel Chip]
+    MIntel --> MID[Ubuntu on Dual Boot]:::good
+    MIntel --> MVM[Ubuntu on Virtual Machine]:::good
+    M[MacOS] --> MSilicon["Silicon Chip (M1/M2) \n (Limited Support)"]:::bad
+    
+    U[Ubuntu] --> UB[Ubuntu]:::good
+```
+
 ## Ubuntu
 
 **A Linux operating system with sudo rights is the recommended way to work on the programming exercises of this course**. The ROS exercises and the Jupyter Notebook exercises are tested on the following distributions:
@@ -68,7 +83,7 @@ We support the usage of WSL2 for the ACDC ROS exercises and the ACDC notebook ex
 [Setup Coding Environment using WSL2](https://github.com/ika-rwth-aachen/acdc/wiki/Setup-ROS-Coding-Environment-using-Windows-WSL2)
 
 ### Install Ubuntu with Dual Boot or with Virtual Machine
-Furthermore you could install a whole Ubuntu OS on your machine. Either natively as **Dual Boot** or using a **Virtual Machine**:
+Furthermore you could install a complete Ubuntu OS on your machine. Either natively as **Dual Boot** or using a **Virtual Machine**:
 
 1. **Dual boot:** Linux lives natively next to your existing operating system ([Tutorial](https://itsfoss.com/install-ubuntu-1404-dual-boot-mode-windows-8-81-uefi/)).
     * requires a bit more experience since there is more you can destroy
