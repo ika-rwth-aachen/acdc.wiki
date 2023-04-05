@@ -25,15 +25,15 @@ Depending on your operating system, there are several possibilities how to setup
 flowchart TD
     classDef bad fill:#f96
     classDef good fill:#99ff66
-    A[Windows] --> D(Ubuntu on Dual Boot):::good
-    A[Windows] --> W(WSL2):::good
+    A(Windows) --> D(Ubuntu on Dual Boot):::good
+    A(Windows) --> W(WSL2):::good
 
-    M[MacOS] --> MIntel[Intel Chip]
+    M(MacOS) --> MIntel[Intel Chip]
     MIntel --> MID[Ubuntu on Dual Boot]:::good
     MIntel --> MVM[Ubuntu on Virtual Machine]:::good
-    M[MacOS] --> MSilicon["Silicon Chip (M1/M2) \n (Limited Support)"]:::bad
+    M(MacOS) --> MSilicon["Silicon Chip (M1/M2) \n (Limited Support)"]:::bad
     
-    U[Ubuntu] --> UB[Ubuntu]:::good
+    U(Ubuntu) --> UB[Ubuntu]:::good
 ```
 
 ## Ubuntu
