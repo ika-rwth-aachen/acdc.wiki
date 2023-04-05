@@ -4,7 +4,6 @@ In this unit we will setup the WSL2 (Windows Subsystem for Linux Version 2) envi
 
 - [Contents](#contents)
 - [Set up WSL2](#set-up-wsl2)
-- [Install git and clone the acdc repository](#install-git-and-clone-the-acdc-repository)
 - [Install Docker](#install-docker)
 - [Install VcXSrv X-Server:](#install-vcxsrv-x-server)
 - [Install VS Code and add WSL extension](#install-vs-code-and-add-wsl-extension)
@@ -73,49 +72,57 @@ wsl --install -d Ubuntu
 
     ![](https://user-images.githubusercontent.com/64723708/216049491-96713cdf-a597-4109-b2cf-b2b9a291f2a7.png)
 
-If it is 2 that is fine, if not try to install the neccesary kernel from this website
-Download the latest package:
+    If the reported verions 2, then you are done an can continue with *Step 5*, if not try to install the neccesary kernel from this website:
 
-[WSL2 Linux kernel update package for x64 machines](https://wslstorestorage.blob.core.windows.net/wslblob/wsl_update_x64.msi)
+    [WSL2 Linux kernel update package for x64 machines](https://wslstorestorage.blob.core.windows.net/wslblob/wsl_update_x64.msi)
 
-**Note:**
-If you're using an ARM64 machine, please download the [ARM64 package](https://wslstorestorage.blob.core.windows.net/wslblob/wsl_update_arm64.msi) instead. If you're not sure what kind of machine you have, open Command Prompt or PowerShell and enter: 
-```bash
- systeminfo | find"System Type" 
-``` 
-Caveat: On non-English Windows versions, you might have to modify the search text, translating the "System Type" string. You may also need to escape the quotations for the find command.
+    **Note:**
+    If you're using an ARM64 machine, please download the [ARM64 package](https://wslstorestorage.blob.core.windows.net/wslblob/wsl_update_arm64.msi) instead. If you're not sure what kind of machine you have, open Command Prompt or PowerShell and enter: 
 
-Run the update package downloaded in the previous step. (Double-click to run - you will be prompted for elevated permissions, select ‘yes’ to approve this installation.)
+    ```bash
+    systeminfo | find"System Type" 
+    ```
 
-Once the installation is complete, move on to the next step - setting WSL 2 as your default version when installing new Linux distributions. (Skip this step if you want your new Linux installs to be set to WSL 1).
+    Caveat: On non-English Windows versions, you might have to modify the search text, translating the "System Type" string. You may also need to escape the quotations for the find command.
+
+    Run the update package downloaded in the previous step. (Double-click to run - you will be prompted for elevated permissions, select ‘yes’ to approve this installation.)
+
+   Once the installation is complete, move on to the next step - setting WSL 2 as your default version when installing new Linux distributions. (Skip this step if you want your new Linux installs to be set to WSL 1).
 
 - **Step 5** - Set WSL 2 as your default version
 
-Open PowerShell and run this command to set WSL 2 as the default version when installing a new Linux distribution:
-```bash
-wsl --set-default-version 2
-```
-![grafik](https://user-images.githubusercontent.com/64723708/216049260-5155bae3-9454-4975-bc04-6b9103697df3.png)
+    Open PowerShell and run this command to set WSL 2 as the default version when installing a new Linux distribution:
+   ```bash
+   wsl --set-default-version 2
+   ```
+   ![](https://user-images.githubusercontent.com/64723708/216049260-5155bae3-9454-4975-bc04-6b9103697df3.png)
 
-- **Step 6** - Open the powershell with the administrator rights,Then Navigate to the
-```bash
-cd Documents
-mkdir -p acdc1
-```
-**Case sensitive filesystem** - Since Window filesystem is a case insensitive, we would need to make it a case sensitive as we would need that to compile the ct model package while building the ros workspace, 
 
-Now run this command,
-```bash
-fsutil.exe file setCaseSensitiveInfo acdc1 enable
-```
-Navigate to the acdc1
-```bash
-cd acdc1
-```
-First navigate to the Ubuntu with the following command,
-```bash
-wsl
-```
+- **Step 6** - Open the powershell with the administrator rights and navigate to
+
+   ```bash
+   cd Documents
+   mkdir -p acdc
+  ```
+
+- **Step 7** - Set Case sensitive filesystem for directory
+    
+    Since the Window filesystem is a **case insensitive**, we would need to make it a **case sensitive** as some files in our ROS workspace are **case sensitive**
+
+    Now run this command,
+    ```bash
+    fsutil.exe file setCaseSensitiveInfo acdc enable
+   ```
+
+    Navigate to the acdc directory
+    ```bash
+    cd acdc
+    ```
+
+    First navigate to the Ubuntu with the following command,
+    ```bash
+    wsl
+    ```
 
 # Install git and clone the acdc repository
 
