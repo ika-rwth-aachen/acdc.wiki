@@ -154,7 +154,6 @@ cd Documents/
 git clone --recurse-submodules https://github.com/ika-rwth-aachen/acdc.git
 ```
 
-
 # Install Docker
 Docker is a tool designed to make it easier to create, deploy, and run applications by using **containers**. Containers are a **standardized unit** of software that allows developers to isolate their application from its environment and distribute safely it to any other environment. For the ACDC course, we created such a standardized container that allows every student to run our code without any manual installations of libraries or other programs. The requirements to use our container are an installation of **Docker Version 19.03 or later**. 
 
@@ -307,13 +306,12 @@ docker run hello-world
 
 Download the VcXSrv X-server from the [link](https://sourceforge.net/projects/vcxsrv/) and click on the executable in the download folder and complete the installation
 
-2. After you have installed VcXsrv, you also need to configure WSL to use it. To do so modify you .bashrc as follows and enable X-forwarindg,
+2. After you have installed VcXsrv, you also need to configure WSL to use it. To do so modify you `.bashrc` as follows and enable X-forwarindg,
 
-go to the powershell and go inside the wsl,
+open Powershell and go inside WSL,
 ```bash
 wsl
 ```
-
 
 ```bash
 echo "export DISPLAY=:0" >> ~/.bashrc
@@ -322,7 +320,7 @@ source ~/.bashrc
 
 3. We need to create either an XLaunch configuration file (i.e. config.xlaunch ) or a shortcut to VcXSrv.exe with the desired command line args. XLaunch is a simple launcher that assists in setting up the arguments and in turn calls vcxsrv.exe. We'll ingore using XLaunch and just create our own shortcut.
 
-go to powershell >> search for vcxsrv server, and click on the >> open file location
+Open Powershell >> search for vcxsrv server, and click on the >> open file location
 ![grafik](https://user-images.githubusercontent.com/64723708/217862838-6813e781-0a6f-49a4-95cf-1a1109c9bcf1.png)
 
 
@@ -360,8 +358,7 @@ Then you can see X server icon at right corner of your screen
 ![](https://user-images.githubusercontent.com/64723708/217865739-5e66af75-2064-471d-880a-8977dab2611a.png)
 
 
-and now you can use `rqt` and `rviz` inside wsl with graphical output.
-
+and now you can use `rqt` and `rviz` inside WSL with graphical output.
 
 
 # Install VS Code and add WSL extension
@@ -371,7 +368,7 @@ and now you can use `rqt` and `rviz` inside wsl with graphical output.
     ![](https://user-images.githubusercontent.com/64723708/217212511-c54ad6cb-b1d7-4e99-9554-7294afca9d49.png)
 
 
-2. In order to use the vs code inside the WSL, you will need the WSL extension for  VS Code: 
+2. In order to use VS Code inside the WSL, you will need the WSL extension for  VS Code: 
 
     **Open VS Code >> click on "Extensions" >> Search for "WSL" and click on it >> Click on the Install**
    
