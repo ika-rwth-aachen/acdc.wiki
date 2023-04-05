@@ -2,71 +2,76 @@ In this unit we will setup the WSL2 (Windows Subsystem for Linux Version 2) envi
 
 # Contents
 
-- [Set up the WSL2 Environment](#set-up-the-WSL-2-Environment)
-- [Install the git and Clone `acdc` Repository](#clone-acdc-repository)
+- [Contents](#contents)
+- [Set up WSL2](#set-up-wsl2)
+- [Install git and clone the acdc repository](#install-git-and-clone-the-acdc-repository)
 - [Install Docker](#install-docker)
-- [Install: VcXSrv X-Server](#Install-VcXSrv-X-Server)
-- [Install the VS Code and add WSL extension](#install-the-vs-code-and-add-wsl-extension)
+- [Install VcXSrv X-Server:](#install-vcxsrv-x-server)
+- [Install VS Code and add WSL extension](#install-vs-code-and-add-wsl-extension)
 - [Download Docker Images](#download-docker-images)
 - [Start Docker Container](#start-docker-container)
-- [Debugging Errors](#debugging-Errors)
+- [Docker GUI Test](#docker-gui-test)
+- [Docker RVIZ Test](#docker-rviz-test)
+- [Hints](#hints)
+- [Debugging Errors](#debugging-errors)
 
 
 
-In order to run the code in the acdc github repository, it is necessary to install the ROS(Robot operating system) inside the Linux distribution Ubuntu. However for the Windows users, it will demand them to either dual-boot system or install the Virtual Machine inside the windows to use the Ubuntu. The one of the alternative for them, is to use the WSL provided by the Windows from the command line. Below we have provided the steps on how they can set up the WSL 2 for the windows and use it to run the acdc code inside it.
-  
+In order to run the code in the acdc github repository, it is necessary to install ROS (Robot Operating System) inside the Linux distribution Ubuntu. However for the Windows users, it will demand them to either dual-boot system or install the Virtual Machine inside the windows to use the Ubuntu. The one of the alternative for them, is to use the WSL provided by the Windows from the command line. Below we have provided the steps on how they can set up the WSL 2 for the windows and use it to run the acdc code inside it.
 
-# Set up the WSL2 Environment
+
+# Set up WSL2
 
 - **Step 0** - Open the powershell with administrator rights 
-![grafik](https://user-images.githubusercontent.com/64723708/216048085-21fd0feb-f60c-4541-9987-399e5bbfc1aa.png)
-![grafik](https://user-images.githubusercontent.com/64723708/216048361-5e34f8da-9742-4537-96eb-3d7241b191c2.png)
+![](https://user-images.githubusercontent.com/64723708/216048085-21fd0feb-f60c-4541-9987-399e5bbfc1aa.png)
+![](https://user-images.githubusercontent.com/64723708/216048361-5e34f8da-9742-4537-96eb-3d7241b191c2.png)
 
  and For simplicity, we generally recommend using the 
 
 ```bash 
 wsl --install -d Ubuntu
 ```
-![grafik](https://user-images.githubusercontent.com/64723708/217277295-2b6fba0d-2ff5-46dc-8191-faaf8fae98c8.png)
+![](https://user-images.githubusercontent.com/64723708/217277295-2b6fba0d-2ff5-46dc-8191-faaf8fae98c8.png)
 
-**Create the username and password for the WSL Ubuntu instance and click ok (Do remember them)**
+**Create a username and password for the WSL Ubuntu instance and click ok (you need to remember them)**
 
 
-**If this instruction works then you should skip **Step 1 to Step 3****
+**If this instruction works then you can skip **Step 1 to Step 3****
 
 [WSL2 install](https://learn.microsoft.com/en-us/windows/wsl/install) to install Windows Subsystem for Linux, but if you're running an older build of Windows, that may not be supported. We have included the manual installation steps below.
 
 - **Step 1** - Enable the Windows Subsystem for Linux
-```bash
-dism.exe /online /enable-feature /featurename:Microsoft-Windows-Subsystem-Linux /all /norestart
-```
+    ```bash
+    dism.exe /online /enable-feature /featurename:Microsoft-Windows-Subsystem-Linux /all /norestart
+    ```
 
 - **Step 2** - Check requirements for running WSL 2
 
-   To update to WSL 2, you must be running Windows 10...
+   To update to WSL 2, you must be running Windows 10 with the following requirements.
 
-   For x64 systems: Version 1903 or later, with Build 18362 or later.
-   For ARM64 systems: Version 2004 or later, with Build 19041 or later.
+    - **For x64 systems**: Version 1903 or later, with Build 18362 or later.
+    - **For ARM64 systems**: Version 2004 or later, with Build 19041 or later.
 
 - **Step 3** - Enable Virtual Machine feature
 
-Before installing WSL 2, you must enable the Virtual Machine Platform optional feature. Your machine will require [virtualization capabilities](https://learn.microsoft.com/en-us/windows/wsl/troubleshooting#error-0x80370102-the-virtual-machine-could-not-be-started-because-a-required-feature-is-not-installed) to use this feature.
+    Before installing WSL 2, you must enable the Virtual Machine Platform optional feature. Your machine will require [virtualization capabilities](https://learn.microsoft.com/en-us/windows/wsl/troubleshooting#error-0x80370102-the-virtual-machine-could-not-be-started-because-a-required-feature-is-not-installed) to use this feature.
 
-Open PowerShell as Administrator and run:
-```bash
-dism.exe /online /enable-feature /featurename:VirtualMachinePlatform /all /norestart
-```
+    Open PowerShell as Administrator and run:
+    ```bash
+    dism.exe /online /enable-feature /featurename:VirtualMachinePlatform /all /norestart
+    ```
 
-Restart your machine to complete the WSL install and update to WSL2.
+    Restart your machine to complete the WSL install and update to WSL2.
 
 - **Step 4** - Download the Linux kernel update package
-Check the version of the WSL using following command from the powershell/command-line
 
-```bash
-wsl -l -v
-```
+    Check the version of the WSL using following command from the powershell/command-line
 
-![grafik](https://user-images.githubusercontent.com/64723708/216049491-96713cdf-a597-4109-b2cf-b2b9a291f2a7.png)
+    ```bash
+    wsl -l -v
+    ```
+
+    ![](https://user-images.githubusercontent.com/64723708/216049491-96713cdf-a597-4109-b2cf-b2b9a291f2a7.png)
 
 If it is 2 that is fine, if not try to install the neccesary kernel from this website
 Download the latest package:
@@ -360,25 +365,25 @@ click on save configuration >> Finish
 
 Then you can see X server icon at right corner of your screen
 
-![grafik](https://user-images.githubusercontent.com/64723708/217865739-5e66af75-2064-471d-880a-8977dab2611a.png)
+![](https://user-images.githubusercontent.com/64723708/217865739-5e66af75-2064-471d-880a-8977dab2611a.png)
 
 
 and now you can use `rqt` and `rviz` inside wsl with graphical output.
 
 
 
-# Install the VS Code and add WSL extension
+# Install VS Code and add WSL extension
 
-1. Install the [VS Code](https://code.visualstudio.com/download) for Windows from available options, follow the instructions and set it up.
+1. Install [VS Code](https://code.visualstudio.com/download) for Windows from the available options and follow the instructions to set it up.
 
-    ![grafik](https://user-images.githubusercontent.com/64723708/217212511-c54ad6cb-b1d7-4e99-9554-7294afca9d49.png)
+    ![](https://user-images.githubusercontent.com/64723708/217212511-c54ad6cb-b1d7-4e99-9554-7294afca9d49.png)
 
 
-2. In order to use the vs code inside the wsl, you will need the WSL extension for the VS Code, 
+2. In order to use the vs code inside the WSL, you will need the WSL extension for  VS Code: 
 
-    **Open Visual studio code from command line >> click on "Extensions" >> Search for "WSL" and click on it >> Click on the Install**
+    **Open VS Code >> click on "Extensions" >> Search for "WSL" and click on it >> Click on the Install**
    
-    ![grafik](https://user-images.githubusercontent.com/64723708/217215336-ecd32a9a-caa0-4486-8da8-03f609aac732.png)
+    ![](https://user-images.githubusercontent.com/64723708/217215336-ecd32a9a-caa0-4486-8da8-03f609aac732.png)
 
 
 # Download Docker Images
@@ -386,17 +391,17 @@ For the ACDC exercises we already created and compiled a container and uploaded 
 
 - [https://hub.docker.com/r/rwthika/acdc/tags](https://hub.docker.com/r/rwthika/acdc/tags)
 
-All libraries to run the notebooks are already compiled into the image and you can simply download it and use it on your linux machine.
+All libraries to run the notebooks are already compiled into the image and you can simply download it and use it on your machine.
 You can __pull__ (download) the image with the following command
 
 ```bash
 docker pull rwthika/acdc:latest
 ```
-This might need some time, depending on your internet connection. Also make sure, that you Linux/MacOS system has enough disk space available.
+This might need some time, depending on your internet connection. Also make sure, that your computer has enough disk space available. We recommend at least **40 GB** of free disk space.
 
 
 # Start Docker Container
-Every time To open the new terminal, open the powershell/command line >> type "wsl" >>enter
+In order to open the new terminal, open Powershell >> type `wsl` >> enter.
  
 Navigate to the local directory `Documents/acdc/docker/` and execute `./run.sh`.
 
@@ -456,8 +461,8 @@ Available GPUs: 0
 
 Template Commands: (https://gitlab.ika.rwth-aachen.de/automated-driving/docker#templates)
 - Create new ROS package:            ros-add-package
-  - Add node to package:               ros-add-node
-  - Add nodelet to package:            ros-add-nodelet
+  - Add node to package:             ros-add-node
+  - Add nodelet to package:          ros-add-nodelet
 - Initialize ROS GitLab repository:  ros-init-repo
 
 rosuser@<HOST>:~/ws/catkin_workspace$ 
@@ -471,7 +476,7 @@ Please test if the GUI is working for you. Please run `rqt` in the terminal. An 
 
 ![image](uploads/b96405868b7b90f78e5b6495d92c0038/image.png)
 
-:warning: In case you experienced errors during the GUI test, please revise the **Troubleshooting** section below.
+In case you experienced errors during the GUI test, please revise the **Troubleshooting** section below.
 
 
 # Docker RVIZ Test
@@ -491,8 +496,6 @@ You should now see an empty RVIZ window as in the image below
 Congratulations, you successfully set up your coding environment! You may now press <kbd>Ctrl</kbd>+<kbd>C</kbd> in the terminal where you opened `rviz` to close the application again.
 
 If that is working, please read the `Hints` below and continue with the next tutorial. There, we will compile the code in the workspace and then test the first ROS application.
-
-:warning: In case you experienced errors during the RVIZ test, please revise the **Troubleshooting** section below.
 
 
 #  Hints
