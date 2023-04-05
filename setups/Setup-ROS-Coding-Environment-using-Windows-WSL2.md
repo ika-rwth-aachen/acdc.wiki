@@ -26,7 +26,7 @@ In order to run the code in the acdc github repository, it is necessary to insta
 ![](https://user-images.githubusercontent.com/64723708/216048085-21fd0feb-f60c-4541-9987-399e5bbfc1aa.png)
 ![](https://user-images.githubusercontent.com/64723708/216048361-5e34f8da-9742-4537-96eb-3d7241b191c2.png)
 
- and For simplicity, we generally recommend using the 
+ and and try to isntall WSL with Ubuntu with the following command 
 
 ```bash 
 wsl --install -d Ubuntu
@@ -70,7 +70,7 @@ Please read [WSL2 install](https://learn.microsoft.com/en-us/windows/wsl/install
     ```bash
     wsl -l -v
     ```
-
+    
     ![](https://user-images.githubusercontent.com/64723708/216049491-96713cdf-a597-4109-b2cf-b2b9a291f2a7.png)
 
     If the reported verions 2, then you are done an can continue with *Step 5*, if not try to install the neccesary kernel from this website:
@@ -180,61 +180,61 @@ A. Install Docker:
 
 1. Start by removing any old Docker related installations
 
-    On WSL2:
+On WSL2:
 
-    Uninstall the Docker Engine, CLI, containerd, and Docker Compose packages:
- 
-    ```bash
-    sudo apt-get purge docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin docker-ce-rootless-extras
-    ```
+Uninstall the Docker Engine, CLI, containerd, and Docker Compose packages:
 
-    Images, containers, volumes, or custom configuration files on your host aren’t automatically removed. To delete all images, containers, and volumes:
+```bash
+sudo apt-get purge docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin docker-ce-rootless-extras
+```
 
-    ```bash
-    sudo rm -rf /var/lib/docker
-    ```
+Images, containers, volumes, or custom configuration files on your host aren’t automatically removed. To delete all images, containers, and volumes:
 
-    ```bash
-    sudo rm -rf /var/lib/containerd
-    ```
+```bash
+sudo rm -rf /var/lib/docker
+```
 
-    You must delete any edited configuration files manually.
+```bash
+sudo rm -rf /var/lib/containerd
+```
 
-    Test whether docker has been uninstalled or not with the following command,
+You must delete any edited configuration files manually.
 
-    ```bash
-    sudo apt remove docker docker-engine docker.io containerd runc
-    ```
+Test whether docker has been uninstalled or not with the following command,
+
+```bash
+sudo apt remove docker docker-engine docker.io containerd runc
+```
 
 2. Install Docker
 
-    Before you install Docker Engine for the first time on a new host machine, you need to set up the Docker repository. Afterward, you can install and update Docker from the repository.
+Before you install Docker Engine for the first time on a new host machine, you need to set up the Docker repository. Afterward, you can install and update Docker from the repository.
 
-    **Set up the repository**
+**Set up the repository**
 
-    a. Add Docker’s official GPG key:
+a. Add Docker’s official GPG key:
 
-    ```bash
-    sudo mkdir -m 0755 -p /etc/apt/keyrings
-    ```
+```bash
+sudo mkdir -m 0755 -p /etc/apt/keyrings
+```
 
-    ```bash
-    curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor -o /etc/apt/keyrings/docker.gpg
-    ```
+```bash
+curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor -o /etc/apt/keyrings/docker.gpg
+```
 
-    b. Update the apt package index and install packages to allow apt to use a repository over HTTPS:
+b. Update the apt package index and install packages to allow apt to use a repository over HTTPS:
 
-    ```bash
-    sudo apt-get update
-    ```
+```bash
+sudo apt-get update
+```
 
-    ```bash
-    sudo apt-get install \
-        ca-certificates \
-        curl \
-        gnupg \
-        lsb-release
-    ```
+```bash
+sudo apt-get install \
+    ca-certificates \
+    curl \
+    gnupg \
+    lsb-release
+```
 
 c. Use the following command to set up the repository:
 
@@ -384,7 +384,7 @@ and now you can use `rqt` and `rviz` inside WSL with graphical output.
     ![](https://user-images.githubusercontent.com/64723708/217212511-c54ad6cb-b1d7-4e99-9554-7294afca9d49.png)
 
 
-2. In order to use VS Code inside the WSL, you will need the WSL extension for  VS Code: 
+2. In order to use VS Code inside WSL, you will need the WSL extension for VS Code: 
 
     **Open VS Code >> click on "Extensions" >> Search for "WSL" and click on it >> Click on the Install**
    
