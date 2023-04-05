@@ -4,6 +4,7 @@ In this unit we will setup the WSL2 (Windows Subsystem for Linux Version 2) envi
 
 - [Contents](#contents)
 - [Set up WSL2](#set-up-wsl2)
+- [Install git and clone the ACDC repository](#install-git-and-clone-the-acdc-repository)
 - [Install Docker](#install-docker)
 - [Install VcXSrv X-Server:](#install-vcxsrv-x-server)
 - [Install VS Code and add WSL extension](#install-vs-code-and-add-wsl-extension)
@@ -92,33 +93,42 @@ Please read [WSL2 install](https://learn.microsoft.com/en-us/windows/wsl/install
 - **Step 5** - Set WSL 2 as your default version
 
     Open PowerShell and run this command to set WSL 2 as the default version when installing a new Linux distribution:
-   ```bash
-   wsl --set-default-version 2
-   ```
-   ![](https://user-images.githubusercontent.com/64723708/216049260-5155bae3-9454-4975-bc04-6b9103697df3.png)
+    ```bash
+    wsl --set-default-version 2
+    ```
+    ![](https://user-images.githubusercontent.com/64723708/216049260-5155bae3-9454-4975-bc04-6b9103697df3.png)
 
 
-- **Step 6** - Open the powershell with the administrator rights and navigate to
+- **Step 6** - Open the powershell with the administrator rights and navigate to Documents and create a new directory called `acdc`:
 
-   ```bash
-   cd Documents
-   mkdir -p acdc
-  ```
+    ```bash
+    cd Documents
+    mkdir -p acdc
+    ```
 
-- **Step 7** - Set Case sensitive filesystem for workspce
+- **Step 7** - Set Case sensitive filesystem for workspace
     
     Since the Window filesystem is a **case insensitive**, we would need to make our  workspace **case sensitive** as some files in our ROS workspace are **case sensitive**
 
     Now run this command:
     ```bash
     fsutil.exe file setCaseSensitiveInfo acdc enable
-   ```
+    ```
+
+    Now you are ready to start WSL again and to clone the acdc repository to your local sstem. Continue with the following steps.
 
 
 # Install git and clone the ACDC repository
 
-In Ubuntu, you can install and update software packages via the terminal ([Tutorial](https://tutorials.ubuntu.com/tutorial/command-line-for-beginners#2)), which is called **bash** in our case. The "Advanced Package Tool" apt is called from the terminal (terminal=command line interface).
+If you are running WSL you will basically run a Ubuntu on your Windows machine. Hence, we can continue with instructions for Ubuntu. In Ubuntu, you can install and update software packages via the terminal ([Tutorial](https://tutorials.ubuntu.com/tutorial/command-line-for-beginners#2)), which is called **bash** in our case. The "Advanced Package Tool" apt is called from the terminal.
 Download information and updates about new packages from remote package-hosting repositories:
+
+Start your WSL environment:
+```bash
+wsl
+```
+
+Inside WSL update your Ubuntu packages:
 
 ```bash
 sudo apt update
@@ -130,7 +140,7 @@ Now, install the latest package versions.
 sudo apt upgrade
 ```
 
-Now that you have an up-to-date Ubuntu distribution, you can install additional packages that might be required to clone our repositories or to execute Docker. 
+Now that you have an up-to-date Ubuntu distribution, you can install additional packages that might be required to clone our repositories or to install Docker. 
 
 *  Git (package `git`) is a version control system, which we use for
    * exchanging source code in between tutors and students
