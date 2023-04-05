@@ -32,12 +32,12 @@ wsl --install -d Ubuntu
 ```
 ![](https://user-images.githubusercontent.com/64723708/217277295-2b6fba0d-2ff5-46dc-8191-faaf8fae98c8.png)
 
-**Create a username and password for the WSL Ubuntu instance and click ok (you need to remember them)**
+Create a username and password for the WSL Ubuntu instance and click ok (you need to remember them)
 
 
-**If this instruction works then you can skip **Step 1 to Step 3****
+**If these instruction worked then you can skip **Step 1 to Step 3****
 
-[WSL2 install](https://learn.microsoft.com/en-us/windows/wsl/install) to install Windows Subsystem for Linux, but if you're running an older build of Windows, that may not be supported. We have included the manual installation steps below.
+Please read [WSL2 install](https://learn.microsoft.com/en-us/windows/wsl/install) to install Windows Subsystem for Linux, if you're running an **older build of Windows**, that may not be supported. We have included the manual installation steps below.
 
 - **Step 1** - Enable the Windows Subsystem for Linux
     ```bash
@@ -105,26 +105,17 @@ wsl --install -d Ubuntu
    mkdir -p acdc
   ```
 
-- **Step 7** - Set Case sensitive filesystem for directory
+- **Step 7** - Set Case sensitive filesystem for workspce
     
-    Since the Window filesystem is a **case insensitive**, we would need to make it a **case sensitive** as some files in our ROS workspace are **case sensitive**
+    Since the Window filesystem is a **case insensitive**, we would need to make our  workspace **case sensitive** as some files in our ROS workspace are **case sensitive**
 
-    Now run this command,
+    Now run this command:
     ```bash
     fsutil.exe file setCaseSensitiveInfo acdc enable
    ```
 
-    Navigate to the acdc directory
-    ```bash
-    cd acdc
-    ```
 
-    First navigate to the Ubuntu with the following command,
-    ```bash
-    wsl
-    ```
-
-# Install git and clone the acdc repository
+# Install git and clone the ACDC repository
 
 In Ubuntu, you can install and update software packages via the terminal ([Tutorial](https://tutorials.ubuntu.com/tutorial/command-line-for-beginners#2)), which is called **bash** in our case. The "Advanced Package Tool" apt is called from the terminal (terminal=command line interface).
 Download information and updates about new packages from remote package-hosting repositories:
@@ -163,7 +154,6 @@ cd Documents/
 git clone --recurse-submodules https://github.com/ika-rwth-aachen/acdc.git
 ```
 
-**Note** that you can clone the repository to any directory on your machine you want. This might be `~/Documents/acdc` or `~/acdc` or some other directory.
 
 # Install Docker
 Docker is a tool designed to make it easier to create, deploy, and run applications by using **containers**. Containers are a **standardized unit** of software that allows developers to isolate their application from its environment and distribute safely it to any other environment. For the ACDC course, we created such a standardized container that allows every student to run our code without any manual installations of libraries or other programs. The requirements to use our container are an installation of **Docker Version 19.03 or later**. 
@@ -172,77 +162,72 @@ A. Install Docker:
 
 1. Start by removing any old Docker related installations
 
-On Windows: From the powershell, go to the Docker Desktop and uninstall it
+    On WSL2:
 
-On WSL2:
-
-Uninstall the Docker Engine, CLI, containerd, and Docker Compose packages:
-
+    Uninstall the Docker Engine, CLI, containerd, and Docker Compose packages:
  
-```bash
-sudo apt-get purge docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin docker-ce-rootless-extras
-```
+    ```bash
+    sudo apt-get purge docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin docker-ce-rootless-extras
+    ```
 
+    Images, containers, volumes, or custom configuration files on your host aren’t automatically removed. To delete all images, containers, and volumes:
 
-Images, containers, volumes, or custom configuration files on your host aren’t automatically removed. To delete all images, containers, and volumes:
+    ```bash
+    sudo rm -rf /var/lib/docker
+    ```
 
-```bash
-sudo rm -rf /var/lib/docker
-```
+    ```bash
+    sudo rm -rf /var/lib/containerd
+    ```
 
-```bash
-sudo rm -rf /var/lib/containerd
-```
+    You must delete any edited configuration files manually.
 
-You must delete any edited configuration files manually.
+    Test whether docker has been uninstalled or not with the following command,
 
- test whether docker has been uninstalled or not with the following command,
+    ```bash
+    sudo apt remove docker docker-engine docker.io containerd runc
+    ```
 
-```bash
-sudo apt remove docker docker-engine docker.io containerd runc
-```
+2. Install Docker
 
-2. Install using the repository [Reference link](https://docs.docker.com/engine/install/ubuntu/#install-using-the-convenience-script)
+    Before you install Docker Engine for the first time on a new host machine, you need to set up the Docker repository. Afterward, you can install and update Docker from the repository.
 
-Before you install Docker Engine for the first time on a new host machine, you need to set up the Docker repository. Afterward, you can install and update Docker from the repository.
+    **Set up the repository**
 
-**Set up the repository**
+    a. Add Docker’s official GPG key:
 
-a. Add Docker’s official GPG key:
+    ```bash
+    sudo mkdir -m 0755 -p /etc/apt/keyrings
+    ```
 
-```bash
-sudo mkdir -m 0755 -p /etc/apt/keyrings
-```
+    ```bash
+    curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor -o /etc/apt/keyrings/docker.gpg
+    ```
 
-```bash
-curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor -o /etc/apt/keyrings/docker.gpg
-```
+    b. Update the apt package index and install packages to allow apt to use a repository over HTTPS:
 
-b. Update the apt package index and install packages to allow apt to use a repository over HTTPS:
+    ```bash
+    sudo apt-get update
+    ```
 
-```bash
-sudo apt-get update
-```
-
-```bash
-sudo apt-get install \
-    ca-certificates \
-    curl \
-    gnupg \
-    lsb-release
-```
+    ```bash
+    sudo apt-get install \
+        ca-certificates \
+        curl \
+        gnupg \
+        lsb-release
+    ```
 
 c. Use the following command to set up the repository:
 
 ```bash
 echo \
-  "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.gpg] https://download.docker.com/linux/ubuntu \
-  $(lsb_release -cs) stable" | sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
+"deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.gpg] https://download.docker.com/linux/ubuntu \
+$(lsb_release -cs) stable" | sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
 ```
 
 d. Install Docker Engine
-
- Update the apt package index:
+Update the apt package index:
 
 ```bash
 sudo apt-get update
