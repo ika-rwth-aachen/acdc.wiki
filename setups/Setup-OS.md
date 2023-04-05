@@ -38,6 +38,8 @@ flowchart TD
 
 ## Ubuntu
 
+If you already have Ubuntu installed on your computer, follow these steps. Otherwise, skip to the section on this page that applies to you.
+
 **A Linux operating system with sudo rights is the recommended way to work on the programming exercises of this course**. The ROS exercises and the Jupyter Notebook exercises are tested on the following distributions:
 
 *  Ubuntu 22.04
@@ -64,7 +66,7 @@ Now that you have an up-to-date Ubuntu distribution, you can install additional 
    * exchanging source code in between tutors and students
    * tracking changes in the source code during development
    * creating different so-called branches of the code, e.g. for individual exercises
-   * If needed, check out this [cheat sheet](https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=1&ved=2ahUKEwjRt92FycPlAhUBYlAKHToOBREQFjAAegQIABAC&url=https%3A%2F%2Fabout.gitlab.com%2Fimages%2Fpress%2Fgit-cheat-sheet.pdf&usg=AOvVaw2aQ2fhWOuLJ1WkQ6bZGjQu) for the most important git commands.
+   * If needed, check out this [cheat sheet](https://about.gitlab.com/images/press/git-cheat-sheet.pdf) for the most important git commands.
 
 Install `git` on Ubuntu using the following command:
 ```bash
@@ -78,12 +80,17 @@ If you have a Ubuntu system running, you can directly proceed with [installing D
 
 ## Windows
 
+If you have Windows installed on your computer, follow these steps. Otherwise, skip to the section on this page that applies to you.
+
 ### Windows Subsystem for Linux (WSL)
-We support the usage of WSL2 for the ACDC ROS exercises and the ACDC notebook exercises. WSL will basically integrate a Linux environment into your running Windows system. Please read through the instructions how to setup WSL2 on Windows:
+We support the usage of [WSL2](https://en.wikipedia.org/wiki/Windows_Subsystem_for_Linux) for the ACDC ROS exercises and the ACDC notebook exercises. WSL2 basically integrates a Linux environment into your running Windows system. Please read through the instructions how to setup WSL2 on Windows:
 [Setup Coding Environment using WSL2](https://github.com/ika-rwth-aachen/acdc/wiki/Setup-ROS-Coding-Environment-using-Windows-WSL2)
 
 ### Install Ubuntu with Dual Boot or with Virtual Machine
-Furthermore you could install a complete Ubuntu OS on your machine. Either natively as **Dual Boot** or using a **Virtual Machine**:
+
+If you use Windows but do not want to use WSL2 or your computer does not support WSL2, follow these steps:
+
+Alternatively, you can install a complete Ubuntu OS on your machine. Either natively as **[Dual Boot](https://en.wikipedia.org/wiki/Multi-booting)** or using a **[Virtual Machine](https://en.wikipedia.org/wiki/Virtual_machine)**:
 
 1. **Dual boot:** Linux lives natively next to your existing operating system ([Tutorial](https://itsfoss.com/install-ubuntu-1404-dual-boot-mode-windows-8-81-uefi/)).
     * requires a bit more experience since there is more you can destroy
@@ -98,6 +105,8 @@ Make sure to have at least **40 GB free hard disk space** for the  **Dual Boot**
 
 ## MacOS
 
+If you have MacOS installed on your computer, follow these steps. Otherwise, skip to the section on this page that applies to you.
+
 ### Intel Chip
 If you use a Mac with an Intel chip you have two choices to setup the coding environment:
 
@@ -106,7 +115,7 @@ If you use a Mac with an Intel chip you have two choices to setup the coding env
 
 
 ### Silicon Chip
-Silicon Chip denotes the newer ARM64 chip architectures which are also know as M1/M2 chips.
+Silicon Chip denotes the newer ARM64 chip architectures which are also known as M1/M2 chips.
 
 We provide a docker image with **limited support** for the ACDC programming exercises. Unfortunately, some packages and software that we use in this course do not support the **ARM64** architecture for M1/M2 Apple chips. Hence, our image for M1/M2 chips can only be used for a **limited set** of exercises. The current limitations are:
 
@@ -117,7 +126,7 @@ We provide a docker image with **limited support** for the ACDC programming exer
 
 **We are currently working on solving the above mentioned problems in order to give full support for silicon chips.**
 
-Note that Docker will automatically download the correct docker image for your architecture. In our [dockerhub repository](https://hub.docker.com/r/rwthika/acdc/tags) we provide a multi-architecture image for `linux/arm64` and `linux/amd64`. You can simply download the image with
+Note that Docker will automatically download the correct docker image for your architecture. In our [dockerhub repository](https://hub.docker.com/r/rwthika/acdc/tags), we provide a multi-architecture image for `linux/arm64` and `linux/amd64`. You can simply download the image with
 
 ```bash
 docker pull rwthika/acdc:latest
