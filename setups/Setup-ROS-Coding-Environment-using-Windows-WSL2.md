@@ -73,7 +73,7 @@ Please read [WSL2 install](https://learn.microsoft.com/en-us/windows/wsl/install
     
     ![](https://user-images.githubusercontent.com/64723708/216049491-96713cdf-a597-4109-b2cf-b2b9a291f2a7.png)
 
-    If the reported verions 2, then you are done an can continue with *Step 5*, if not try to install the neccesary kernel from this website:
+    If the reported versions 2, then you are done an can continue with *Step 5*, if not try to install the necessary kernel from this website:
 
     [WSL2 Linux kernel update package for x64 machines](https://wslstorestorage.blob.core.windows.net/wslblob/wsl_update_x64.msi)
 
@@ -332,7 +332,7 @@ Download the VcXSrv X-server from the [link](https://sourceforge.net/projects/vc
     source ~/.bashrc
     ```
 
-3. We need to create either an XLaunch configuration file (i.e. config.xlaunch ) or a shortcut to VcXSrv.exe with the desired command line args. XLaunch is a simple launcher that assists in setting up the arguments and in turn calls `vcxsrv.exe`. We'll ingore using XLaunch and just create our own shortcut.
+3. We need to create either an XLaunch configuration file (i.e. config.xlaunch ) or a shortcut to VcXSrv.exe with the desired command line args. XLaunch is a simple launcher that assists in setting up the arguments and in turn calls `vcxsrv.exe`. We'll ignore using XLaunch and just create our own shortcut.
 
     Open Powershell >> search for vcxsrv server, and click on the >> open file location
     ![](https://user-images.githubusercontent.com/64723708/217862838-6813e781-0a6f-49a4-95cf-1a1109c9bcf1.png)

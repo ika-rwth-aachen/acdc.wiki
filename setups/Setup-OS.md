@@ -79,7 +79,7 @@ If you have a Ubuntu system running, you can directly proceed with [installing D
 ## Windows
 
 ### Windows Subsystem for Linux (WSL)
-We support the usage of WSL2 for the ACDC ROS exercises and the ACDC notebook exercises. WSL will basically integrate a Linux environment into your running Windows system. Please read throught the instructions how to setup WSL2 on Windows:
+We support the usage of WSL2 for the ACDC ROS exercises and the ACDC notebook exercises. WSL will basically integrate a Linux environment into your running Windows system. Please read through the instructions how to setup WSL2 on Windows:
 [Setup Coding Environment using WSL2](https://github.com/ika-rwth-aachen/acdc/wiki/Setup-ROS-Coding-Environment-using-Windows-WSL2)
 
 ### Install Ubuntu with Dual Boot or with Virtual Machine
@@ -111,7 +111,7 @@ Silicon Chip denotes the newer ARM64 chip architectures which are also know as M
 We provide a docker image with **limited support** for the ACDC programming exercises. Unfortunately, some packages and software that we use in this course do not support the **ARM64** architecture for M1/M2 Apple chips. Hence, our image for M1/M2 chips can only be used for a **limited set** of exercises. The current limitations are:
 
 1. **RVIZ** is not supported. Visualizations with RVIZ are currently not possible.
-2. The package `control-toolbox` contains *case-sensitive* files, but the default macOS file system is *case-insensitive*. Hence, the following, packages won't  compile: `ct_models`, `ct_doc`, `trajectory_planner`). Affected exercises are 
+2. The package `control-toolbox` contains *case-sensitive* files, but the default macOS file system is *case-insensitive*. Hence, the following, packages won't  compile: `ct_models`, `ct_doc`, `trajectory_planner`. Affected exercises are 
    * `Section 4 Vehicle Guidance - ROS Trajectory Planning`
    * `Section 4 Vehicle Guidance - ROS Trajectory Control`
 
