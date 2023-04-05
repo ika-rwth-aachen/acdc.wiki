@@ -1,6 +1,6 @@
 # Parallels Desktop for Mac
 
-Unfortunately there is no free version of VmWare for Mac and Virtual Box is not suitable for ROS. The only possibility for Mac users is a dualboot Ubuntu (free) or a purchased version of VmWare (starting at 100$/year) or Parallels (40$/year).
+Unfortunately there is no free version of VmWare for Mac and Virtual Box is not suitable for ROS. The only possibility for Mac users is a dualboot Ubuntu (free) or a purchased version of VmWare (starting at 100 $ / year) or Parallels (40 $ / year).
  
 :information_source: We do not force anyone to buy a software license for this course and do not intend to advertise it.
 
@@ -8,7 +8,7 @@ Unfortunately there is no free version of VmWare for Mac and Virtual Box is not 
 * VmWare Academic licensing: https://www.vmware.com/company/labs-academic-software/academic-licensing-overview.html
 * Dual Boot on Mac: https://help.ubuntu.com/community/MactelSupportTeam/AppleIntelInstallation
 
-Unfortunately, we cannot provide a guide for all platforms because we only have one developer working on a Mac. If you have decided to use Parallels, here is a brief explanation of how to set up an Ubuntu VM.
+Unfortunately, we cannot provide a guide for all platforms because we do not have any develop with a Intel Mac. If you have decided to use Parallels, here is a brief explanation of how to set up an Ubuntu VM.
 
 Step 1: Start Parallels and open the **control center**.
 ![Step_1](uploads/81ad5638f1c27e56df4e19dd9ad9a0e9/Step_1.png)

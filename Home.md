@@ -42,8 +42,8 @@ Feel free to take a look at other participants' issues and try to help them. We 
 *  [Setup OS](https://github.com/ika-rwth-aachen/acdc/wiki/Setup-OS)
    *  [Setup Coding Environment on Ubuntu](https://github.com/ika-rwth-aachen/acdc/wiki/Setup-ROS-Coding-Environment)
    *  [Setup Coding Environment on Windows WSL2](https://github.com/ika-rwth-aachen/acdc/wiki/Setup-ROS-Coding-Environment-using-Windows-WSL2)
-*  [Setup JupyterLab Coding Environment](https://github.com/ika-rwth-aachen/acdc/wiki/Setup-JupyterLab-Coding-Environment)
-*  [Setup Jupyterlab Coding Environment with Google Colab](https://github.com/ika-rwth-aachen/acdc/wiki/Setup-JupyterLab-Coding-Environment-with-Google-Colab)
+*  [Setup JupyterLab Coding Environment on Ubuntu](https://github.com/ika-rwth-aachen/acdc/wiki/Setup-JupyterLab-Coding-Environment)
+*  [Setup JupyterLab Coding Environment with Google Colab](https://github.com/ika-rwth-aachen/acdc/wiki/Setup-JupyterLab-Coding-Environment-with-Google-Colab)
 
 
 ## Additional pages

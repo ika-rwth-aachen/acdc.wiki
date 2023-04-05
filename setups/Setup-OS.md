@@ -7,11 +7,11 @@ In this unit, we will describe the requirements that need to be met in order to 
 - [Contents](#contents)
 - [Operating System Overview](#operating-system-overview)
 - [Ubuntu](#ubuntu)
-  - [Install software packages via apt on Ubuntu](#install-software-packages-via-apt-on-ubuntu)
+  - [Install packages on Ubuntu](#install-packages-on-ubuntu)
   - [Install Docker on Ubuntu](#install-docker-on-ubuntu)
 - [Windows](#windows)
-  - [Windows Subsystem for Linux (WSL2)](#windows-subsystem-for-linux-wsl2)
-  - [Ubuntu on Dual Boot or Virtual Machine](#ubuntu-on-dual-boot-or-virtual-machine)
+  - [Windows Subsystem for Linux (WSL)](#windows-subsystem-for-linux-wsl)
+  - [Install Ubuntu with Dual Boot or with Virtual Machine](#install-ubuntu-with-dual-boot-or-with-virtual-machine)
 - [MacOS](#macos)
   - [Intel Chip](#intel-chip)
   - [Silicon Chip](#silicon-chip)
@@ -23,16 +23,15 @@ Depending on your operating system, there are several possibilities how to setup
 
 ## Ubuntu
 
-**A Linux operating system with sudo rights is the recommended way to work on the programming exercises of this course**. The code is tested on the following distributions:
+**A Linux operating system with sudo rights is the recommended way to work on the programming exercises of this course**. The ROS exercises and the Jupyter Notebook exercises are tested on the following distributions:
 
 *  Ubuntu 22.04
 *  Ubuntu 20.04
 *  Ubuntu 18.04
 
-### Install software packages via apt on Ubuntu
+### Install packages on Ubuntu
 
-In Ubuntu, you can install and update software packages via the terminal ([Tutorial](https://tutorials.ubuntu.com/tutorial/command-line-for-beginners#2)), which is called **bash** in our case. The "Advanced Package Tool" apt is called from the terminal (terminal=command line interface).
-Download information and updates about new packages from remote package-hosting repositories:
+In Ubuntu, you can install and update software packages via the terminal ([Tutorial](https://tutorials.ubuntu.com/tutorial/command-line-for-beginners#2)), which is called **bash** in our case. The "Advanced Package Tool" apt is called from the terminal. Download information and updates about new packages from remote package-hosting repositories:
 
 ```bash
 sudo apt update
@@ -64,13 +63,12 @@ If you have a Ubuntu system running, you can directly proceed with [installing D
 
 ## Windows
 
-### Windows Subsystem for Linux (WSL2)
+### Windows Subsystem for Linux (WSL)
+We support the usage of WSL2 for the ACDC ROS exercises and the ACDC notebook exercises. WSL will basically integrate a Linux environment into your running Windows system. Please read throught the instructions how to setup WSL2 on Windows:
+[Setup Coding Environment using WSL2](https://github.com/ika-rwth-aachen/acdc/wiki/Setup-ROS-Coding-Environment-using-Windows-WSL2)
 
-[Setup ROS Coding Environment using WSL2](https://github.com/ika-rwth-aachen/acdc/wiki/Setup-ROS-Coding-Environment-using-Windows-WSL2)
-
-### Ubuntu on Dual Boot or Virtual Machine
-
-You have two options to install a Linux distribution, coming from Windows:
+### Install Ubuntu with Dual Boot or with Virtual Machine
+Furthermore you could install a whole Ubuntu OS on your machine. Either natively as **Dual Boot** or using a **Virtual Machine**:
 
 1. **Dual boot:** Linux lives natively next to your existing operating system ([Tutorial](https://itsfoss.com/install-ubuntu-1404-dual-boot-mode-windows-8-81-uefi/)).
     * requires a bit more experience since there is more you can destroy
@@ -86,22 +84,28 @@ Make sure to have at least **40 GB free hard disk space** for the  **Dual Boot**
 ## MacOS
 
 ### Intel Chip
+If you use a Mac with an Intel chip you have two choices to setup the coding environment:
+
+- Install [Ubuntu natively as Dual Boot](https://www.makeuseof.com/tag/install-linux-macbook-pro/)
+- Use a **Virtual Machine** to install Ubuntu. You can take the following instructions if that applies to you: [Setup Ubuntu for Intel Mac](https://github.com/ika-rwth-aachen/acdc/wiki/Setup-Ubuntu-for-Mac)
+
 
 ### Silicon Chip
-M1/M2 MAC ARM64 Architecture
+Silicon Chip denotes the newer ARM64 chip architectures which are also know as M1/M2 chips.
 
-We also provide a docker image with **limited support** for the ACDC programming exercises. Unfortunately, some packages and software that we use in this course do not support the **arm64** architecture for M1/M2 Apple chips. Hence, our image for M1/M2 chips can only be used for a limited set of exercises. The current limitations are:
+We provide a docker image with **limited support** for the ACDC programming exercises. Unfortunately, some packages and software that we use in this course do not support the **ARM64** architecture for M1/M2 Apple chips. Hence, our image for M1/M2 chips can only be used for a **limited set** of exercises. The current limitations are:
 
 1. **RVIZ** is not supported. Visualizations with RVIZ are currently not possible.
-2. The package `control-toolbox` is not supported by macOS (packages that do not compile: `ct_models`, `ct_doc`, `trajectory_planner`). Affected exercises are 
+2. The package `control-toolbox` contains *case-sensitive* files, but the default macOS file system is *case-insensitive*. Hence, the following, packages won't  compile: `ct_models`, `ct_doc`, `trajectory_planner`). Affected exercises are 
    * `Section 4 Vehicle Guidance - ROS Trajectory Planning`
    * `Section 4 Vehicle Guidance - ROS Trajectory Control`
 
-Note that Docker will automatically download the correct docker image for your architecture. In our [dockerhub repository](https://hub.docker.com/r/rwthika/acdc/tags) we provide a multi-architecture image for `linux/arm64` and `linux/amd64`. You can download the image with
+**We are currently working on solving the above mentioned problems in order to give full support for silicon chips.**
+
+Note that Docker will automatically download the correct docker image for your architecture. In our [dockerhub repository](https://hub.docker.com/r/rwthika/acdc/tags) we provide a multi-architecture image for `linux/arm64` and `linux/amd64`. You can simply download the image with
 
 ```bash
 docker pull rwthika/acdc:latest
 ```
 
-
-
+and docker will pull the correct image for your architecture.
