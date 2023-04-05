@@ -39,6 +39,7 @@ If you find **errors** in our code, or you have suggestions for code improvement
 Feel free to take a look at other participants' issues and try to help them. We are happy for any collaboration happening between students.
 
 ## Installations
+If you have not yet setup your coding environment please go to [Setup OS](https://github.com/ika-rwth-aachen/acdc/wiki/Setup-OS) first.
 *  [Setup OS](https://github.com/ika-rwth-aachen/acdc/wiki/Setup-OS)
    *  [Setup Coding Environment on Ubuntu](https://github.com/ika-rwth-aachen/acdc/wiki/Setup-ROS-Coding-Environment)
    *  [Setup Coding Environment on Windows WSL2](https://github.com/ika-rwth-aachen/acdc/wiki/Setup-ROS-Coding-Environment-using-Windows-WSL2)
