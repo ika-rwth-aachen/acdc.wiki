@@ -6,6 +6,7 @@ In this unit we will setup the JupyterLab Coding environment, which is necessary
 ## Contents
 <!-- MarkdownTOC autolink="true" -->
 
+- [Contents](#contents)
 - [Clone `acdc-notebooks` Repository](#clone-acdc-notebooks-repository)
 - [Install Docker](#install-docker)
 - [Download Docker Images](#download-docker-images)
@@ -17,9 +18,9 @@ In this unit we will setup the JupyterLab Coding environment, which is necessary
 
 
 ## Clone `acdc-notebooks` Repository
-Start a terminal on your Linux/MacOS system and navigate to a directory where you want to store the `acdc-notebooks` repository. If you have never used a Unix-Shell (terminal) before, we strongly suggest you to do an [online tutorial](https://ubuntu.com/tutorials/command-line-for-beginners#1-overview) before you start this course. 
+Start a terminal on your Linux/WSL/MacOS system and navigate to a directory where you want to store the `acdc-notebooks` repository. If you have never used a Unix-Shell (terminal) before, we strongly suggest you to do an [online tutorial](https://ubuntu.com/tutorials/command-line-for-beginners#1-overview) before you start this course. 
 
-We suggest you to navigate to the directory `~/Documents` which is located in you `~/home` directory and clone the `acdc-notebooks` repository there with the following command
+We suggest you to navigate to the directory `~/Documents` which is located in your `~/home` directory and clone the `acdc-notebooks` repository there with the following command
 
 ```bash 
 git clone https://github.com/ika-rwth-aachen/acdc-notebooks.git
@@ -118,7 +119,7 @@ Or copy and paste one of these URLs:
  or http://127.0.0.1:8888/lab?token=3441575a9ce46b834f6cc5423f37f4234a522d655d7e6d74
 ```
 
-Now you can click on one of the links which will open a new window with JupyterLab in your browser. 
+Now you can click on the last links which will open a new window with JupyterLab in your browser. 
 
 ![](uploads/jupyterlab.png)
 

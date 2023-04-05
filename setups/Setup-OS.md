@@ -11,7 +11,7 @@ In this unit, we will describe the requirements that need to be met in order to 
   - [Install Docker on Ubuntu](#install-docker-on-ubuntu)
 - [Windows](#windows)
   - [Windows Subsystem for Linux (WSL2)](#windows-subsystem-for-linux-wsl2)
-  - [Ubuntu on Dual Boot](#ubuntu-on-dual-boot)
+  - [Ubuntu on Dual Boot or Virtual Machine](#ubuntu-on-dual-boot-or-virtual-machine)
 - [MacOS](#macos)
   - [Intel Chip](#intel-chip)
   - [Silicon Chip](#silicon-chip)
@@ -66,7 +66,9 @@ If you have a Ubuntu system running, you can directly proceed with [installing D
 
 ### Windows Subsystem for Linux (WSL2)
 
-### Ubuntu on Dual Boot
+[Setup ROS Coding Environment using WSL2](https://github.com/ika-rwth-aachen/acdc/wiki/Setup-ROS-Coding-Environment-using-Windows-WSL2)
+
+### Ubuntu on Dual Boot or Virtual Machine
 
 You have two options to install a Linux distribution, coming from Windows:
 

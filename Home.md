@@ -11,12 +11,14 @@ Our course provides students the possibility to develop and test automated drivi
   - [Communication](#communication)
   - [Installations](#installations)
   - [Additional pages](#additional-pages)
+- [ACDC Notebook Exercises](#acdc-notebook-exercises)
 - [ACDC ROS Exercises](#acdc-ros-exercises)
     - [Section 1: Introduction \& Robot Operating System](#section-1-introduction--robot-operating-system)
     - [Section 2: Sensor Data Processing](#section-2-sensor-data-processing)
     - [Section 3: Object Fusion and Tracking](#section-3-object-fusion-and-tracking)
     - [Section 4: Vehicle Guidance](#section-4-vehicle-guidance)
     - [Section 5: Connected Driving](#section-5-connected-driving)
+  - [Exercise Solutions](#exercise-solutions)
   - [FAQ](#faq)
   - [References](#references)
 
@@ -26,25 +28,30 @@ Our course provides students the possibility to develop and test automated drivi
 
 If you have **questions** regarding the theory presented in the course, feel free to open a new topic in the edX forum. You can access the forum at the bottom of each unit. You may also try to help others who have questions regarding the theory. Again, we are happy for any collaboration happening between students.
 
-* [ACDC MOOC forum on edX](https://discussions.edx.org/course-v1:RWTHx+ACDC+1T2023)
+* [ACDC MOOC forum on edX](https://discussions.edx.org/course-v1:RWTHx+ACDC+1T2023/)
 
 If you find **errors** in our code, or you have suggestions for code improvement, and you have created a GitHub account, feel free to create an issue in our repositories, depending on whether your problem concerns the notebooks or the ROS code.
 
-* [Issues regarding ACDC Notebooks](https://github.com/ika-rwth-aachen/acdc-notebooks/issues)
 * [Issues regarding ACDC ROS](https://github.com/ika-rwth-aachen/acdc/issues)
+* [Issues regarding ACDC Notebooks](https://github.com/ika-rwth-aachen/acdc-notebooks/issues)
+
 
 Feel free to take a look at other participants' issues and try to help them. We are happy for any collaboration happening between students.
 
 ## Installations
 *  [Setup OS](https://github.com/ika-rwth-aachen/acdc/wiki/Setup-OS)
-*  [Setup ROS Coding Environment](https://github.com/ika-rwth-aachen/acdc/wiki/Setup-ROS-Coding-Environment)
-*  [Setup ROS Coding Environment using Windows WSL2](https://github.com/ika-rwth-aachen/acdc/wiki/Setup-ROS-Coding-Environment-using-Windows-WSL2)
+   *  [Setup Coding Environment on Ubuntu](https://github.com/ika-rwth-aachen/acdc/wiki/Setup-ROS-Coding-Environment)
+   *  [Setup Coding Environment on Windows WSL2](https://github.com/ika-rwth-aachen/acdc/wiki/Setup-ROS-Coding-Environment-using-Windows-WSL2)
 *  [Setup JupyterLab Coding Environment](https://github.com/ika-rwth-aachen/acdc/wiki/Setup-JupyterLab-Coding-Environment)
 *  [Setup Jupyterlab Coding Environment with Google Colab](https://github.com/ika-rwth-aachen/acdc/wiki/Setup-JupyterLab-Coding-Environment-with-Google-Colab)
 
 
 ## Additional pages
 *  [Useful tools and documentation](https://github.com/ika-rwth-aachen/acdc/wiki/External-Documentation)
+
+
+# ACDC Notebook Exercises
+The notebook exercises are provided in the repository [https://github.com/ika-rwth-aachen/acdc-notebooks](https://github.com/ika-rwth-aachen/acdc-notebooks). Please make sure to read the instructions how to setup the [JupyterLab Coding Environment](https://github.com/ika-rwth-aachen/acdc/wiki/Setup-JupyterLab-Coding-Environment).
 
 
 # ACDC ROS Exercises
@@ -79,6 +86,10 @@ Feel free to take a look at other participants' issues and try to help them. We 
 ### Section 5: Connected Driving
 *  [Exercise - Cloud-based Object Fusion](https://github.com/ika-rwth-aachen/acdc/wiki/Section-5-Cloud-Based-Object-Fusion)
 *  [Exercise - SPaT Processing](https://github.com/ika-rwth-aachen/acdc/wiki/Section-5-SPaT-Processing)
+
+
+## Exercise Solutions
+Solutions for the ROS exercises and for the notebook exercises are provided in edX if you have taken the verified track.
 
 
 ## FAQ
