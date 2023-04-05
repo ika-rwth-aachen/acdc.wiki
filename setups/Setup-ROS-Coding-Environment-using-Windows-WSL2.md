@@ -155,13 +155,22 @@ sudo apt install git-all
 
 Other libraries are currently not necessary to install, because we will use a Docker environment to compile and run our exercises.
 
-We suggest you to navigate to the directory `~/Documents` which is located in you `~/home` directory and clone the `acdc` repository there with the following command
-```bash 
-cd Documents/
+Navigate to the `acdc` directory that you have created previously and that you made **case sensitive**.
+
+```bash
+cd ~/Documents/acdc
 ```
+
+Clone the ACDC repository
 
 ```bash 
 git clone --recurse-submodules https://github.com/ika-rwth-aachen/acdc.git
+```
+
+and you can also clone the ACDC notebooks repository
+
+```bash
+git clone https://github.com/ika-rwth-aachen/acdc-notebooks
 ```
 
 # Install Docker
@@ -235,7 +244,6 @@ echo \
 $(lsb_release -cs) stable" | sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
 ```
 
-d. Install Docker Engine
 Update the apt package index:
 
 ```bash
@@ -250,13 +258,13 @@ sudo chmod a+r /etc/apt/keyrings/docker.gpg
 sudo apt-get update
 ```
 
-e. Install Docker Engine, containerd, and Docker Compose.
+d. Install Docker Engine, containerd, and Docker Compose.
 
 ```bash
 sudo apt-get install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
 ```
 
-f. First run the docker service,
+e. First run the docker service,
 ```bash
 sudo service docker start
 ```
@@ -269,11 +277,9 @@ sudo docker run hello-world
 ```
 
 
-3. To [Run the Docker daemon as a non-root user (Rootless mode)](https://docs.docker.com/engine/security/rootless/).
+f. [Run the Docker daemon as a non-root user (Rootless mode)](https://docs.docker.com/engine/security/rootless/).
 
-To create the docker group and add your user:
-
-Create the docker group.
+Create the docker group and add your user:
 
 ```bash
 sudo groupadd docker
@@ -300,7 +306,7 @@ and again open the powershell/command line, enter the wsl
 wsl
 ```
 
-4. Verify that you can run docker commands without sudo.
+g. Verify that you can run docker commands without sudo.
 First run the docker service,
 
 ```bash
