@@ -4,60 +4,32 @@ In this unit, we will describe the requirements that need to be met in order to 
 
 
 ## Contents
-<!-- MarkdownTOC autolink="true" -->
+- [Contents](#contents)
+- [Operating System Overview](#operating-system-overview)
+- [Ubuntu](#ubuntu)
+  - [Install software packages via apt on Ubuntu](#install-software-packages-via-apt-on-ubuntu)
+  - [Install Docker on Ubuntu](#install-docker-on-ubuntu)
+- [Windows](#windows)
+  - [Windows Subsystem for Linux (WSL2)](#windows-subsystem-for-linux-wsl2)
+  - [Ubuntu on Dual Boot](#ubuntu-on-dual-boot)
+- [MacOS](#macos)
+  - [Intel Chip](#intel-chip)
+  - [Silicon Chip](#silicon-chip)
 
-- [Linux operating system](#linux-operating-system)
-- [M1 MAC ARM64 Architecture](#m1-mac-arm64-architecture)
-- [Install software packages via apt on Ubuntu](#install-software-packages-via-apt-on-ubuntu)
 
-<!-- /MarkdownTOC -->
+## Operating System Overview
+Depending on your operating system, there are several possibilities how to setup the ACDC programming exercises. The following chart should give you an overview about the possibilities and current limitations.
 
 
-
-## Linux operating system
+## Ubuntu
 
 **A Linux operating system with sudo rights is the recommended way to work on the programming exercises of this course**. The code is tested on the following distributions:
 
+*  Ubuntu 22.04
 *  Ubuntu 20.04
-*  Ubuntu 18.04 
+*  Ubuntu 18.04
 
-
-You have two options to install a Linux distribution, coming from Windows or macOS (Intel based):
-
-1. **Dual boot:** Linux lives natively next to your existing operating system ([Tutorial](https://itsfoss.com/install-ubuntu-1404-dual-boot-mode-windows-8-81-uefi/)).
-    * requires a bit more experience since there is more you can destroy
-    * better computation performance 
-2. **Virtual machine:** Linux lives inside your existing operating system.
-    * no risk when installation fails
-    * less performance because host and guest OS run simultaneously, but usually enough for this course
-    * For Windows as a host system, we recommend [VMware](https://www.vmware.com/products/workstation-player/workstation-player-evaluation.html) ([Installation Tutorial](https://ubuntu.tutorials24x7.com/blog/how-to-install-ubuntu-20-04-lts-on-windows-using-vmware-workstation-player)).
-    * For macOS as a host system, you can use the commercial product [Parallels](https://www.parallels.com/).
-    * If possible, do *not* use VirtualBox! It might work, but we know some unresolvable issues with VirtualBox.
-
-Make sure to have at least **40 GB free hard disk space** for the  **Dual boot** or **Virtual machine** environment !
-
-****Warning**: Windows Subsystem for Linux - WSL(2) is not supported. Please choose one of the methods described above.**
-
-## M1/M2 MAC ARM64 Architecture
-
-We also provide a docker image with **limited support** for the ACDC programming exercises. Unfortunately, some packages and software that we use in this course do not support the arm64 architecture for M1/M2 Apple chips. Hence, our image for M1/M2 chips can only be used for a limited set of exercises. The current limitations are:
-
-1. **RVIZ** is not supported. Visualizations with RVIZ are currently not possible.
-2. The package `control-toolbox` is not supported by macOS (packages that do not compile: `ct_models`, `ct_doc`, `trajectory_planner`). Affected exercises are 
-   * `Section 4 Vehicle Guidance - ROS Trajectory Planning`
-   * `Section 4 Vehicle Guidance - ROS Trajectory Control`
-
-Note that Docker will automatically download the correct docker image for your architecture. In our [dockerhub repository](https://hub.docker.com/r/rwthika/acdc/tags) we provide a multi-architecture image for `linux/arm64` and `linux/amd64`. You can download the image with
-
-```bash
-docker pull rwthika/acdc:latest
-```
-
-
-
-
-
-## Install software packages via apt on Ubuntu
+### Install software packages via apt on Ubuntu
 
 In Ubuntu, you can install and update software packages via the terminal ([Tutorial](https://tutorials.ubuntu.com/tutorial/command-line-for-beginners#2)), which is called **bash** in our case. The "Advanced Package Tool" apt is called from the terminal (terminal=command line interface).
 Download information and updates about new packages from remote package-hosting repositories:
@@ -85,4 +57,49 @@ Install `git` on Ubuntu using the following command:
 sudo apt install git-all
 ```
 
-Other libraries are currently not necessary to install, because we will use a Docker environment to compile and run our exercises. More information will follow in the next units.  
+### Install Docker on Ubuntu
+If you have a Ubuntu system running, you can directly proceed with [installing Docker on Ubuntu](https://docs.docker.com/engine/install/ubuntu/).
+
+
+
+## Windows
+
+### Windows Subsystem for Linux (WSL2)
+
+### Ubuntu on Dual Boot
+
+You have two options to install a Linux distribution, coming from Windows:
+
+1. **Dual boot:** Linux lives natively next to your existing operating system ([Tutorial](https://itsfoss.com/install-ubuntu-1404-dual-boot-mode-windows-8-81-uefi/)).
+    * requires a bit more experience since there is more you can destroy
+    * better computation performance 
+2. **Virtual machine:** Linux lives inside your existing operating system.
+    * no risk when installation fails
+    * less performance because host and guest OS run simultaneously, but usually enough for this course
+    * For Windows as a host system, we recommend [VMware](https://www.vmware.com/products/workstation-player/workstation-player-evaluation.html) ([Installation Tutorial](https://ubuntu.tutorials24x7.com/blog/how-to-install-ubuntu-20-04-lts-on-windows-using-vmware-workstation-player)).
+    * If possible, do *not* use VirtualBox! It might work, but we know some unresolvable issues with VirtualBox.
+
+Make sure to have at least **40 GB free hard disk space** for the  **Dual Boot** or **Virtual machine** environment !
+
+## MacOS
+
+### Intel Chip
+
+### Silicon Chip
+M1/M2 MAC ARM64 Architecture
+
+We also provide a docker image with **limited support** for the ACDC programming exercises. Unfortunately, some packages and software that we use in this course do not support the **arm64** architecture for M1/M2 Apple chips. Hence, our image for M1/M2 chips can only be used for a limited set of exercises. The current limitations are:
+
+1. **RVIZ** is not supported. Visualizations with RVIZ are currently not possible.
+2. The package `control-toolbox` is not supported by macOS (packages that do not compile: `ct_models`, `ct_doc`, `trajectory_planner`). Affected exercises are 
+   * `Section 4 Vehicle Guidance - ROS Trajectory Planning`
+   * `Section 4 Vehicle Guidance - ROS Trajectory Control`
+
+Note that Docker will automatically download the correct docker image for your architecture. In our [dockerhub repository](https://hub.docker.com/r/rwthika/acdc/tags) we provide a multi-architecture image for `linux/arm64` and `linux/amd64`. You can download the image with
+
+```bash
+docker pull rwthika/acdc:latest
+```
+
+
+
