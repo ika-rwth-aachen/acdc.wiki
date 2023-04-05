@@ -1,4 +1,4 @@
-In this unit we will setup the WSL2 (Windows Subsystem for Linux Version 2) environment, which is necessary to complete the ROS exercises.
+In this unit we will setup the WSL2 (Windows Subsystem for Linux Version 2) environment, which is necessary to execute the ROS exercises.
 
 # Contents
 
@@ -106,7 +106,7 @@ Please read [WSL2 install](https://learn.microsoft.com/en-us/windows/wsl/install
     mkdir -p acdc
     ```
 
-- **Step 7** - Set Case sensitive filesystem for workspace
+- **Step 7** - Set Case sensitive filesystem for the `acdc` directory
     
     Since the Window filesystem is a **case insensitive**, we would need to make our  workspace **case sensitive** as some files in our ROS workspace are **case sensitive**
 
@@ -120,10 +120,10 @@ Please read [WSL2 install](https://learn.microsoft.com/en-us/windows/wsl/install
 
 # Install git and clone the ACDC repository
 
-If you are running WSL you will basically run a Ubuntu on your Windows machine. Hence, we can continue with instructions for Ubuntu. In Ubuntu, you can install and update software packages via the terminal ([Tutorial](https://tutorials.ubuntu.com/tutorial/command-line-for-beginners#2)), which is called **bash** in our case. The "Advanced Package Tool" apt is called from the terminal.
-Download information and updates about new packages from remote package-hosting repositories:
+If you are running WSL you will basically run Ubuntu on your Windows machine. Hence, we can continue with instructions for Ubuntu. In Ubuntu, you can install and update software packages via the terminal ([Tutorial](https://tutorials.ubuntu.com/tutorial/command-line-for-beginners#2)), which is called **bash** in our case. The "Advanced Package Tool" apt is called from the terminal.
+Download information and updates about new packages from remote package-hosting repositories.
 
-Start your WSL environment:
+Start your WSL environment in the Powershell:
 ```bash
 wsl
 ```
@@ -179,8 +179,6 @@ Docker is a tool designed to make it easier to create, deploy, and run applicati
 A. Install Docker:
 
 1. Start by removing any old Docker related installations
-
-On WSL2:
 
 Uninstall the Docker Engine, CLI, containerd, and Docker Compose packages:
 
@@ -307,7 +305,7 @@ wsl
 ```
 
 g. Verify that you can run docker commands without sudo.
-First run the docker service,
+First run the docker service:
 
 ```bash
 sudo service docker start
@@ -322,59 +320,58 @@ docker run hello-world
 
 Download the VcXSrv X-server from the [link](https://sourceforge.net/projects/vcxsrv/) and click on the executable in the download folder and complete the installation
 
-2. After you have installed VcXsrv, you also need to configure WSL to use it. To do so modify you `.bashrc` as follows and enable X-forwarindg,
+2. After you have installed VcXsrv, you also need to configure WSL to use it. To do so modify your `.bashrc` as follows and enable X-forwarding:
 
-open Powershell and go inside WSL,
-```bash
-wsl
-```
+    Open Powershell and go inside WSL:
+    ```bash
+    wsl
+    ```
 
-```bash
-echo "export DISPLAY=:0" >> ~/.bashrc
-source ~/.bashrc
-```
+    ```bash
+    echo "export DISPLAY=:0" >> ~/.bashrc
+    source ~/.bashrc
+    ```
 
-3. We need to create either an XLaunch configuration file (i.e. config.xlaunch ) or a shortcut to VcXSrv.exe with the desired command line args. XLaunch is a simple launcher that assists in setting up the arguments and in turn calls vcxsrv.exe. We'll ingore using XLaunch and just create our own shortcut.
+3. We need to create either an XLaunch configuration file (i.e. config.xlaunch ) or a shortcut to VcXSrv.exe with the desired command line args. XLaunch is a simple launcher that assists in setting up the arguments and in turn calls `vcxsrv.exe`. We'll ingore using XLaunch and just create our own shortcut.
 
-Open Powershell >> search for vcxsrv server, and click on the >> open file location
-![grafik](https://user-images.githubusercontent.com/64723708/217862838-6813e781-0a6f-49a4-95cf-1a1109c9bcf1.png)
-
-
-In the explorer file window, right click on the VcXSrv.exe and click "Create Shortcut" . This will create a shortcut on your desktop.
-![grafik](https://user-images.githubusercontent.com/64723708/217870305-b01da214-b319-4e51-a498-553587f5a075.png)
+    Open Powershell >> search for vcxsrv server, and click on the >> open file location
+    ![](https://user-images.githubusercontent.com/64723708/217862838-6813e781-0a6f-49a4-95cf-1a1109c9bcf1.png)
 
 
-click over the created shortcut icon on the desktop and Now you can start the X11 server by double clicking on the shortcut.
-
-![grafik](https://user-images.githubusercontent.com/64723708/217863638-4e6f3280-77ce-49db-99b3-aa4c3063a962.png)
-
-and select properties.
-click on >>Next
-
-![grafik](https://user-images.githubusercontent.com/64723708/217863744-0e380da0-ba18-4fa7-a276-5d165f552873.png)
-
-click on >>Next
-
-![grafik](https://user-images.githubusercontent.com/64723708/217863808-5692bc36-9aa3-4e08-954e-867386e549ab.png)
-
- You can keep all default settings except Native opengl which needs to be unchecked. Otherwise applications such as rviz do not run as expected.
+    In the explorer file window, right click on the VcXSrv.exe and click "Create Shortcut" . This will create a shortcut on your desktop.
+    ![](https://user-images.githubusercontent.com/64723708/217870305-b01da214-b319-4e51-a498-553587f5a075.png)
 
 
-![grafik](https://user-images.githubusercontent.com/64723708/217864238-513d5591-9840-4a0e-a8d0-d5824b1e196d.png)
+    click over the created shortcut icon on the desktop and Now you can start the X11 server by double clicking on the shortcut.
 
-click on >>Next
+    ![](https://user-images.githubusercontent.com/64723708/217863638-4e6f3280-77ce-49db-99b3-aa4c3063a962.png)
 
-click on save configuration >> Finish
+    and select properties.
+    click on >>Next
 
-![grafik](https://user-images.githubusercontent.com/64723708/217864934-54d27855-8f0e-4173-9dda-508e27da0aae.png)
+    ![](https://user-images.githubusercontent.com/64723708/217863744-0e380da0-ba18-4fa7-a276-5d165f552873.png)
+
+    click on >>Next
+
+    ![](https://user-images.githubusercontent.com/64723708/217863808-5692bc36-9aa3-4e08-954e-867386e549ab.png)
+
+    You can keep all default settings except Native opengl which needs to be unchecked. Otherwise applications such as rviz do not run as expected.
+
+    ![](https://user-images.githubusercontent.com/64723708/217864238-513d5591-9840-4a0e-a8d0-d5824b1e196d.png)
+
+    click on >>Next
+
+    click on save configuration >> Finish
+
+    ![](https://user-images.githubusercontent.com/64723708/217864934-54d27855-8f0e-4173-9dda-508e27da0aae.png)
 
 
-Then you can see X server icon at right corner of your screen
+    Then you can see X server icon at right corner of your screen
 
-![](https://user-images.githubusercontent.com/64723708/217865739-5e66af75-2064-471d-880a-8977dab2611a.png)
+    ![](https://user-images.githubusercontent.com/64723708/217865739-5e66af75-2064-471d-880a-8977dab2611a.png)
 
 
-and now you can use `rqt` and `rviz` inside WSL with graphical output.
+    and now you can use `rqt` and `rviz` inside WSL with graphical output.
 
 
 # Install VS Code and add WSL extension
@@ -408,10 +405,10 @@ This might need some time, depending on your internet connection. Also make sure
 # Start Docker Container
 In order to open the new terminal, open Powershell >> type `wsl` >> enter.
  
-Navigate to the local directory `Documents/acdc/docker/` and execute `./run.sh`.
+Navigate to the local directory `~/Documents/acdc/docker/` and execute `./run.sh`.
 
 ```bash 
-cd Documents/acdc/docker/
+cd ~/Documents/acdc/docker/
 ./run.sh
 ```
 
