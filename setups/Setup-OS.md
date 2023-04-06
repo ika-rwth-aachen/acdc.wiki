@@ -114,7 +114,7 @@ If you have MacOS installed on your computer, follow these steps. Otherwise, ski
 If you use a Mac with an Intel chip you have two choices to setup the coding environment:
 
 - Install [Ubuntu natively as Dual Boot](https://www.makeuseof.com/tag/install-linux-macbook-pro/)
-- Use a **Virtual Machine** to install Ubuntu. You can take the following instructions if that applies to you: [Setup Ubuntu for Intel Mac](https://github.com/ika-rwth-aachen/acdc/wiki/Setup-Ubuntu-for-Mac)
+- Use a **Virtual Machine** to install Ubuntu. You can take the following instructions if that applies to you: [Setup Ubuntu for Intel Mac](https://github.com/ika-rwth-aachen/acdc/wiki/Setup-Ubuntu-for-Intel-Mac)
 
 
 ### Silicon Chip
@@ -127,7 +127,7 @@ We provide a docker image with **limited support** for the ACDC programming exer
    * `Section 4 Vehicle Guidance - ROS Trajectory Planning`
    * `Section 4 Vehicle Guidance - ROS Trajectory Control`
 
-**We are currently working on solving the above mentioned problems in order to give full support for silicon chips.**
+**We are currently working on solving the above mentioned problems in order to give full support for silicon chips!**
 
 Note that Docker will automatically download the correct docker image for your architecture. In our [dockerhub repository](https://hub.docker.com/r/rwthika/acdc/tags), we provide a multi-architecture image for `linux/arm64` and `linux/amd64`. You can simply download the image with
 
