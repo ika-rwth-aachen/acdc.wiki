@@ -49,6 +49,7 @@ After cloning, your local `acdc` directory should have the same contents like yo
 ```
 .
 ├── assets
+│   ├── ACDC_YT_Thumbnail.png
 │   └── header_image.png
 ├── bag
 │   ├── .gitkeep
@@ -57,17 +58,17 @@ After cloning, your local `acdc` directory should have the same contents like yo
 ├── colcon_workspace
 │   └── src
 ├── docker
-│   ├── dockerfile
+│   ├── Dockerfile
+│   ├── .gitignore
 │   ├── Makefile
-│   ├── ros_entrypoint.sh
-│   └── run.sh
-├── .git
+│   ├── run.sh
+│   └── TensorFlowConfig.cmake
 ├── .gitignore
 ├── .gitlab-ci.yml
+├── .gitmodules
 ├── LICENSE
 └── README.md
 ```
-
 
 ## Install Docker
 Docker is a tool designed to make it easier to create, deploy, and run applications by using **containers**. Containers are a **standardized unit** of software that allows developers to isolate their application from its environment and distribute safely it to any other environment. For the ACDC course, we created such a standardized container that allows every student to run our code without any manual installations of libraries or other programs. The requirements to use our container are an installation of **Docker Version 19.03 or later**. 
