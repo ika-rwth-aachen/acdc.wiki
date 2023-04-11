@@ -1,23 +1,24 @@
 In this unit we will setup the Google colab environment, which is cloud-based notebook environment that can be used alternatively to complete the ACDC Notebook exercises.
 
-## **Contents**
-- [List of Notebook that is not supported in the Google colab environment](#List-of-notebooks)
-- [Clone acdc-notebooks Repository](#clone-acdc-notebooks)
-- [Upload the acdc-notebooks folder on your own google drive account](#upload-the-acdc-notebooks-to-google-drive)
+## Contents
+- [Contents](#contents)
+- [List of Notebooks](#list-of-notebooks)
+- [Clone acdc-notebooks](#clone-acdc-notebooks)
+- [Upload the acdc-notebooks to google drive](#upload-the-acdc-notebooks-to-google-drive)
 - [Start the google colab notebook environment in the web-browser](#start-the-google-colab-notebook-environment-in-the-web-browser)
-- [Mount the data from google drive inside the colab environment](#mount-the-data-from-google-drive-inside-the-colab-environment )                   
+- [Mount the data from google drive inside the colab environment](#mount-the-data-from-google-drive-inside-the-colab-environment)
 - [Install the dependencies to run the acdc-notebooks](#install-the-dependencies-to-run-the-acdc-notebooks)
-- [Clone and install Point pillars github repos](#clone-and-install-the-Point-pillars-github-repositories)
+- [Clone and install the Point pillars github repositories](#clone-and-install-the-point-pillars-github-repositories)
 - [Adjust the paths to access the data from acdc-notebooks folder mounted on the drive](#adjust-the-paths-to-access-the-data-from-acdc-notebooks-folder-mounted-on-the-drive)
 - [Import the widget to visualize the plots in the colab environment](#import-the-widget-to-visualize-the-plots-in-the-colab-environment)
-- [Run and Save the notebook](#run-the-the-colab-file-and-save-the-copy-in-the-drive)
+- [Run the the colab file and save the copy in the drive](#run-the-the-colab-file-and-save-the-copy-in-the-drive)
 
 ## List of Notebooks
 Note: There are certain notebooks for which we would need the ROS dependent Lanelet model, and since we don't have an ROS support inside the colab, we would not be able to run those notebooks in the Google Colab. 
 
-The list of Exercises which can not be run in the Google Colab environment is as follows,
+The list of Exercises which **can not** be run in the Google Colab environment is as follows,
 
-*** Section_4_Vehicle_guidance >> 1_route_planning.ipynb
+- `Section_4_Vehicle_guidance` >> `1_route_planning.ipynb`
  
 
 ## Clone acdc-notebooks
@@ -146,5 +147,3 @@ output.enable_custom_widget_manager()
 2. once you are done using the notebook, try to save it in the drive so that you could use it again.
 
 In case, you have any difficulty setting up the environment, do let us know here with the detailed description of your error.
-
-Thanks you!
