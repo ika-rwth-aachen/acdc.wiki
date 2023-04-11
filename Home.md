@@ -12,6 +12,11 @@ Our course provides students the possibility to develop and test automated drivi
   - [Installations](#installations)
   - [Additional pages](#additional-pages)
 - [ACDC Notebook Exercises](#acdc-notebook-exercises)
+    - [Section 1](#section-1)
+    - [Section 2](#section-2)
+    - [Section 3](#section-3)
+    - [Section 4](#section-4)
+    - [Section 5](#section-5)
 - [ACDC ROS Exercises](#acdc-ros-exercises)
     - [Section 1: Introduction \& Robot Operating System](#section-1-introduction--robot-operating-system)
     - [Section 2: Sensor Data Processing](#section-2-sensor-data-processing)
@@ -53,6 +58,32 @@ If you have not yet setup your coding environment please go to [Setup OS](https:
 
 # ACDC Notebook Exercises
 The notebook exercises are provided in the repository [https://github.com/ika-rwth-aachen/acdc-notebooks](https://github.com/ika-rwth-aachen/acdc-notebooks). Please make sure to read the instructions how to setup the [JupyterLab Coding Environment](https://github.com/ika-rwth-aachen/acdc/wiki/Setup-JupyterLab-Coding-Environment).
+
+### Section 1
+* Intoduction to Jupyter Notebooks
+* Introduction to Python, NumPy and Vectorization
+* Introduction to ROS1
+* ROS1 Message Visualization
+* ROS1 Sensor Data Visualization
+* ROS1 Unified Robot Description Format
+
+### Section 2
+* Semantic Image Segmentation
+* Boosting Semantic Image Segmentation
+* Semantic Point Cloud Segmentation
+* Boosting Point Cloud Segmentation
+* Object Detection
+* Point Cloud Occupancy Grid Mapping
+* Camera-based Semantic Grid Mapping
+
+### Section 3
+- No notebook exercises for this section
+
+### Section 4
+* Route Planning using Lanelet2
+
+### Section 5
+- No notebook exercises for this section
 
 
 # ACDC ROS Exercises
