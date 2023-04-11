@@ -11,6 +11,7 @@ In this first exercise you will learn how to
 ## Contents
 <!-- MarkdownTOC autolink="true" -->
 
+- [Contents](#contents)
 - [Docker environment](#docker-environment)
 - [Start the Docker environment](#start-the-docker-environment)
 - [Build the Workspace](#build-the-workspace)

@@ -20,8 +20,8 @@ In this exercise you will
 
 
 ## Contents 
-<!-- MarkdownTOC autolink="true" -->
 
+- [Contents](#contents)
 - [Installation of ROS2](#installation-of-ros2)
 - [Build the ROS2 workspace](#build-the-ros2-workspace)
 - [Start a ROS2 node](#start-a-ros2-node)
@@ -29,9 +29,6 @@ In this exercise you will
 - [Start a ROS1 node](#start-a-ros1-node)
 - [Start the ROS bridge](#start-the-ros-bridge)
 - [Wrap-up](#wrap-up)
-
-<!-- /MarkdownTOC -->
-
 
 
 ## Installation of ROS2

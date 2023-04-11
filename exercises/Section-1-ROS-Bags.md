@@ -9,8 +9,8 @@ In this exercise you will learn
 
 
 ## Contents
-<!-- MarkdownTOC autolink="true" -->
 
+- [Contents](#contents)
 - [Prerequisites](#prerequisites)
 - [ROS bag command line tool](#ros-bag-command-line-tool)
 	- [Rosbag record](#rosbag-record)
@@ -19,8 +19,6 @@ In this exercise you will learn
 - [RQT bag GUI](#rqt-bag-gui)
 - [CARLA Application: Combination of ROS Bag, RViz, ROS Launch](#carla-application-combination-of-ros-bag-rviz-ros-launch)
 - [Wrap-up](#wrap-up)
-
-<!-- /MarkdownTOC -->
 
 
 ## Prerequisites

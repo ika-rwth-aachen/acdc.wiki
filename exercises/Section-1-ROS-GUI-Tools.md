@@ -7,27 +7,25 @@ In the last exercise you learned about the basic and fundamental terminal comman
 
 
 ## Contents
-<!-- MarkdownTOC autolink="true" -->
 
+- [Contents](#contents)
 - [Prerequisites](#prerequisites)
 - [RQT](#rqt)
-   - [RQT Node Graph](#rqt-node-graph)
-   - [RQT Topic Monitor](#rqt-topic-monitor)
-   - [RQT Console](#rqt-console)
-   - [RQT Plot](#rqt-plot)
-      - [Produce Plots](#produce-plots)
-      - [Explain plots](#explain-plots)
+  - [RQT Node Graph](#rqt-node-graph)
+  - [RQT Topic Monitor](#rqt-topic-monitor)
+  - [RQT Console](#rqt-console)
+  - [RQT Plot](#rqt-plot)
+    - [Produce Plots](#produce-plots)
+    - [Explain plots](#explain-plots)
 - [RVIZ](#rviz)
-   - [Time](#time)
-   - [Displays](#displays)
-   - [Views](#views)
-   - [Tools](#tools)
-   - [Saving a config](#saving-a-config)
+  - [Time](#time)
+  - [Displays](#displays)
+  - [Views](#views)
+  - [Tools](#tools)
+  - [Saving a config](#saving-a-config)
 - [Task 1](#task-1)
 - [Task 2](#task-2)
 - [Wrap-up](#wrap-up)
-
-<!-- /MarkdownTOC -->
 
 
 ## Prerequisites

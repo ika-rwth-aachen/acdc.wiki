@@ -8,17 +8,16 @@ In this exercise you will
 
 
 ## Contents
-<!-- MarkdownTOC autolink="true" -->
 
+- [Contents](#contents)
 - [Task](#task)
 - [Lap time challenge](#lap-time-challenge)
 - [Background information](#background-information)
-    - [Lidar measurements input data](#lidar-measurements-input-data)
-    - [Vehicle model and output data](#vehicle-model-and-output-data)
-    - [Our Implementation](#our-implementation)
+  - [Lidar measurements input data](#lidar-measurements-input-data)
+  - [Vehicle model and output data](#vehicle-model-and-output-data)
+  - [Our Implementation](#our-implementation)
 - [Wrap-up](#wrap-up)
 
-<!-- /MarkdownTOC -->
 
 ## Task
 **Implement your own version of the vehicle controller** in the file
@@ -45,7 +44,7 @@ roslaunch racing racing_controller.launch
 
 ## Lap time challenge
 
-Visit [Lap Time Challenge](https://github.com/ika-rwth-aachen/acdc/wiki/Section-1-Lap-Time-Challenge) to submit your code and participate in the lap time challenge :red_car: :checkered_flag: :trophy:.
+Visit [Lap Time Challenge](https://github.com/ika-rwth-aachen/acdc/wiki/Section-1-Lap-Time-Challenge) to submit your code and participate in the lap time challenge.
 
 
 ## Background information
@@ -61,11 +60,9 @@ float sensor_distances_[5] = {0.0f, 0.0f, 0.0f, 0.0f, 0.0f}; ///< order: right, 
 
 <img src="uploads/section_1/lidar.png"  width="300" height="">
 
-:information_source: The current implementation only uses three of the five available lidar points. Using more sensor data could naturally improve the driving behavior.
-
-:information_source: Base the longitudinal control on the front measurement, and the lateral control on the left and right measurements.
-
-:information_source: There is artificial noise on the measurement data, which may lead to unreproducible vehicle behavior and different lap times.
+- The current implementation only uses three of the five available LiDAR points. Using more sensor data could naturally improve the driving behavior.
+- Base the longitudinal control on the front measurement, and the lateral control on the left and right measurements.
+- There is artificial noise on the measurement data, which may lead to unreproducible vehicle behavior and different lap times.
 
 ### Vehicle model and output data
 

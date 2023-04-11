@@ -3,13 +3,13 @@
 The main practical task of this challenge is to implement your own vehicle controller as described [here](https://github.com/ika-rwth-aachen/acdc/wiki/Section-1-ROS-Application). We are making a challenge out of it where you can participate.
 
 In particular:
-- Implement an improved longitudinal control rule in computeTargetVelocity()
-- Implement an improved lateral control rule in computeTargetSteeringAngle()
+- Implement an improved longitudinal control rule in `computeTargetVelocity()`
+- Implement an improved lateral control rule in `computeTargetSteeringAngle()`
 
 
 Try to achieve **at least one lap without major wall crashes**. Be creative and use any sort of scaling factors or mathematical functions that help you implement a fast and smooth vehicle behavior. You can also have a look at the [background information](https://github.com/ika-rwth-aachen/acdc/wiki/Section-1-ROS-Application#background-information).
 
-:information_source: Do not forget to *save* your source files and *build* your source code in between making changes and trying them out:
+⚠️ Do not forget to *save* your source files and *build* your source code in between making changes and trying them out:
 
 ```bash
 catkin build racing --no-deps  # only build racing package (faster)
@@ -21,9 +21,9 @@ roslaunch racing flatland_simulation.launch
 roslaunch racing racing_controller.launch
 ```
 
-:information_source: The lidar sensor provides five data points where our current implementation only uses three of them. Consider also using more sensor data which could naturally improve the resulting driving behavior.
+- The lidar sensor provides five data points where our current implementation only uses three of them. Consider also using more sensor data which could naturally improve the resulting driving behavior.
 
-:information_source: Base the longitudinal control on the front measurement, and the lateral control on the left and right measurements.
+- Base the longitudinal control on the front measurement, and the lateral control on the left and right measurements.
 
 ## Submission
 

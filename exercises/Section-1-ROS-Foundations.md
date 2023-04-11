@@ -15,6 +15,7 @@ In this exercise you will learn
 ## Contents
 <!-- MarkdownTOC autolink="true"  -->
 
+- [Contents](#contents)
 - [ROS Filesystem](#ros-filesystem)
 - [ROS Master](#ros-master)
 - [ROS Nodes](#ros-nodes)
@@ -314,7 +315,7 @@ The `arg` tag enables default parameter values, as well as overwriting these wit
 ```
 The default value for the *argument* `world_path` is the path to the file `resources/racing_world.yaml`, which located in the `racing` package. Later on in the .launch file, this argument is put into the `world_path` *parameter* of the same name. 
 ```xml
-    <param name="world_path" value="$(arg world_path)" />
+<param name="world_path" value="$(arg world_path)" />
 ```
 Note that this param tag lies *inside* the node tag "flatland_server", which makes the final name of the parameter on the Parameter Server `flatland_server/world_path`.
 

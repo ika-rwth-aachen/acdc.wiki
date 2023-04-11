@@ -7,15 +7,15 @@ This tutorial focuses on **how to implement your own ROS node in C++**. It is st
 In this exercise you will learn
 * some basic concepts about C++
 * how to setup a ROS node with includes, initialization, and NodeHandle 
-* the usage of ROS subscribers, pusblishers, and callback functions 
+* the usage of ROS subscribers, publishers, and callback functions 
 * how to access the ROS parameter server
 * the usage of the ROS logging functionality
 * the concept behind ROS spinning
 
 
 ## Contents
-<!-- MarkdownTOC autolink="true" -->
 
+- [Contents](#contents)
 - [Introduction to C++](#introduction-to-c)
 - [Code elements of a ROS node in C++](#code-elements-of-a-ros-node-in-c)
   - [Code outside functions](#code-outside-functions)
@@ -36,8 +36,6 @@ In this exercise you will learn
 - [Task 1](#task-1)
 - [Task 2](#task-2)
 - [Wrap-up](#wrap-up)
-
-<!-- /MarkdownTOC -->
 
 
 ## Introduction to C++
