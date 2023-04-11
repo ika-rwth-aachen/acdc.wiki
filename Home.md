@@ -60,7 +60,7 @@ If you have not yet setup your coding environment please go to [Setup OS](https:
 The notebook exercises are provided in the repository [https://github.com/ika-rwth-aachen/acdc-notebooks](https://github.com/ika-rwth-aachen/acdc-notebooks). Please make sure to read the instructions how to setup the [JupyterLab Coding Environment](https://github.com/ika-rwth-aachen/acdc/wiki/Setup-JupyterLab-Coding-Environment).
 
 ### Section 1
-* Intoduction to Jupyter Notebooks
+* Introduction to Jupyter Notebooks
 * Introduction to Python, NumPy and Vectorization
 * Introduction to ROS1
 * ROS1 Message Visualization
