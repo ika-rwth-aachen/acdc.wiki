@@ -19,25 +19,7 @@ In this unit, we will describe the requirements that need to be met in order to 
 
 ## Operating System Overview
 Depending on your operating system, there are several possibilities how to setup the ACDC programming exercises. The following chart should give you an overview about the possibilities and current limitations.
-
-
-```mermaid
-flowchart TD
-    classDef bad fill:#f96
-    classDef medium fill:#ffcc66
-    classDef good fill:#99ff66
-    A(Windows) --> D(Ubuntu on Dual Boot):::good
-    A(Windows) --> W(WSL2):::good
-    A(Windows) --> VM(Ubuntu on Virtual Machine):::good
-
-    M(MacOS) --> MIntel(Intel Chip)
-    MIntel --> MID(Ubuntu on Dual Boot):::good
-    MIntel --> MVM(Ubuntu on Virtual Machine):::good
-    M(MacOS) --> MSilicon("Silicon Chip (M1/M2) \n (Limited Support)"):::medium
-    MSilicon --> MSVM("Ubuntu on Virtual Machine \n (Not Tested)"):::bad
-
-    U(Ubuntu) --> UB(Ubuntu):::good
-```
+![](uploads/setup/os_overview.png)
 
 ## Ubuntu
 
