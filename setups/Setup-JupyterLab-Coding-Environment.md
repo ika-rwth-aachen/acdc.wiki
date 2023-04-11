@@ -4,7 +4,6 @@ In this unit we will setup the JupyterLab Coding environment, which is necessary
 
 
 ## Contents
-<!-- MarkdownTOC autolink="true" -->
 
 - [Contents](#contents)
 - [Clone `acdc-notebooks` Repository](#clone-acdc-notebooks-repository)
@@ -12,8 +11,6 @@ In this unit we will setup the JupyterLab Coding environment, which is necessary
 - [Download Docker Images](#download-docker-images)
 - [Start Docker Container](#start-docker-container)
 - [Start the JupyterLab introduction notebook](#start-the-jupyterlab-introduction-notebook)
-
-<!-- /MarkdownTOC -->
 
 
 
@@ -43,8 +40,12 @@ After cloning, your local `acdc-notebooks` directory should have the same conten
 ├── index.ipynb
 ├── README.md
 ├── section_1_introduction_and_ros
-│   ├── 1_introduction_to_python_and_jupyter_notebooks.ipynb
-│   ├── 2_introduction_to_numpy.ipynb
+│   ├── 1_introduction_to_python_and_jupyter_notebooks.ipynb
+│   ├── 2_introduction_to_numpy.ipynb
+│   ├── 3_introduction_to_ros1.ipynb
+│   ├── 4_message_visualization_ros1.ipynb
+│   ├── 5_sensordata_visualization_ros1.ipynb
+│   ├── 6_unified_robot_description_format_ros1.ipynb
 │   └── images
 ├── section_2_sensor_data_processing
 │   ├── 1_semantic_image_segmentation.ipynb
