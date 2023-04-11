@@ -50,10 +50,12 @@ def main(file):
                 
     html = html.replace('src="../uploads/', 'src="https://raw.githubusercontent.com/wiki/ika-rwth-aachen/acdc/uploads/')
     html = html.replace('src="uploads/', 'src="https://raw.githubusercontent.com/wiki/ika-rwth-aachen/acdc/uploads/')
-            
+
+    print("Writing File: ", file)
     with open(file, 'w') as f:
         f.write(html)
     
+    print("Finished")
 
 if __name__ == "__main__":
     if len(sys.argv) != 2:
