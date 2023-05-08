@@ -22,7 +22,7 @@ In this exercise you will
 ## Task
 **Implement your own version of the vehicle controller** in the file
 
-* `~/ws/catkin_workspace/src/workshops/section_2/racing/src/VehicleController.cpp`.
+* `~/ws/catkin_workspace/src/workshops/section_1/racing/src/VehicleController.cpp`.
 
 In particular:
 *  Implement an improved longitudinal control rule in `computeTargetVelocity()`
