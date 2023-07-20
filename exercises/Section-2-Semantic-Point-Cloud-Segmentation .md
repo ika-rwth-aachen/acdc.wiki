@@ -21,7 +21,6 @@ The  learning goals of this workshop are
   - [Run Node and use RVIZ for visualization](#run-node-and-use-rviz-for-visualization)
   - [Wrap-up](#wrap-up)
   - [ROS1 Instructions](#ros1-instructions)
-      - [Perform Deep Learning based Semantic Point Cloud Segmentation](#perform-deep-learning-based-semantic-point-cloud-segmentation-1)
 
 <!-- /MarkdownTOC -->
 
@@ -364,6 +363,7 @@ Great, so now our inference node also publishes the segmented point cloud and we
 <br>
 
 ![gif](uploads/c6203d43488a86b08adae1fa09e11a18/video2.gif)
+<!-- omit in toc -->
 #### Perform Deep Learning based Semantic Point Cloud Segmentation
 
 In this workshop, we will perform __semantic point cloud segmentation__ on raw LiDAR data using the deep learning model from the notebooks. In particular, we will take a recording from our test vehicle which is equipped with a Velodyne VLP-32C and we will apply our detection model on the raw sensor data.
