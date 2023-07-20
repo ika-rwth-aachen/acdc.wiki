@@ -5,7 +5,7 @@ In this workshop, we will perform __semantic image segmentation__ on raw camera 
 
 The learning goals of this workshop are
 - Inspect a rosbag which contains camera data
-- Learn about ROS' standard camera and camera info message format
+- Learn about ROS2 standard camera and camera info message format
 - Learn about a simple Python inference node for semantic image segmentation
 - Learn to visualize the output of semantic image segmentation
 
@@ -71,6 +71,7 @@ You can start the docker container now with `./run.sh` (if you haven't already).
 Inside the container, you can navigate to `/home/rosuser/bag` and execute `ros2 bag info left_camera_templergraben` to inspect the rosbag:
 
 ```
+~/bag$ ros2 bag info lef_camera_templegraben
 Files:             left_camera_templergraben.db3
 Bag size:          1.2 GiB
 Storage id:        sqlite3
@@ -79,12 +80,13 @@ Start:             Aug  9 2019 10:59:01.823 (1565341141.823)
 End:               Aug  9 2019 10:59:19.823 (1565341159.823)
 Messages:          2881
 Topic information: 
-
-Topic: /tf | Type: tf2_msgs/msg/TFMessage | Count: 1801 | Serialization Format: cdr
-Topic: /sensors/camera/left/camera_info | 
-Type: sensor_msgs/msg/CameraInfo | Count: 540 | Serialization Format: cdr
-Topic: /sensors/camera/left/image_raw | 
-Type: sensor_msgs/msg/Image | Count: 540 |  Serialization Format: cdr
+    Topic: /tf | Type: tf2_msgs/msg/TFMessage | Count: 1801 | Serialization Format: cdr
+    Topic: /sensors/camera/left/camera_info | 
+    Type: sensor_msgs/msg/CameraInfo | Count: 540 | Serialization 
+    Format: cdr
+    Topic: /sensors/camera/left/image_raw | 
+    Type: sensor_msgs/msg/Image | Count: 540 |  Serialization 
+    Format: cdr
 ```
 
 You can see that the rosbag has a duration of 18 seconds and contains 540 image frames of type sensor_msgs/Image and 540 corresponding sensor_msgs/CameraInfo messages. We will use these camera images in this assignment in order to apply image segmentation.
@@ -117,7 +119,7 @@ image_segmentation_r2/
 │   ├── mobilenet_v3_large_968_608_os8.pb
 │   └── mobilenet_v3_small_968_608_os8.pb
 ├── resource
-├── test
+└── test
 ```
 
 The main source code is located in the directory `image_segmentation_r2`, the pretrained segmentation models are located in `models` and the launch file and parameters are located in directory `launch`. Feel free to read all the code, parameters and launch files.
@@ -133,13 +135,14 @@ You might change the model in the `params.yaml` configuration file depending on 
 Now, let's build the package with with `colcon build`
 ```bash
 colcon build --packages-select image_segmentation_r2 --symlink-install
-```Message
+```
 
 and source the workspace
 
 ```bash
 source install/setup.bash
 ```
+Perfect! Now you will be able to perform inference on camera images with this package. Let's go to the next section.
 
 ## Replay rosbag and run image segmentation
 
@@ -262,13 +265,13 @@ However, the segmented image looks like this
 Something is wrong. We have apparently a bug in the code !!! Let's solve this problem.
 
 ## Review of file image_segmentation.py
-Before we start with the task, let's try to understand what happens in the file [`image_segmentation.py`](https://github.com/ika-rwth-aachen/acdc/blob/main/catkin_workspace/src/workshops/section_2/image_segmentation_py/src/image_segmentation.py).
+Before we start with the task, let's try to understand what happens in the file [`image_segmentation.py`](https://github.com/ika-rwth-aachen/acdc/blob/main/colcon_workspace/src/section_2/image_segmentation_r2/image_segmentation_r2/image_segmentation.py).
 
 The file `image_segmentation.py` contains the inference node for the image segmentation task. The inference node is implemented as a Python class called `ImageSegmentation`. The class has the following member functions. We will give here a short description of each class so you can understand what each class is doing.
 
 - __class ImageSegmentation__
 
-    *Class which implements image segmentation inference applied on images send as ROS MSG of type `sensor_msgs/Image`*
+    *Class which implements image segmentation inference applied on images send as ROS2 MSG of type `sensor_msgs/msg/Image`*
 
     - __`__init__(self)`__
 
@@ -350,8 +353,8 @@ After fixing the function `segmentation_map_to_rgb()`, you will see that the inf
 
 
 ## Wrap-up
-- You learned about the ROS definitions for camera images and camera info messages
-- You learned about a simple Python ROS package for semantic image segmentation
+- You learned about the ROS2 definitions for camera images and camera info messages
+- You learned about a simple Python ROS2 package for semantic image segmentation
 - You learned about encoding the segmentation map to the RGB encoding
 - You learned about `image_view`, a node for visualizing image data
 
@@ -373,7 +376,7 @@ The learning goals of this workshop are
 - Learn to visualize the output of semantic image segmentation
 
 <!-- omit in toc -->
-### ROS1 - Start the Docker Environment
+### Start the Docker Environment
 
 Navigate to the local directory `${REPOSITORY}/docker` and execute `./run.sh`. This will start the Docker container, in which ROS and all required libraries are preinstalled. You can stop the container by pressing <kbd>Ctrl</kbd>+<kbd>C</kbd> in the terminal. If everything is setup correctly you will see the following:
 
@@ -416,7 +419,7 @@ rosuser@******:~/ws/catkin_workspace$
 The `acdc` folder is mounted from your host into the container. Note that your current working directory inside the container is `/home/rosuser/ws/catkin_workspace`.
 
 <!-- omit in toc -->
-## ROS1 - Download and Inspect Bag file
+## Download and Inspect Bag file
 
 Download the file `left_camera_templergraben.bag` from [__here (1.2 GB)__](https://rwth-aachen.sciebo.de/s/sbSBamXYCfQw9kM).
 
@@ -448,18 +451,18 @@ topics:      /sensors/camera/left/camera_info    540 msgs    : sensor_msgs/Camer
 
 You can see that the rosbag has a duration of 18 seconds and contains 540 image frames of type `sensor_msgs/Image` and 540 corresponding `sensor_msgs/CameraInfo` messages. We will use these camera images in this assignment in order to apply image segmentation.
 <!-- omit in toc -->
-## ROS1 - ROS' `sensor_msgs/Image` Message
+## ROS' `sensor_msgs/Image` Message
 
 The message definition [sensor_msgs/Image](https://docs.ros.org/en/melodic/api/sensor_msgs/html/msg/Image.html) is ROS' standard image message format. It is used for all kind of camera image message types and can be used seamlessly with many different ROS visualization and image processing tools. Please read the documentation about the [detailed message format](https://docs.ros.org/en/melodic/api/sensor_msgs/html/msg/Image.html) and it's content.
 
 <!-- omit in toc -->
-## ROS1 - ROS' `sensor_msgs/CameraInfo`
+## ROS' `sensor_msgs/CameraInfo`
 
 The message definition [sensor_msgs/CameraInfo](https://docs.ros.org/en/melodic/api/sensor_msgs/html/msg/CameraInfo.html) is ROS' standard camera info message format. It is send together with `sensor_msgs/Image` to provide additional information about the current camera image such as __camera calibration parameters__. Feel free to read the documentation about the [detailed message format](https://docs.ros.org/en/melodic/api/sensor_msgs/html/msg/CameraInfo.html).
 
 
 <!-- omit in toc -->
-## ROS1 - Build and source the package
+## Build and source the package
 The code for the image segmentation inference node can be found in the directory `workshops/section_2/image_segmentation_py`. The structure of this __Python package__ is illustrated in the following:
 
 ```
@@ -501,7 +504,7 @@ source devel/setup.bash
 Perfect! Now you will be able to perform inference on camera images with this package. Let's go to the next section.
 
 <!-- omit in toc -->
-## ROS1 -  Replay rosbag and run image segmentation
+## Replay rosbag and run image segmentation
 
 We have already prepared a launch file for you to execute the image segmentation. Please read carefully through the following lines of code. 
 
@@ -586,7 +589,7 @@ However, the segmented image looks like this
 Something is wrong. We have apparently a bug in the code !!! Let's solve this problem.
 
 <!-- omit in toc -->
-## ROS1 - Review of file image_segmentation.py
+## Review of file image_segmentation.py
 Before we start with the task, let's try to understand what happens in the file [`image_segmentation.py`](https://github.com/ika-rwth-aachen/acdc/blob/main/catkin_workspace/src/workshops/section_2/image_segmentation_py/src/image_segmentation.py).
 
 The file `image_segmentation.py` contains the inference node for the image segmentation task. The inference node is implemented as a Python class called `ImageSegmentation`. The class has the following member functions. We will give here a short description of each class so you can understand what each class is doing.
@@ -631,7 +634,7 @@ The file `image_segmentation.py` contains the inference node for the image segme
 
 
 <!-- omit in toc -->
-## ROS1 - Task 1: Implement conversion from segmentation map to RGB encoding 
+## Task 1: Implement conversion from segmentation map to RGB encoding 
 Unfortunately, the function `segmentation_map_to_rgb()` in the file [`image_segmentation.py`](https://github.com/ika-rwth-aachen/acdc/blob/main/catkin_workspace/src/workshops/section_2/image_segmentation_py/src/image_segmentation.py) wasn't implemented correctly. Open this file with your favorite code editor and let's have a look on this function.
 
 ```python
@@ -674,7 +677,7 @@ After fixing the function `segmentation_map_to_rgb()`, you will see that the inf
 ![image](uploads/f3f5b8942b8d2a32363ca9560bafdf14/image.png)
 
 <!-- omit in toc -->
-## ROS1 - Wrap-up
+## Wrap-up
 - You learned about the ROS definitions for camera images and camera info messages
 - You learned about a simple Python ROS package for semantic image segmentation
 - You learned about encoding the segmentation map to the RGB encoding
