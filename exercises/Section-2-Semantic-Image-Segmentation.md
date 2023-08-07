@@ -16,8 +16,8 @@ The learning goals of this workshop are
 - [Contents](#contents)
 - [Start the Docker Environment](#start-the-docker-environment)
 - [Download and Inspect Bag file](#download-and-inspect-bag-file)
-- [ROS2' `sensor_msgs/msg/Image` Message](#ros2-sensor_msgsmsgimage-message)
-- [ROS2' `sensor_msgs/msg/CameraInfo` Message](#ros2-sensor_msgsmsgcamerainfo-message)
+- [ROS2's `sensor_msgs/msg/Image` Message](#ros2s-sensor_msgsmsgimage-message)
+- [ROS2's `sensor_msgs/msg/CameraInfo` Message](#ros2s-sensor_msgsmsgcamerainfo-message)
 - [Build and source the package](#build-and-source-the-package)
 - [Replay rosbag and run image segmentation](#replay-rosbag-and-run-image-segmentation)
 - [Review of file image\_segmentation.py](#review-of-file-image_segmentationpy)
@@ -62,13 +62,13 @@ The `acdc` folder is mounted from your host into the container. Note that your c
 
 ## Download and Inspect Bag file
 
-Download the folder `left_camera_templergraben` from [__here (1.3 GB)__](https://rwth-aachen.sciebo.de/s/sbSBamXYCfQw9kM).
+Download the folder `left_camera_templergraben` from [__here (1.2 GB)__](https://rwth-aachen.sciebo.de/s/QxGbpvIQF4Mk8Uo).
 
 Save this folder to your local directory `${REPOSITORY}/bag`. This directory will be mounted into the docker container to the path `/home/rosuser/ws/bag`.
 
 You can start the docker container now with `./run.sh` (if you haven't already).
 
-Inside the container, you can navigate to `/home/rosuser/bag` and execute `ros2 bag info left_camera_templergraben` to inspect the rosbag:
+Inside the container, you can navigate to `/home/rosuser/bag` and execute `ros2 bag info left_camera_templergraben.db3` to inspect the rosbag:
 
 ```
 ~/bag$ ros2 bag info lef_camera_templegraben
@@ -91,11 +91,11 @@ Topic information:
 
 You can see that the rosbag has a duration of 18 seconds and contains 540 image frames of type sensor_msgs/Image and 540 corresponding sensor_msgs/CameraInfo messages. We will use these camera images in this assignment in order to apply image segmentation.
 
-## ROS2' `sensor_msgs/msg/Image` Message
+## ROS2's `sensor_msgs/msg/Image` Message
 
 The message definition [sensor_msgs/msg/Image](https://docs.ros2.org/latest/api/sensor_msgs/msg/Image.html) is ROS2' standard image message format. It is used for all kind of camera image message types and can be used seamlessly with many different ROS2 visualization and image processing tools. Please read the documentation about the [detailed message format](https://docs.ros2.org/latest/api/sensor_msgs/msg/Image.html) and it's content.
 Message
-## ROS2' `sensor_msgs/msg/CameraInfo` Message
+## ROS2's `sensor_msgs/msg/CameraInfo` Message
 
 The message definition [sensor_msgs/msg/CameraInfo](hhttps://docs.ros2.org/latest/api/sensor_msgs/msg/CameraInfo.html) is ROS2' standard camera info message format. It is send together with `sensor_msgs/msg/Image` to provide additional information about the current camera image such as __camera calibration parameters__. Feel free to read the documentation about the [detailed message format](https://docs.ros2.org/latest/api/sensor_msgs/msg/CameraInfo.html).
 
@@ -107,13 +107,14 @@ image_segmentation_r2/
 ├── package.xml
 ├── setup.cfg
 ├── setup.py
+├── config
+    └── params.yaml
 ├── image_segmentation_r2
     ├── image_segmentation.py
     ├── img_utils.py
     └── __init__.py
 ├── launch
-│   ├── image_segmentation_r2.launch.py
-│   └── params.yaml
+│   └── image_segmentation_r2.launch.py
 ├── models
 │   ├── convert_cityscapes_to_ika_reduced.xml
 │   ├── mobilenet_v3_large_968_608_os8.pb
@@ -122,7 +123,7 @@ image_segmentation_r2/
 └── test
 ```
 
-The main source code is located in the directory `image_segmentation_r2`, the pretrained segmentation models are located in `models` and the launch file and parameters are located in directory `launch`. Feel free to read all the code, parameters and launch files.
+The main source code is located in the directory `image_segmentation_r2`, the pretrained segmentation models are located in `models` and the launch file are located in directory `launch`and parameters are located in `config`. Feel free to read all the code, parameters and launch files.
 
 Note, that we provide here two image segmentation models for you. Both rely on the MobilnetV3 architecture:  
 - `mobilenet_v3_large_968_608_os8.pb`: Larger model, slower inference, more RAM needed

@@ -14,7 +14,7 @@ The  learning goals of this workshop are
 ## Contents
 <!-- MarkdownTOC autolink="true" -->
 
-- [Replay rosbag and run image segmentation](#replay-rosbag-and-run-image-segmentation)
+- [Replay rosbag and run pointcloud segmentation](#replay-rosbag-and-run-pointcloud-segmentation)
   - [Review of file pointcloud\_segmentation.py](#review-of-file-pointcloud_segmentationpy)
   - [Task 1: Instantiate `PointCloud2` publisher for the segmented point cloud](#task-1-instantiate-pointcloud2-publisher-for-the-segmented-point-cloud)
   - [Task 2: Publish a `PointCloud2` message containing the segmented point cloud with the publisher](#task-2-publish-a-pointcloud2-message-containing-the-segmented-point-cloud-with-the-publisher)
@@ -23,62 +23,48 @@ The  learning goals of this workshop are
   - [ROS1 Instructions](#ros1-instructions)
 
 <!-- /MarkdownTOC -->
+<!-- /MarkdownTOC -->
 
+## Start the Docker Environment
 
-
-## Use the Docker Environment
-Navigate to the local directory `acdc/docker` and execute `./run.sh`. This will start the Docker container, in which ROS and all required libraries are preinstalled. You can stop the container by pressing <kbd>Ctrl</kbd>+<kbd>C</kbd> in the terminal. If everything is setup correctly you will see the following:
-
-```
-Starting container ...
-Starting container in mode: gpu
-non-network local connections being added to access control list
-Container setup:
-- Ubuntu: 20.04.2 LTS (Focal Fossa) (user: rosuser, password: rosuser)
-- CUDA: Cuda compilation tools, release 11.2, V11.2.152
-- cuDNN: 8.1.0N INSTRUCTIONS
-- TensorRT: 8.0.3
-- TensorFlow Python3: 2.6.0 (GPUs available: 1)
-- TensorFlow C/C++: 2.6
-- ROS: noetic
-- CMake: cmake version 3.12.3
-
-Template Commands:
-- Create new ROS package:            ros-add-package
-  - Add node to package:               ros-add-node
-  - Add nodelet to package:            ros-add-nodelet
-- Initialize ROS GitLab repository:  ros-init-repo
-
-https://gitlab.ika.rwth-aachen.de/automated-driving/docker#templates
-
-The container is running. Execute the run script again from another terminal to open a shell in the container or press `CTRL-C` to stop the container.
-```
-
-From another terminal, execute `./run.sh` again to open a shell in the running container. You should see this:
+Navigate to the local directory `${REPOSITORY}/docker` and execute `./run.sh`. This will start the Docker container, in which ROS and all required libraries are preinstalled. You can stop the container by pressing <kbd>Ctrl</kbd>+<kbd>C</kbd> in the terminal. If everything is setup correctly you will see the following:
 
 ```
-Attaching to running container ...
-===================================================================
-= ROS Docker Container                                            =
-===================================================================
+Starting new container...
+================================================================================
 
-This is the image.
-rosuser@******:~/ws/catkin_workspace$
+=== CONTAINER INFORMATION ======================================================
+Architecture: x86_64
+Ubuntu: 22.04.2 LTS (Jammy Jellyfish)
+Python: 3.10.6
+ROS: humble
+CMake: 3.22.1
+CUDA: 12.1.105
+cuDNN: 8.9.2
+TensorRT: 8.6.1
+TensorFlow Python: 2.13.0
+TensorFlow C/C++: 
+PyTorch Python: 
+PyTorch C/C++: 
+Available GPUs: 1
+  name               driver_version   utilization.gpu [%]   utilization.memory [%]   memory.used [MiB]   memory.total [MiB]
+  NVIDIA TITAN RTX   470.182.03       0 %                   2 %                      552 MiB             24217 MiB
+================================================================================
+
+root@******:/home/rosuser/colcon_workspace# 
 ```
 
-The `acdc` folder is mounted from your host into the container. Note that your current working directory in the container is `/home/rosuser/ws/catkin_workspace`.
-
-
+The `acdc` folder is mounted from your host into the container. Note that your current working directory inside the container is `/home/rosuser/colcon_workspace`.
 
 ## Download and inspect bag file
-Download the file `lidar_campus_melaten.bag` from [here (1.7 GB)](https://rwth-aachen.sciebo.de/s/udlMYloXpCdVtyp). 
+Download the file `lidar_campus_melaten.bag` from [here (1.5 GB)](https://rwth-aachen.sciebo.de/s/YALin3OaIdRjmhQ). 
 
 Save this file to your local directory `${REPOSITORY}/bag`. This directory will be mounted into the docker container to the path `/home/rosuser/bag`.
 
 You can start the docker container now with `./run.sh` (if you haven't already).
 
 
-Inside the container, you can navigate to `/home/rosuser/bag` and execute `rosbag info lidar_campus_melaten.bag` to inspect the rosbag:
+Inside the container, you can navigate to `/home/rosuser/bag` and execute `ros2 bag info lidar_campus_melaten.db3` to inspect the rosbag:
 ```
 ~/bag$ ros2 bag info lef_camera_templegraben
 Files:             lidar_campus_melaten.db3
@@ -99,7 +85,7 @@ You can see that the rosbag has a duration of 1 minute and 59 seconds and contai
 
 
 
-## ROS's `sensor_msgs/msg/PointCloud2` Message
+## ROS2's `sensor_msgs/msg/PointCloud2` Message
 The message definition [sensor_msgs/PointCloud2](https://docs.ros2.org/foxy/api/sensor_msgs/msg/PointCloud2.html) is ROS' standard point cloud message format. 
 Each message contains a collection of XYZ points, which may also contain additional information such as timestamp, intensity or ring number. Feel free to read the documentation of [sensor_msgs/msg/PointCloud2](https://docs.ros2.org/foxy/api/sensor_msgs/msg/PointCloud2.html) to learn more details about it. 
 
@@ -114,19 +100,20 @@ pointcloud_segmentation_r2/
 ├── package.xml
 ├── setup.cfg
 ├── setup.py
+├── config
+    └── params.yaml
 ├── assets
 │   ├── image1.png
 │   ├── image2.png
 │   ├── video1.gif
 │   └── video2.gif
-├── convert_xml
-│   └── class_id_to_rgb.xml
 ├── launch
-│   ├── params.yaml
 │   └── start_all.launch
 ├── models
+│   ├── class_id_to_rgb.xml
 │   └── miou62_squeezeseg
 │       ├── saved_model.pb
+        ├── keras_metadata.pb
 │       └── variables
 │           ├── variables.data-00000-of-00001
 │           └── variables.index
@@ -153,7 +140,7 @@ source install/setup.bash
 
 Perfect! Now you will be able to perform inference on point cloud data with this package. Let's go to the next section.
 
-# Replay rosbag and run image segmentation
+# Replay rosbag and run pointcloud segmentation
 
 We have already prepared a launch file for you to execute the image segmentation. Please read carefully through the following lines of code. 
 
