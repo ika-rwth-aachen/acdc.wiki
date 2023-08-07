@@ -49,7 +49,7 @@ PyTorch C/C++:
 Available GPUs: 1
   name               driver_version   utilization.gpu [%]   utilization.memory [%]   memory.used [MiB]   memory.total [MiB]
   NVIDIA TITAN RTX   470.182.03       0 %                   2 %                      552 MiB             24217 MiB
-================================================================================
+===============================================================================
 
 root@******:/home/rosuser/colcon_workspace# 
 ```
