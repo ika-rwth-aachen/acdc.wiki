@@ -100,7 +100,7 @@ The notebook exercises are provided in the repository [https://github.com/ika-rw
 
 ### Section 2: Sensor Data Processing 
 *  [Exercise - Semantic Image Segmentation](https://github.com/ika-rwth-aachen/acdc/wiki/Section-2-Semantic-Image-Segmentation)
-*  [Exercise - Point Cloud Segmentation](https://github.com/ika-rwth-aachen/acdc/wiki/Section-2-Semantic-Point-Cloud-Segmentation )
+*  [Exercise - Point Cloud Segmentation](https://github.com/ika-rwth-aachen/acdc/wiki/Section-2-Semantic-Point-Cloud-Segmentation)
 *  [Exercise - Object Detection](https://github.com/ika-rwth-aachen/acdc/wiki/Section-2-Object-Detection)
 *  [Exercise - Geometric Point Cloud Occupancy Grid Mapping](https://github.com/ika-rwth-aachen/acdc/wiki/Section-2-Geometric-OGM)
 *  [Exercise - Deep Learning-based Point Cloud Occupancy Grid Mapping](https://github.com/ika-rwth-aachen/acdc/wiki/Section-2-Deep-OGM)
