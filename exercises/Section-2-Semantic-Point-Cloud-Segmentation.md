@@ -27,7 +27,7 @@ The  learning goals of this workshop are
 
 ## Start the Docker Environment
 
-Navigate to the local directory `${REPOSITORY}/docker` and execute `./run.sh`. This will start the Docker container, in which ROS and all required libraries are preinstalled. You can stop the container by pressing <kbd>Ctrl</kbd>+<kbd>C</kbd> in the terminal. If everything is setup correctly you will see the following:
+Navigate to the local directory `${REPOSITORY}/docker` and execute `./r2_run.sh`. This will start the Docker container, in which ROS and all required libraries are preinstalled. You can stop the container by pressing <kbd>Ctrl</kbd>+<kbd>C</kbd> in the terminal. If everything is setup correctly you will see the following:
 
 ```
 Starting new container...
@@ -61,7 +61,7 @@ Download the file `lidar_campus_melaten.bag` from [here (1.5 GB)](https://rwth-a
 
 Save this file to your local directory `${REPOSITORY}/bag`. This directory will be mounted into the docker container to the path `/home/rosuser/bag`.
 
-You can start the docker container now with `./run.sh` (if you haven't already).
+You can start the docker container now with `./r2_run.sh` (if you haven't already).
 
 
 Inside the container, you can navigate to `/home/rosuser/bag` and execute `ros2 bag info lidar_campus_melaten.db3` to inspect the rosbag:
@@ -367,7 +367,7 @@ The  learning goals of this workshop are
 
 <!-- omit in toc -->
 ## Use the Docker Environment
-Navigate to the local directory `acdc/docker` and execute `./run.sh`. This will start the Docker container, in which ROS and all required libraries are preinstalled. You can stop the container by pressing <kbd>Ctrl</kbd>+<kbd>C</kbd> in the terminal. If everything is setup correctly you will see the following:
+Navigate to the local directory `acdc/docker` and execute `./r1_run.sh`. This will start the Docker container, in which ROS and all required libraries are preinstalled. You can stop the container by pressing <kbd>Ctrl</kbd>+<kbd>C</kbd> in the terminal. If everything is setup correctly you will see the following:
 
 ```
 Starting container ...
@@ -394,7 +394,7 @@ https://gitlab.ika.rwth-aachen.de/automated-driving/docker#templates
 The container is running. Execute the run script again from another terminal to open a shell in the container or press `CTRL-C` to stop the container.
 ```
 
-From another terminal, execute `./run.sh` again to open a shell in the running container. You should see this:
+From another terminal, execute `./r1_run.sh` again to open a shell in the running container. You should see this:
 
 ```
 Attaching to running container ...
@@ -415,7 +415,7 @@ Download the file `lidar_campus_melaten.bag` from [here (1.7 GB)](https://rwth-a
 
 Save this file to your local directory `${REPOSITORY}/bag`. This directory will be mounted into the docker container to the path `/home/rosuser/bag`.
 
-You can start the docker container now with `./run.sh` (if you haven't already).
+You can start the docker container now with `./r1_run.sh` (if you haven't already).
 
 
 Inside the container, you can navigate to `/home/rosuser/bag` and execute `rosbag info lidar_campus_melaten.bag` to inspect the rosbag:

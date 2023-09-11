@@ -30,19 +30,57 @@ The learning goals of this workshop are
 
 ## Start the Docker Environment
 
-Navigate to the local directory `${REPOSITORY}/docker` and execute `./run.sh`. This will start the Docker container, in which ROS and all required libraries are preinstalled. You can stop the container by pressing <kbd>Ctrl</kbd>+<kbd>C</kbd> in the terminal. If everything is setup correctly you will see the following:
+Navigate to the local directory `${REPOSITORY}/docker` and execute `./r2_run.sh`. This will start the Docker container, in which ROS and all required libraries are preinstalled. You can stop the container by pressing <kbd>Ctrl</kbd>+<kbd>C</kbd> in the terminal. If everything is setup correctly you will see the following:
 
 ```
 Starting new container...
-================================================================================
+================================================================================<launch>
 
-=== CONTAINER INFORMATION ======================================================
-Architecture: x86_64
-Ubuntu: 22.04.2 LTS (Jammy Jellyfish)
-Python: 3.10.6
-ROS: humble
-CMake: 3.22.1
-CUDA: 12.1.105
+    <param name ="/use_sim_time" value="true"/>
+    
+    <!-- ROSBAG PLAY -->
+    <node pkg="rosbag" 
+          type="play"
+          name="player"
+          output="screen"
+          args="--rate 0.1 -l --clock $/home/rosuser/ws/bag/semantic_8_cams.bag">
+    </node>
+
+    <!--- Semantic Grid Mapping Node -->
+    <rosparam
+      command="load"
+      file="$(find camera_based_semantic_grid_mapping)/launch/params.yaml"
+    />
+
+    <node
+        name="camera_based_semantic_grid_mapping"
+        pkg="camera_based_semantic_grid_mapping"
+        type="semantic_grid_mapping.py"
+        output="screen">
+    </node>
+
+    <!--- NODES FOR VISUALIZATION -->
+    <node pkg="image_view"
+          type="image_view"
+          name="front_left_segmented_image"
+          args="image:=/carla/ego_vehicle/semantic_segmentation_front_left_1/image">
+    </node>
+    <!--- NODES FOR VISUALIZATION -->
+    <node pkg="image_view"
+          type="image_view"
+          name="front_right_segmented_image"
+          args="image:=/carla/ego_vehicle/semantic_segmentation_front_right_1/image">
+    </node>
+    
+    <node pkg="image_view"
+          type="image_view"
+          name="segmentation_viewer"
+          args="image:=/BEV_image">
+    </node>
+   
+
+
+</launch>
 cuDNN: 8.9.2
 TensorRT: 8.6.1
 TensorFlow Python: 2.13.0
@@ -64,9 +102,9 @@ The `acdc` folder is mounted from your host into the container. Note that your c
 
 Download the folder `left_camera_templergraben` from [__here (1.2 GB)__](https://rwth-aachen.sciebo.de/s/QxGbpvIQF4Mk8Uo).
 
-Save this folder to your local directory `${REPOSITORY}/bag`. This directory will be mounted into the docker container to the path `/home/rosuser/ws/bag`.
+Save this file to your local directory `${REPOSITORY}/bag`. This directory will be mounted into the docker container to the path `/home/rosuser/bag`.
 
-You can start the docker container now with `./run.sh` (if you haven't already).
+You can start the docker container now with `./r2_run.sh` (if you haven't already).
 
 Inside the container, you can navigate to `/home/rosuser/bag` and execute `ros2 bag info left_camera_templergraben.db3` to inspect the rosbag:
 
@@ -93,21 +131,19 @@ You can see that the rosbag has a duration of 18 seconds and contains 540 image 
 
 ## ROS2's `sensor_msgs/msg/Image` Message
 
-The message definition [sensor_msgs/msg/Image](https://docs.ros2.org/latest/api/sensor_msgs/msg/Image.html) is ROS2' standard image message format. It is used for all kind of camera image message types and can be used seamlessly with many different ROS2 visualization and image processing tools. Please read the documentation about the [detailed message format](https://docs.ros2.org/latest/api/sensor_msgs/msg/Image.html) and it's content.
+The message definition [sensor_msgs/msg/Image](https://docs.ros2.org/latest/api/sensor_msgs/msg/Image.html) is ROS2's standard image message format. It is used for all kind of camera image message types and can be used seamlessly with many different ROS2 visualization and image processing tools. Please read the documentation about the [detailed message format](https://docs.ros2.org/latest/api/sensor_msgs/msg/Image.html) and it's content.
 Message
 ## ROS2's `sensor_msgs/msg/CameraInfo` Message
 
-The message definition [sensor_msgs/msg/CameraInfo](hhttps://docs.ros2.org/latest/api/sensor_msgs/msg/CameraInfo.html) is ROS2' standard camera info message format. It is send together with `sensor_msgs/msg/Image` to provide additional information about the current camera image such as __camera calibration parameters__. Feel free to read the documentation about the [detailed message format](https://docs.ros2.org/latest/api/sensor_msgs/msg/CameraInfo.html).
+The message definition [sensor_msgs/msg/CameraInfo](hhttps://docs.ros2.org/latest/api/sensor_msgs/msg/CameraInfo.html) is ROS2's standard camera info message format. It is send together with `sensor_msgs/msg/Image` to provide additional information about the current camera image such as __camera calibration parameters__. Feel free to read the documentation about the [detailed message format](https://docs.ros2.org/latest/api/sensor_msgs/msg/CameraInfo.html).
 
 ## Build and source the package
-The code for the image segmentation inference node can be found in the directory `src/section_2/image_segmentation_r2`. The structure of this __Python package__ is illustrated in the following:
+The code for the image segmentation inference node can be found in the directory `colcon_workspace/src/section_2/image_segmentation_r2`. The structure of this __Python package__ is illustrated in the following:
 
 ```
 image_segmentation_r2/
 ├── package.xml
-├── setup.cfg
-├── setup.py
-├── config
+├── setup.cfgThe goal of this task is to get the intrinsic matrices K of the cameras.
     └── params.yaml
 ├── image_segmentation_r2
     ├── image_segmentation.py
@@ -379,7 +415,7 @@ The learning goals of this workshop are
 <!-- omit in toc -->
 ### Start the Docker Environment
 
-Navigate to the local directory `${REPOSITORY}/docker` and execute `./run.sh`. This will start the Docker container, in which ROS and all required libraries are preinstalled. You can stop the container by pressing <kbd>Ctrl</kbd>+<kbd>C</kbd> in the terminal. If everything is setup correctly you will see the following:
+Navigate to the local directory `${REPOSITORY}/docker` and execute `./r1_run.sh`. This will start the Docker container, in which ROS and all required libraries are preinstalled. You can stop the container by pressing <kbd>Ctrl</kbd>+<kbd>C</kbd> in the terminal. If everything is setup correctly you will see the following:
 
 ```
 Starting container ...
@@ -405,7 +441,7 @@ Template Commands:
 The container is running. Execute the run script again from another terminal to open a shell in the container or press `CTRL-C` to stop the container.
 ```
 
-From another terminal, execute `./run.sh` again to open a shell in the running container. You should see this:
+From another terminal, execute `./r1_run.sh` again to open a shell in the running container. You should see this:
 
 ```
 Attaching to running container ...
@@ -426,7 +462,7 @@ Download the file `left_camera_templergraben.bag` from [__here (1.2 GB)__](https
 
 Save this file to your local directory `${REPOSITORY}/bag`. This directory will be mounted into the docker container to the path `/home/rosuser/ws/bag`.
 
-You can start the docker container now with `./run.sh` (if you haven't already).
+You can start the docker container now with `./r1_run.sh` (if you haven't already).
 
 
 Inside the container, you can navigate to `/home/rosuser/ws/bag` and execute `rosbag info left_camera_templergraben.bag` to inspect the rosbag:
