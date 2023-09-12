@@ -35,6 +35,14 @@ Navigate to the local directory `${REPOSITORY}/docker` and execute `./r2_run.sh`
 ```
 Starting new container...
 ================================================================================
+
+=== CONTAINER INFORMATION ======================================================
+Architecture: x86_64
+Ubuntu: 22.04.2 LTS (Jammy Jellyfish)
+Python: 3.10.6
+ROS: humble
+CMake: 3.22.1
+CUDA: 12.1.105
 cuDNN: 8.9.2
 TensorRT: 8.6.1
 TensorFlow Python: 2.13.0
