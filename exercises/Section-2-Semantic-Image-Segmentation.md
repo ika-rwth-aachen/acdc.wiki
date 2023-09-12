@@ -105,7 +105,7 @@ The code for the image segmentation inference node can be found in the directory
 ```
 image_segmentation_r2/
 ├── package.xml
-├── setup.cfgThe goal of this task is to get the intrinsic matrices K of the cameras.
+├── setup.cfg
     └── params.yaml
 ├── image_segmentation_r2
     ├── image_segmentation.py

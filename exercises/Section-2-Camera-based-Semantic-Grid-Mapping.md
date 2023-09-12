@@ -45,7 +45,7 @@ Save this file to your local directory `${REPOSITORY}/bag`. This directory will 
 After the download, navigate to the local directory `${REPOSITORY}/docker` on your host and execute `./r2_run.sh` to start the ACDC docker container.
 
 
-Inside the container, you can navigate to `/home/rosuser/ws/bag` and execute `rosbag info semantic_8_cams.db3` to inspect the rosbag:
+Inside the container, you can navigate to `/home/rosuser/ws/bag` and execute `ros2 bag info semantic_8_cams.db3` to inspect the rosbag:
 
 ```
 Files:             semantic_8_cams.db3

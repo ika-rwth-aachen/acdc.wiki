@@ -41,37 +41,100 @@ In this step we will build the racing controller in ROS2 using `colcon`, which r
 :information_source: With the `--symlink-install` parameter, the files of the package such as configurations and launch files are linked to the corresponding `src` directory instead of copied. This allows us to make changes in the source files (config, launch files) without the need to execute `colcon build` again.
 
 ```bash
-cd ~/ws/colcon_workspace
-source /opt/ros/foxy/setup.bash
+cd ~/colcon_workspace
+source /opt/ros/humble/setup.bash
 colcon build --symlink-install
 ```
 :information_source: We will not add the new `source` commands to the `.bashrc` script for now, since it may result in problems when both ROS1 and ROS2 are sourced. 
 
-
 ## Start a ROS2 node
 In your fist terminal, `source` the colcon workspace.
 ```bash
-source ~/ws/colcon_workspace/install/setup.bash
+source ~/colcon_workspace/install/setup.bash
 ```
 
 Then, start the controller node using `ros2 launch`, which replaces the ROS1 command `roslaunch`. 
 ```bash
 ros2 launch racing racing_controller.launch.py
 ```
-
-
 ### Note about ROS2 launch files
+The code for the demo can be found in the directory `colcon_workspace/src/section_1/racing`. The structure of this __Cpp package__ is illustrated in the following:
+```
+ racing/
+    ├── CMakeLists.txt
+    ├── config
+    |   └── racing.yaml
+    ├── include
+    |   └── VehicleController.h
+    ├── launch
+    |   └── racing_controller.launch.py
+    ├── package.xml
+    └── src
+        ├── VehicleController.cpp
+        ├── vehicle_controller_node.cpp
+        └── vehicle_timer_node.cpp
+```
 ROS2 launch file ([racing_controller.launch.py](https://git.rwth-aachen.de/ika/acdc/-/tree/master/colcon_workspace/src/section_1/racing/launch/racing_controller.launch.py)):
 - Python script instead of XML file. 
 - Mostly describes the node, while the configuration is in a separate file.
 - See how the `<node .../>` declaration of ROS1 is similar to `Node(...)` code of ROS2.
 
-![image](uploads/b8e1a73d4bb96e0b3a40d388b34da0ff/image.png)
+```python
+# Importing necessary modules.
+import os
+# 'get_package_share_directory' is used to find a package's shared directory in a ROS2 environment.
+from ament_index_python.packages import get_package_share_directory
+# 'LaunchDescription' helps describe the nodes to be launched in a ROS2 system.
+from launch import LaunchDescription
+# 'Node' is an action that represents a node in the ROS2 graph.
+from launch_ros.actions import Node
 
-The default configuration ([racing.yaml](https://github.com/ika-rwth-aachen/acdc/blob/main/colcon_workspace/src/section_1/racing/config/racing.yaml)) is held in an external `.yaml` file instead of the launch file itself. This would be also be possible in ROS1.
+def generate_launch_description():
+    # Fetching the shared directory path for the 'racing' package.
+    racing_dir = get_package_share_directory('racing')
+    # Constructing the path to the configuration file 'params.yaml'.
+    config = os.path.join(racing_dir, 'config', 'params.yaml')
 
-![image](uploads/0595bb2b7f4d214e30700faf652365e6/image.png)
+    # Defining a node for the vehicle_controller.
+    vehicle_controller_node = Node(package='racing', 
+                                   executable='vehicle_controller_node',
+                                   name='vehicle_controller_node', 
+                                   output='screen',
+                                   parameters=[config])
+    
+    # Defining a node for the vehicle_timer.
+    vehicle_timer_node = Node(package='racing', 
+                              executable='vehicle_timer_node',
+                              name='vehicle_timer_node',
+                              output='screen',
+                              parameters=[config])
 
+    # Creating a LaunchDescription object to store the nodes.
+    ld = LaunchDescription()
+
+    # Adding both nodes to the launch description.
+    ld.add_action(vehicle_controller_node)
+    ld.add_action(vehicle_timer_node)
+
+    # Returning the launch description, which is used by the ROS2 launch system.
+    return ld
+```
+
+The default configuration ([racing.yaml](https://github.com/ika-rwth-aachen/acdc/blob/main/colcon_workspace/src/section_1/racing/config/racing.yaml)) is held in an external `.yaml` file instead of the launch file itself. This would also be possible in ROS1.
+
+```yaml
+vehicle_controller_node:
+    ros__parameters:
+        vehicle:
+            sensor_topic: "/vehicle/lidar_measurements"
+            actuator_topic: "/vehicle/actuator_commands"
+
+vehicle_timer_node:
+    ros__parameters:
+        vehicle:
+            position_topic: "/odometry/ground_truth"
+
+```
 
 ## Start a ROS1 node
 In your second terminal, start the ROS1 flatland simulation:
