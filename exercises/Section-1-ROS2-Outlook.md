@@ -41,7 +41,7 @@ In this step we will build the racing controller in ROS2 using `colcon`, which r
 :information_source: With the `--symlink-install` parameter, the files of the package such as configurations and launch files are linked to the corresponding `src` directory instead of copied. This allows us to make changes in the source files (config, launch files) without the need to execute `colcon build` again.
 
 ```bash
-cd ~/colcon_workspace
+cd ~/ws/colcon_workspace
 source /opt/ros/foxy/setup.bash
 colcon build --symlink-install
 ```
