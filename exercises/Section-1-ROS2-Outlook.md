@@ -42,7 +42,7 @@ In this step we will build the racing controller in ROS2 using `colcon`, which r
 
 ```bash
 cd ~/colcon_workspace
-source /opt/ros/humble/setup.bash
+source /opt/ros/foxy/setup.bash
 colcon build --symlink-install
 ```
 :information_source: We will not add the new `source` commands to the `.bashrc` script for now, since it may result in problems when both ROS1 and ROS2 are sourced. 
@@ -50,7 +50,7 @@ colcon build --symlink-install
 ## Start a ROS2 node
 In your fist terminal, `source` the colcon workspace.
 ```bash
-source ~/colcon_workspace/install/setup.bash
+source ~/ws/colcon_workspace/install/setup.bash
 ```
 
 Then, start the controller node using `ros2 launch`, which replaces the ROS1 command `roslaunch`. 
