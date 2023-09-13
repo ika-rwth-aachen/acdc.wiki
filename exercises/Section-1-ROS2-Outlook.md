@@ -74,7 +74,7 @@ The code for the demo can be found in the directory `colcon_workspace/src/sectio
         ├── vehicle_controller_node.cpp
         └── vehicle_timer_node.cpp
 ```
-ROS2 launch file ([racing_controller.launch.py](https://git.rwth-aachen.de/ika/acdc/-/tree/master/colcon_workspace/src/section_1/racing/launch/racing_controller.launch.py)):
+ROS2 launch file ([racing_controller.launch.py](https://github.com/ika-rwth-aachen/acdc/blob/ce9b1e8b2e4396a8438aa1a692daf0fcffcf4ed4/colcon_workspace/src/section_1/racing/launch/racing_controller.launch.py)):
 - Python script instead of XML file. 
 - Mostly describes the node, while the configuration is in a separate file.
 - See how the `<node .../>` declaration of ROS1 is similar to `Node(...)` code of ROS2.
@@ -120,7 +120,7 @@ def generate_launch_description():
     return ld
 ```
 
-The default configuration ([racing.yaml](https://github.com/ika-rwth-aachen/acdc/blob/main/colcon_workspace/src/section_1/racing/config/racing.yaml)) is held in an external `.yaml` file instead of the launch file itself. This would also be possible in ROS1.
+The default configuration ([racing.yaml](https://git.rwth-aachen.de/ika/acdc/-/blob/00eb696faed7b831f77683758a46247d915f5cfe/colcon_workspace/src/section_2/racing/config/racing.yaml)) is held in an external `.yaml` file instead of the launch file itself. This would also be possible in ROS1.
 
 ```yaml
 vehicle_controller_node:
