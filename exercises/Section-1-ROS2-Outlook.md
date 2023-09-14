@@ -25,7 +25,7 @@ In this exercise you will
 - [Installation of ROS2](#installation-of-ros2)
 - [Build the ROS2 workspace](#build-the-ros2-workspace)
 - [Start a ROS2 node](#start-a-ros2-node)
-	- [Note about ROS2 launch files](#note-about-ros2-launch-files)
+  - [Note about ROS2 launch files](#note-about-ros2-launch-files)
 - [Start a ROS1 node](#start-a-ros1-node)
 - [Start the ROS bridge](#start-the-ros-bridge)
 - [Wrap-up](#wrap-up)
@@ -43,7 +43,7 @@ In this step we will build the racing controller in ROS2 using `colcon`, which r
 ```bash
 cd ~/ws/colcon_workspace
 source /opt/ros/foxy/setup.bash
-colcon build --symlink-install
+colcon build --packages-select racing --symlink-install 
 ```
 :information_source: We will not add the new `source` commands to the `.bashrc` script for now, since it may result in problems when both ROS1 and ROS2 are sourced. 
 
@@ -60,19 +60,19 @@ ros2 launch racing racing_controller.launch.py
 ### Note about ROS2 launch files
 The code for the demo can be found in the directory `colcon_workspace/src/section_1/racing`. The structure of this __Cpp package__ is illustrated in the following:
 ```
- racing/
-    ├── CMakeLists.txt
-    ├── config
-    |   └── racing.yaml
-    ├── include
-    |   └── VehicleController.h
-    ├── launch
-    |   └── racing_controller.launch.py
-    ├── package.xml
-    └── src
-        ├── VehicleController.cpp
-        ├── vehicle_controller_node.cpp
-        └── vehicle_timer_node.cpp
+racing/
+├── CMakeLists.txt
+├── config
+|   └── racing.yaml
+├── include
+|   └── VehicleController.h
+├── launch
+|   └── racing_controller.launch.py
+├── package.xml
+└── src
+    ├── VehicleController.cpp
+    ├── vehicle_controller_node.cpp
+    └── vehicle_timer_node.cpp
 ```
 ROS2 launch file ([racing_controller.launch.py](https://git.rwth-aachen.de/ika/acdc/-/tree/master/colcon_workspace/src/section_1/racing/launch/racing_controller.launch.py)):
 - Python script instead of XML file. 

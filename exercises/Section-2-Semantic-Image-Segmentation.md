@@ -106,11 +106,11 @@ The code for the image segmentation inference node can be found in the directory
 image_segmentation_r2/
 ├── package.xml
 ├── setup.cfg
-    └── params.yaml
+│   └── params.yaml
 ├── image_segmentation_r2
-    ├── image_segmentation.py
-    ├── img_utils.py
-    └── __init__.py
+│   ├── image_segmentation.py
+│   ├── img_utils.py
+│   └── __init__.py
 ├── launch
 │   └── image_segmentation_r2.launch.py
 ├── models
