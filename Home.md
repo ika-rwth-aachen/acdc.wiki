@@ -95,7 +95,8 @@ The notebook exercises are provided in the repository [https://github.com/ika-rw
 *  [Exercise - ROS Nodes in C++](https://github.com/ika-rwth-aachen/acdc/wiki/Section-1-ROS-Nodes-in-Cpp)
 *  [Exercise - ROS Bags](https://github.com/ika-rwth-aachen/acdc/wiki/Section-1-ROS-Bags)
 *  [Exercise - ROS Application](https://github.com/ika-rwth-aachen/acdc/wiki/Section-1-ROS-Application)
-*  [Exercise - ROS Outlook](https://github.com/ika-rwth-aachen/acdc/wiki/Section-1-ROS2-Outlook)
+*  [Exercise - ROS2 Outlook](https://github.com/ika-rwth-aachen/acdc/wiki/Section-1-ROS2-Outlook)
+*  [Exercise - ROS2 Tutorial in C++](https://github.com/ika-rwth-aachen/acdc/wiki/Section-1-ROS2-Tutorial-in-Cpp)
 *  [Challenge - Lap Time](https://github.com/ika-rwth-aachen/acdc/wiki/Section-1-Lap-Time-Challenge)
 
 ### Section 2: Sensor Data Processing 
