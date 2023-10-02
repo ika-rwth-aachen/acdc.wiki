@@ -75,6 +75,7 @@ The notebook exercises are provided in the repository [https://github.com/ika-rw
 * Object Detection
 * Point Cloud Occupancy Grid Mapping
 * Camera-based Semantic Grid Mapping
+* Localization
 
 ### Section 3: Object Fusion and Tracking
 - No notebook exercises for this section
@@ -108,6 +109,7 @@ As ROS1 reaches End-Of-Life (EOL) within the next two years, we are slowly migra
 *  [Exercise - Geometric Point Cloud Occupancy Grid Mapping](https://github.com/ika-rwth-aachen/acdc/wiki/Section-2-Geometric-OGM) ![ROS1](https://img.shields.io/badge/ROS1-blue)
 *  [Exercise - Deep Learning-based Point Cloud Occupancy Grid Mapping](https://github.com/ika-rwth-aachen/acdc/wiki/Section-2-Deep-OGM) ![ROS1](https://img.shields.io/badge/ROS1-blue)
 *  [Exercise - Camera-based Semantic Grid Mapping](https://github.com/ika-rwth-aachen/acdc/wiki/Section-2-Camera-based-Semantic-Grid-Mapping) ![ROS2](https://img.shields.io/badge/ROS2-red)
+*  [Exercise - Localization](https://github.com/ika-rwth-aachen/acdc/wiki/Section-2-Localization) ![ROS2](https://img.shields.io/badge/ROS2-red)
 
 ### Section 3: Object Fusion and Tracking
 *  [Exercise - Object Prediction](https://github.com/ika-rwth-aachen/acdc/wiki/Section-3-Object-Prediction) ![ROS1](https://img.shields.io/badge/ROS1-blue)
@@ -136,16 +138,6 @@ Used software packages in the `acdc` repository and their license
 *  [BLASFEO - BLAS For Embedded Optimization](https://github.com/giaf/blasfeo)
     ```
     BLASFEO -- BLAS For Embedded Optimization.
-    Copyright (C) 2019 by Gianluca Frison.
-    Developed at IMTEK (University of Freiburg) under the supervision of Moritz Diehl.
-    All rights reserved.
-
-    The 2-Clause BSD License
-    ```
-
-*  [High-performance interior-point-method QP solvers](https://github.com/giaf/hpipm)
-    ```
-    HPIPM -- High-Performance Interior Point Method.
     Copyright (C) 2019 by Gianluca Frison.
     Developed at IMTEK (University of Freiburg) under the supervision of Moritz Diehl.
     All rights reserved.
@@ -191,6 +183,23 @@ Used software packages in the `acdc` repository and their license
         ThreadPool Copyright (c) 2012 Jakob Progsch, Václav Zeman (zlib license)
         Tweeny Copyright (c) 2016 Leonardo Guilherme de Freitas (MIT license)
         Box2d Copyright (c) 2006-2017 Erin Catto http://www.box2d.org (zlib license)
+    ```
+
+*  [High-performance interior-point-method QP solvers](https://github.com/giaf/hpipm)
+    ```
+    HPIPM -- High-Performance Interior Point Method.
+    Copyright (C) 2019 by Gianluca Frison.
+    Developed at IMTEK (University of Freiburg) under the supervision of Moritz Diehl.
+    All rights reserved.
+
+    The 2-Clause BSD License
+    ```
+
+*  [KISS-ICP](https://github.com/PRBonn/kiss-icp)
+    ```
+    MIT License
+
+    Copyright (c) 2022 Ignacio Vizzo, Tiziano Guadagnino, Benedikt Mersch, Cyrill Stachniss.
     ``` 
         
 *  [ROS](https://www.ros.org/)
