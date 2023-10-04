@@ -5,7 +5,7 @@ In this workshop, we will perform __localization__ based on GNSS and LiDAR-Measu
 We will use a recording from a simulation containing LiDAR-Pointclouds, GNSS Measurements and the corresponding ground-truth pose. To better understand the context of the environment, the recording also contains a camera image stream.
 
 The learning goals of this workshop are ...
-- Setup a localization stack for automated driving in an urban environment
+- Setup a localization stack for automated driving in an urban environment using ROS 2
 - Utilize and investigate [KISS-ICP](https://github.com/PRBonn/kiss-icp) LiDAR Odometry
 - Implement further processing of the lidar odometry output by combining it with low-frequent GNSS measurements
 - Apply projections and transformations to the GNSS measurements
@@ -24,10 +24,13 @@ The learning goals of this workshop are ...
 - [Processing of GNSS measurements](#processing-of-gnss-measurements)
   - [Task 2: Projecting GNSS measurements into the UTM reference frame](#task-2-projecting-gnss-measurements-into-the-utm-reference-frame)
     - [Hints:](#hints)
-  - [Task 3: Transforming a UTM point into a local map frame using tf2](#task-3-transforming-a-utm-point-into-a-local-map-frame-using-tf2)
+    - [Testing:](#testing)
+  - [Task 3: Transforming an UTM point into a local map frame using tf2](#task-3-transforming-an-utm-point-into-a-local-map-frame-using-tf2)
+    - [Hints:](#hints-1)
+    - [Testing:](#testing-1)
   - [Task 4: Estimating the vehicle heading from sequential GNSS measurements](#task-4-estimating-the-vehicle-heading-from-sequential-gnss-measurements)
 - [Task 5: Combining odometry and GNSS measurements](#task-5-combining-odometry-and-gnss-measurements)
-    - [Hints:](#hints-1)
+    - [Hints:](#hints-2)
 - [Result](#result)
 - [Wrap-up](#wrap-up)
 
@@ -160,7 +163,7 @@ We'll leave it at that for now since we've successfully launched the KISS-ICP. F
 
 In the following tasks we will combine the output of LiDAR odometry with GNSS measurements to obtain a pose estimate that is as accurate and robust as possible.
 
-The following tasks will all modify the source code of the [`gnss_localization_node`](INSERT_LINK_TO_FILE). First we will investigate the processing of incoming GNSS measurements. For each incoming GNSS measurement the `gnssCallback` is called.
+The following tasks will all modify the source code of the [`GNSSLocalizationNode.cpp`](INSERT_LINK_TO_FILE). First we will investigate the processing of incoming GNSS measurements. For each incoming GNSS measurement the `gnssCallback` is called.
 
 Usually algorithms in an automated driving stack work within cartesian coordinate systems. On the other hand, a GNSS device usually delivers the position-estimate with respect to the WGS84 reference system. For this reason it is necessary to apply a projection from the spherical coordinates to a cartesian coordinate system. In this case we will use the UTM reference system.
 
@@ -181,7 +184,7 @@ As already explained in theory, the UTM reference system divides the world into 
 
 In this case we're using the `carla_map`-frame which is shifted but not rotated relative to the coordinate system of the UTM zone. This allows us to work with smaller numerical values in the local vehicle environment. In practice, this local coordinate system can be defined, for example, by the segment of the digital map that is used in the vehicle environment.
 
-The transformation from the UTM into the `carla-map`-frame is performed through the function `transformPoint`. We will implement this function in [Task 3](#task-3-transforming-a-utm-point-into-a-local-map-frame-using-tf2).
+The transformation from the UTM into the `carla-map`-frame is performed through the function `transformPoint`. We will implement this function in [Task 3](#task-3-transforming-an-utm-point-into-a-local-map-frame-using-tf2).
 
 ```c++
   // transform the utm-position into the carla_map-frame
@@ -255,14 +258,175 @@ bool GNSSLocalizationNode::projectToUTM(const double& latitude, const double& lo
   - `bool& northp` [output] reference to a bool variable that indicates if the corresponding UTM-zone is located on the northern hemisphere or not
   - `double& x` [output] reference to a double variable that gives the resulting `easting` coordinate in the UTM-zone
   - `double& y` [output] reference to a double variable that gives the resulting `northing` coordinate in the UTM-zone
-- The variables `zone` and `northp` have to be given as arguments in `GeographicLib::UTMUPS::Forward`, but since they are not needed afterwards you can declare the corresponding variables in the local scope of the function. They do not have to be returned!
+- The variables `zone` and `northp` need to be provided as arguments in `GeographicLib::UTMUPS::Forward`, but since they are not needed afterwards you can declare the corresponding variables in the local scope of the function. They do not have to be returned!
 - Change the `frame_id` from the variable `utm_point` to `utm` before returning the function, since the position is given relative to the UTM-frame.
   - you can access the `frame_id` variable by typing `utm_point.header.frame_id`
 - Make sure to return `true` if the projection was succesful 
 
-### Task 3: Transforming a UTM point into a local map frame using tf2
+#### Testing:
+
+If you are unsure about your implementation, you can run a simple unit test before proceeding to the next task.
+
+First, make sure that the implemented code compiles without errors. There to run:
+
+```bash
+# Run from within the colcon_workspace directory
+colcon build --packages-up-to localization --symlink-install
+```
+If you do not get any compilation errors, open the [`test_gnss_localization.cpp`](INSERT_LINK_TO_FILE)-file. The implemented test executes the test-function for the WGS84 position `latitude = 50.787467` and `longitude = 6.046498`. In this case we expect a value of `291827.02` for the UTM-x-coordinate and `5630349.72` for the UTM-y-coordinate. Furthermore it is checked if the `frame_id` is set correctly and the return value of the function is `true`.
+
+To test your implementation simply paste your implementation into the [test-function](INSERT_LINK_TO_FILE), rebuild the code,
+```bash
+# Run from within the colcon_workspace directory
+colcon build --packages-up-to localization
+```
+run the test
+```bash
+# Run from within the colcon_workspace directory
+colcon test --packages-up-to localization && colcon test-result --verbose
+```
+and inspect the results:
+```bash
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from TestGNSSLocalization
+[ RUN      ] TestGNSSLocalization.test
+/docker-ros/ws/colcon_workspace/src/section_2/localization/localization/test/test_gnss_localization.cpp:38: Failure
+Expected equality of these values:
+  true
+  projectToUTM(latitude, longitude, utm_point)
+    Which is: false
+/docker-ros/ws/colcon_workspace/src/section_2/localization/localization/test/test_gnss_localization.cpp:39: Failure
+The difference between 291827.02 and utm_point.point.x is 291827.02000000002, which exceeds 1e-2, where
+291827.02 evaluates to 291827.02000000002,
+utm_point.point.x evaluates to 0, and
+1e-2 evaluates to 0.01.
+/docker-ros/ws/colcon_workspace/src/section_2/localization/localization/test/test_gnss_localization.cpp:40: Failure
+The difference between 5630349.72 and utm_point.point.y is 5630349.7199999997, which exceeds 1e-2, where
+5630349.72 evaluates to 5630349.7199999997,
+utm_point.point.y evaluates to 0, and
+1e-2 evaluates to 0.01.
+/docker-ros/ws/colcon_workspace/src/section_2/localization/localization/test/test_gnss_localization.cpp:41: Failure
+Expected equality of these values:
+  "utm"
+  utm_point.header.frame_id
+    Which is: ""
+[  FAILED  ] TestGNSSLocalization.test (0 ms)
+[----------] 1 test from TestGNSSLocalization (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 0 tests.
+[  FAILED  ] 1 test, listed below:
+[  FAILED  ] TestGNSSLocalization.test
+
+  1 FAILED TEST
+```
+
+Above you will find the output of the test result in case that no implementation has been made. The log of the test says that neither `utm_point.point.x` and `utm_point.point.y` are set correctly, because both have the value `0` after the function call. Furthermore the `frame_id` of the `utm_point` is not set and the return-value of the function is still set to `false`.
+
+If implemented correctly, the log of the test function should look like this:
+```bash
+Starting >>> kiss_icp
+Finished <<< kiss_icp [0.02s]
+Starting >>> localization
+Finished <<< localization [0.10s]          
+
+Summary: 2 packages finished [0.27s]
+Summary: 2 tests, 0 errors, 0 failures, 0 skipped
+```
+
+### Task 3: Transforming an UTM point into a local map frame using tf2
+
+Now that we have transformed the WGS84 position into the UTM coordinate system, we can perform another transformation into the local coordinate system `carla_map`. This is achieved by implementing the function `transformPoint`.
+
+Open the [GNSSLocalizationNode.cpp at line 126](INSERT_LINK_TO_FILE) to implement the desired functionality.
+
+```c++
+/**
+ * @brief This function transforms a given geometry_msgs::msg::PointStamped into a given frame if tf is available
+ * 
+ * @param[in] input_point 
+ * @param[out] output_point 
+ * @param[in] output_frame the frame to transform input_point to
+ * @return bool indicating if transformation was succesful
+ */
+bool GNSSLocalizationNode::transformPoint(const geometry_msgs::msg::PointStamped& input_point, geometry_msgs::msg::PointStamped& output_point, const std::string& output_frame)
+{
+  try {
+    // START TASK 3 CODE HERE
+
+
+    // return true if succesful
+    return false;
+    // END TASK 3 CODE HERE
+  } catch (tf2::TransformException& ex) {
+    RCLCPP_WARN_STREAM(this->get_logger(), "Tranformation from '" << input_point.header.frame_id << "' to '" << output_frame << "' is not available!");
+    return false;
+  }
+}
+```
+#### Hints:
+- Use the description in the comment above the function header to implement the corresponding functionality.
+- Use tf2 to perform the transformation. Transformations with tf2 are usually performed in two steps:
+  1. retrieve the needed transformation with [`lookupTransform`](https://docs.ros2.org/latest/api/tf2_ros/classtf2__ros_1_1Buffer.html#a26f7be3af375e553b81188926dd38cc2).
+  2. apply the transformation to a corresponding data type with [`doTransform`](https://docs.ros2.org/latest/api/tf2_geometry_msgs/namespacetf2.html#ac229f0979dd9a274d6e877d2b9469edb).
+- `lookupTransform` is a member of `tf2_ros::Buffer`. The `GNSSLocalizationNode` has a member `std::unique_ptr<tf2_ros::Buffer>` called `tf_buffer_`. Thus you can call `lookupTransform` as follows: `tf_buffer_->lookupTransform(target_frame, source_frame, time)`
+  - The `target_frame` is provided as function argument of `transformPoint`
+  - The `source_frame` can be derived from the `input_point` with `input_point.header.frame_id`
+  - Since we would like to lookup the transform matching the time of the measured `input_point` we pass the `input_point.header.stamp` as `time`-argument into `lookupTransform`
+  - `lookupTransform` returns an object of type `geometry_msgs::msg::TransformStamped` that should be stored in a variable
+- `doTransform` is a public function in the `tf2`-namespace. Thus you can call `doTransform` as follows: `tf2::doTransform(input_point, output_point, transform)`
+  -  the input argument `transform` is of type `geometry_msgs::msg::TransformStamped` as returned from `lookupTransform`
+- The required transform from `utm` to `carla_map` is provided by the `tf_broadcaster_node`
+
+#### Testing:
+
+This time we will test the correct implementation by running the compiled ROS 2 node. First, make sure that the implemented code compiles without errors. There to run:
+
+```bash
+# Run from within the colcon_workspace directory
+colcon build --packages-up-to localization
+```
+
+After succesful compilation source your workspace
+
+```bash
+source install/setup.bash
+```
+
+and launch the localization-stack:
+
+```bash
+ros2 launch localization localization.launch.py
+```
+
+RViz will open but you won't be able to see anything happen. First we need to play the bag file. There to you can attach a new terminal to the docker container with `./r2_run.sh` (if you haven't already).
+
+Again navigate into the `colcon_workspace` and source the workspace
+
+```bash
+source install/setup.bash
+```
+
+Navigate into the `bag`-directory and play the bag-file:
+```bash
+# Run from within the colcon_workspace directory
+cd ../bag
+ros2 bag play localization.db3 --clock
+```
+
+If everything is implemented correctly the output in the RViz window should somehow look like the following:
+
+![localization_rviz](uploads/section_2/localization/localization_rviz.png)
+
+The red arrow in the RViz 3D-View visualizes the ground-truth pose of the vehicle, while the purple sphere shows the corresponding transformed gnss position of the vehicle. You will quickly notice that the gnss position is published at a lower frequency compared to the ground-truth position, resulting in the visible position error in the image.
+
+Before we can fuse the lower frequent GNSS measurements with information from odometry in order to obtain a suitable frequency, we first want to estimate a heading-angle from two sequential gnss positions in [Task 4](#task-4-estimating-the-vehicle-heading-from-sequential-gnss-measurements).
 
 ### Task 4: Estimating the vehicle heading from sequential GNSS measurements
+
+Within this task we would like to estimate the vehicle heading-angle based on two sequential GNSS measurments.
 
 ## Task 5: Combining odometry and GNSS measurements
 
