@@ -19,6 +19,7 @@ The learning goals of this workshop are ...
 - [Introduction to this workshop](#introduction-to-this-workshop)
 - [ROS2's `nav_msgs/msg/Odometry` Message](#ros2s-nav_msgsmsgodometry-message)
 - [ROS2's `sensor_msgs/msg/NavSatFix` Message](#ros2s-sensor_msgsmsgnavsatfix-message)
+- [ROS2's `geometry_msgs/msg/PoseStamped` Message](#ros2s-geometry_msgsmsgposestamped-message)
 - [Investigating KISS-ICP LiDAR Odometry](#investigating-kiss-icp-lidar-odometry)
   - [Task 1: Configuration of KISS-ICP](#task-1-configuration-of-kiss-icp)
 - [Processing of GNSS measurements](#processing-of-gnss-measurements)
@@ -28,9 +29,11 @@ The learning goals of this workshop are ...
   - [Task 3: Transforming an UTM point into a local map frame using tf2](#task-3-transforming-an-utm-point-into-a-local-map-frame-using-tf2)
     - [Hints:](#hints-1)
     - [Testing:](#testing-1)
-  - [Task 4: Estimating the vehicle heading from sequential GNSS measurements](#task-4-estimating-the-vehicle-heading-from-sequential-gnss-measurements)
-- [Task 5: Combining odometry and GNSS measurements](#task-5-combining-odometry-and-gnss-measurements)
+  - [Task 4: Estimating the vehicle yaw from sequential GNSS measurements](#task-4-estimating-the-vehicle-yaw-from-sequential-gnss-measurements)
     - [Hints:](#hints-2)
+- [Combining Odometry and GNSS measurements](#combining-odometry-and-gnss-measurements)
+  - [Task 5: Predicting the current pose using relative odometry measurements](#task-5-predicting-the-current-pose-using-relative-odometry-measurements)
+    - [Hints:](#hints-3)
 - [Result](#result)
 - [Wrap-up](#wrap-up)
 
@@ -77,6 +80,10 @@ The message definition [nav_msgs/msg/Odometry](https://docs.ros2.org/latest/api/
 ## ROS2's `sensor_msgs/msg/NavSatFix` Message
 
 Also the message definition [sensor_msgs/msg/NavSatFix](https://docs.ros2.org/latest/api/sensor_msgs/msg/NavSatFix.html) is part of ROS2's standard messages. It is designed to provide the position derived from any GNSS device. The resulting position is given with respect to the WGS84 system. Feel free to read the documentation about the [detailed message format](https://docs.ros2.org/latest/api/sensor_msgs/msg/NavSatFix.html).
+
+## ROS2's `geometry_msgs/msg/PoseStamped` Message
+
+Also the message definition [geometry_msgs/msg/PoseStamped](https://docs.ros2.org/latest/api/geometry_msgs/msg/PoseStamped.html) is part of ROS2's standard messages. It is designed to provide the pose of a robot (or in our case a vehicle) in a cartestian coordinate system. The pose is composed of a [geometry_msgs/msg/Point](https://docs.ros2.org/latest/api/geometry_msgs/msg/Point.html) providing the position and a [geometry_msgs/msg/Quaternion](https://docs.ros2.org/latest/api/geometry_msgs/msg/Quaternion.html) providing the orientation. For further information on quaternions please refer to the [ROS2 tutorials](https://docs.ros.org/en/humble/Tutorials/Intermediate/Tf2/Quaternion-Fundamentals.html).
 
 ## Investigating KISS-ICP LiDAR Odometry
 
@@ -194,14 +201,14 @@ The transformation from the UTM into the `carla-map`-frame is performed through 
   publisher_gnss_point_->publish(map_point);
 ```
 
-Up to this point, we have only considered the position of the vehicle. In addition to the position, the knowledge of the orientation of the vehicle is also required. In this example we will only consider the 2D pose. Since GNSS does not provide any information about the orientation of the vehicle per se, we will estimate the vehicle orientation from two sequential GNSS measurements in [Task 4](#task-4-estimating-the-vehicle-heading-from-sequential-gnss-measurements). This is performed through the `estimateGNSSHeading` function.
+Up to this point, we have only considered the position of the vehicle. In addition to the position, the knowledge of the orientation of the vehicle is also required. In this example we will only consider the 2D pose. Since GNSS does not provide any information about the orientation of the vehicle per se, we will estimate the vehicle orientation from two sequential GNSS measurements in [Task 4](#task-4-estimating-the-vehicle-yaw-from-sequential-gnss-measurements). This is performed through the `estimateGNSSYawAngle` function.
 
 ```c++
-  // Estimate the yaw from two gnss-points within the map-frame
-  if(last_gnss_map_point_!=nullptr) // We need two gnss-points to estimate the heading --> check if the last_gnss_map_point_ is available
+  // Estimate the yaw angle from two gnss-points within the map-frame
+  if(last_gnss_map_point_!=nullptr) // We need two gnss-points to estimate the yaw angle --> check if the last_gnss_map_point_ is available
   {
     geometry_msgs::msg::PoseStamped map_pose;
-    estimateGNSSHeading(map_point, *last_gnss_map_point_, map_pose);
+    estimateGNSSYawAngle(map_point, *last_gnss_map_point_, map_pose);
     // store the map_pose in a member variable
     gnss_map_pose_ = std::make_shared<geometry_msgs::msg::PoseStamped>(map_pose);
     publisher_gnss_pose_->publish(*gnss_map_pose_);
@@ -422,13 +429,58 @@ If everything is implemented correctly the output in the RViz window should some
 
 The red arrow in the RViz 3D-View visualizes the ground-truth pose of the vehicle, while the purple sphere shows the corresponding transformed gnss position of the vehicle. You will quickly notice that the gnss position is published at a lower frequency compared to the ground-truth position, resulting in the visible position error in the image.
 
-Before we can fuse the lower frequent GNSS measurements with information from odometry in order to obtain a suitable frequency, we first want to estimate a heading-angle from two sequential gnss positions in [Task 4](#task-4-estimating-the-vehicle-heading-from-sequential-gnss-measurements).
+Before we can fuse the lower frequent GNSS measurements with information from odometry in order to obtain a suitable frequency, we first want to estimate a yaw-angle from two sequential gnss positions in [Task 4](#task-4-estimating-the-vehicle-yaw-from-sequential-gnss-measurements).
 
-### Task 4: Estimating the vehicle heading from sequential GNSS measurements
+### Task 4: Estimating the vehicle yaw from sequential GNSS measurements
 
-Within this task we would like to estimate the vehicle heading-angle based on two sequential GNSS measurments.
+Within this task we would like to estimate the vehicle yaw-angle based on two sequential GNSS measurments.
 
-## Task 5: Combining odometry and GNSS measurements
+In this case the function you will implement requires two `geometry_msgs::msg::PointStamped` as input arguments and a `geometry_msgs::msg::PoseStamped` as output argument.
+In the ROS `geometry_msgs` definition the orientation of the pose is given as [quaternion](https://docs.ros.org/en/humble/Tutorials/Intermediate/Tf2/Quaternion-Fundamentals.html). First you will calculate the yaw angle based on the two sequential points using trigonometric equations. Afterwards you will have to convert this into a quaternion using `tf2`.
+
+Open the [GNSSLocalizationNode.cpp at line 147](INSERT_LINK_TO_FILE) to implement the desired functionality.
+
+```c++
+/**
+ * @brief This function estimates the yaw-angle of the vehicle with respect to two given point-measurements
+ * 
+ * @param[in] current_point the current GNSS Point
+ * @param[in] last_point the previous GNSS Point
+ * @param[out] output_pose geometry_msgs::msg::Pose including the current_point and an additional 2D orientation
+ */
+void GNSSLocalizationNode::estimateGNSSYawAngle(const geometry_msgs::msg::PointStamped& current_point, const geometry_msgs::msg::PointStamped& last_point, geometry_msgs::msg::PoseStamped& output_pose)
+{
+    // START TASK 4 CODE HERE
+    // calculate the yaw angle from two sequential gnss-points
+
+
+
+
+    // use header from input point
+
+    // use the position provided through the input point
+
+    // generate a quaternion using the calculated yaw angle
+
+
+
+    // END TASK 4 CODE HERE
+}
+```
+
+#### Hints:
+- You may use the illustration below to derive the trigonometric equations to calculate the yaw-angle
+- Use [`std::atan2`](https://en.cppreference.com/w/cpp/numeric/math/atan2) to calculate the arc tangent of $dy/dx$ since it automatically determines the correct quadrant.
+- Initialize a `tf2::Quaternion` object
+- The `tf2::Quaternion` class provides a function `setRPY(roll, pitch, yaw)` that generates a quaternion from the given `roll`, `pitch` and `yaw` arguments. The function needs to be called on an `tf2::Quaternion`-Object
+- For `roll` and `pitch` use a value of `0`
+- Since the the orientation in a `geometry_msgs::msg::PoseStamped` message is type of `geometry_msgs::msg::Quaternion` we need to convert the `tf2::Quaternion`-object into an `geometry_msgs::msg::Quaternion`. There to the `tf2_geometry_msgs`-package offers the `tf2::toMsg(q)` which requires an `tf2::Quaternion` as function argument and returns the corresponding `geometry_msgs::msg::Quaternion`.
+
+<img src="uploads/section_2/localization/yaw_estimation_illustration.png" width="450">
+
+## Combining Odometry and GNSS measurements
+
+### Task 5: Predicting the current pose using relative odometry measurements
 
 #### Hints:
 - ...
