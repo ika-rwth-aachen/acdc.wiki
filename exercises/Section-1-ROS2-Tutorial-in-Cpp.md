@@ -201,7 +201,7 @@ Let's breakdown and examine the code:
 
 - __1. Headers and Namespace:__
     It is identical to the publisher node.
-    ```
+    ```cpp
     #include <memory>
     #include "rclcpp/rclcpp.hpp"
     #include "std_msgs/msg/string.hpp"
@@ -258,7 +258,7 @@ Let's breakdown and examine the code:
 
 - __3. Main Function:__
     It is identical to the publisher node.
-    ```
+    ```cpp
     rclcpp::init(argc, argv);
     rclcpp::spin(std::make_shared<MinimalSubscriber>());
     rclcpp::shutdown();
@@ -352,7 +352,7 @@ install(TARGETS
 In your fist terminal, `source` the colcon workspace.
 
 ```bash
-source ~/colcon_workspace/install/setup.bash
+source /home/rosuser/colcon_workspace/install/setup.bash
 ```
 cpp_pub_sub.launchcpp_pub_sub.launch
 Then, start the publisher and subscriber node using `ros2 launch`.
@@ -360,7 +360,7 @@ Then, start the publisher and subscriber node using `ros2 launch`.
 ros2 launch cpp_pubsub_tutorial cpp_pub_sub.launch.py 
 ```
 ### Note about ROS2 launch files
-This script defines a ROS 2 launch file that starts both a publisher node and a subscriber node from the cpp_pubsub_tutorial package, using a shared configuration file named params.yaml.
+This script defines a ROS 2 launch file that starts both a publisher node and a subscriber node from the cpp_pubsub_tutorial package, using a shared configuration file named `params.yaml`.
 
 Contents of the file `cpp_pub_sub.launch.py`:
 
