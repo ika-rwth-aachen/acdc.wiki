@@ -87,38 +87,40 @@ The notebook exercises are provided in the repository [https://github.com/ika-rw
 
 
 # ACDC ROS Exercises
+As ROS1 reaches End-Of-Life (EOL) in the next years, we are slowly migrating our nodes to ROS2. We use the following badges to mark our tutorials if they use ![ROS1](https://img.shields.io/badge/ROS1-blue)  or ![ROS2](https://img.shields.io/badge/ROS2-red).
+
 
 ### Section 1: Introduction & Robot Operating System
-*  [Exercise - ROS Setup](https://github.com/ika-rwth-aachen/acdc/wiki/Section-1-ROS-Setup)
-*  [Exercise - ROS Foundations](https://github.com/ika-rwth-aachen/acdc/wiki/Section-1-ROS-Foundations)
-*  [Exercise - ROS GUI Tools](https://github.com/ika-rwth-aachen/acdc/wiki/Section-1-ROS-GUI-Tools)
-*  [Exercise - ROS Nodes in C++](https://github.com/ika-rwth-aachen/acdc/wiki/Section-1-ROS-Nodes-in-Cpp)
-*  [Exercise - ROS Bags](https://github.com/ika-rwth-aachen/acdc/wiki/Section-1-ROS-Bags)
-*  [Exercise - ROS Application](https://github.com/ika-rwth-aachen/acdc/wiki/Section-1-ROS-Application)
-*  [Exercise - ROS2 Outlook](https://github.com/ika-rwth-aachen/acdc/wiki/Section-1-ROS2-Outlook)
-*  [Exercise - ROS2 Tutorial in C++](https://github.com/ika-rwth-aachen/acdc/wiki/Section-1-ROS2-Tutorial-in-Cpp)
-*  [Challenge - Lap Time](https://github.com/ika-rwth-aachen/acdc/wiki/Section-1-Lap-Time-Challenge)
+*  [Exercise - ROS Setup](https://github.com/ika-rwth-aachen/acdc/wiki/Section-1-ROS-Setup) ![ROS1](https://img.shields.io/badge/ROS1-blue)
+*  [Exercise - ROS Foundations](https://github.com/ika-rwth-aachen/acdc/wiki/Section-1-ROS-Foundations) ![ROS1](https://img.shields.io/badge/ROS1-blue) 
+*  [Exercise - ROS GUI Tools](https://github.com/ika-rwth-aachen/acdc/wiki/Section-1-ROS-GUI-Tools) ![ROS1](https://img.shields.io/badge/ROS1-blue) 
+*  [Exercise - ROS Nodes in C++](https://github.com/ika-rwth-aachen/acdc/wiki/Section-1-ROS-Nodes-in-Cpp) ![ROS1](https://img.shields.io/badge/ROS1-blue) 
+*  [Exercise - ROS Bags](https://github.com/ika-rwth-aachen/acdc/wiki/Section-1-ROS-Bags) ![ROS1](https://img.shields.io/badge/ROS1-blue) 
+*  [Exercise - ROS Application](https://github.com/ika-rwth-aachen/acdc/wiki/Section-1-ROS-Application) ![ROS1](https://img.shields.io/badge/ROS1-blue) 
+*  [Exercise - ROS2 Outlook](https://github.com/ika-rwth-aachen/acdc/wiki/Section-1-ROS2-Outlook) ![ROS1](https://img.shields.io/badge/ROS1-blue)  ![ROS2](https://img.shields.io/badge/ROS2-red)
+*  [Exercise - ROS2 Tutorial in C++](https://github.com/ika-rwth-aachen/acdc/wiki/Section-1-ROS2-Tutorial-in-Cpp) ![ROS2](https://img.shields.io/badge/ROS2-red)
+*  [Challenge - Lap Time](https://github.com/ika-rwth-aachen/acdc/wiki/Section-1-Lap-Time-Challenge) ![ROS1](https://img.shields.io/badge/ROS1-blue) 
 
 ### Section 2: Sensor Data Processing 
-*  [Exercise - Semantic Image Segmentation](https://github.com/ika-rwth-aachen/acdc/wiki/Section-2-Semantic-Image-Segmentation)
-*  [Exercise - Point Cloud Segmentation](https://github.com/ika-rwth-aachen/acdc/wiki/Section-2-Semantic-Point-Cloud-Segmentation)
-*  [Exercise - Object Detection](https://github.com/ika-rwth-aachen/acdc/wiki/Section-2-Object-Detection)
-*  [Exercise - Geometric Point Cloud Occupancy Grid Mapping](https://github.com/ika-rwth-aachen/acdc/wiki/Section-2-Geometric-OGM)
-*  [Exercise - Deep Learning-based Point Cloud Occupancy Grid Mapping](https://github.com/ika-rwth-aachen/acdc/wiki/Section-2-Deep-OGM)
-*  [Exercise - Camera-based Semantic Grid Mapping](https://github.com/ika-rwth-aachen/acdc/wiki/Section-2-Camera-based-Semantic-Grid-Mapping)
+*  [Exercise - Semantic Image Segmentation](https://github.com/ika-rwth-aachen/acdc/wiki/Section-2-Semantic-Image-Segmentation) ![ROS2](https://img.shields.io/badge/ROS2-red)
+*  [Exercise - Point Cloud Segmentation](https://github.com/ika-rwth-aachen/acdc/wiki/Section-2-Semantic-Point-Cloud-Segmentation) ![ROS2](https://img.shields.io/badge/ROS2-red)
+*  [Exercise - Object Detection](https://github.com/ika-rwth-aachen/acdc/wiki/Section-2-Object-Detection) ![ROS1](https://img.shields.io/badge/ROS1-blue)
+*  [Exercise - Geometric Point Cloud Occupancy Grid Mapping](https://github.com/ika-rwth-aachen/acdc/wiki/Section-2-Geometric-OGM) ![ROS1](https://img.shields.io/badge/ROS1-blue)
+*  [Exercise - Deep Learning-based Point Cloud Occupancy Grid Mapping](https://github.com/ika-rwth-aachen/acdc/wiki/Section-2-Deep-OGM) ![ROS1](https://img.shields.io/badge/ROS1-blue)
+*  [Exercise - Camera-based Semantic Grid Mapping](https://github.com/ika-rwth-aachen/acdc/wiki/Section-2-Camera-based-Semantic-Grid-Mapping) ![ROS2](https://img.shields.io/badge/ROS2-red)
 
 ### Section 3: Object Fusion and Tracking
-*  [Exercise - Object Prediction](https://github.com/ika-rwth-aachen/acdc/wiki/Section-3-Object-Prediction)
-*  [Exercise - Object Association](https://github.com/ika-rwth-aachen/acdc/wiki/Section-3-Object-Association)
-*  [Exercise - Object Fusion](https://github.com/ika-rwth-aachen/acdc/wiki/Section-3-Object-Fusion)
+*  [Exercise - Object Prediction](https://github.com/ika-rwth-aachen/acdc/wiki/Section-3-Object-Prediction) ![ROS1](https://img.shields.io/badge/ROS1-blue)
+*  [Exercise - Object Association](https://github.com/ika-rwth-aachen/acdc/wiki/Section-3-Object-Association) ![ROS1](https://img.shields.io/badge/ROS1-blue)
+*  [Exercise - Object Fusion](https://github.com/ika-rwth-aachen/acdc/wiki/Section-3-Object-Fusion) ![ROS1](https://img.shields.io/badge/ROS1-blue)
 
 ### Section 4: Vehicle Guidance
-*  [Exercise - Trajectory Planning](https://github.com/ika-rwth-aachen/acdc/wiki/Section-4-Trajectory-Planning)
-*  [Exercise - Trajectory Control](https://github.com/ika-rwth-aachen/acdc/wiki/Section-4-Trajectory-Control)
+*  [Exercise - Trajectory Planning](https://github.com/ika-rwth-aachen/acdc/wiki/Section-4-Trajectory-Planning) ![ROS1](https://img.shields.io/badge/ROS1-blue)
+*  [Exercise - Trajectory Control](https://github.com/ika-rwth-aachen/acdc/wiki/Section-4-Trajectory-Control) ![ROS1](https://img.shields.io/badge/ROS1-blue)
 
 ### Section 5: Connected Driving
-*  [Exercise - Cloud-based Object Fusion](https://github.com/ika-rwth-aachen/acdc/wiki/Section-5-Cloud-Based-Object-Fusion)
-*  [Exercise - SPaT Processing](https://github.com/ika-rwth-aachen/acdc/wiki/Section-5-SPaT-Processing)
+*  [Exercise - Cloud-based Object Fusion](https://github.com/ika-rwth-aachen/acdc/wiki/Section-5-Cloud-Based-Object-Fusion) ![ROS1](https://img.shields.io/badge/ROS1-blue)
+*  [Exercise - SPaT Processing](https://github.com/ika-rwth-aachen/acdc/wiki/Section-5-SPaT-Processing) ![ROS1](https://img.shields.io/badge/ROS1-blue)
 
 
 ## Exercise Solutions
