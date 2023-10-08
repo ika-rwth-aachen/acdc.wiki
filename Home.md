@@ -87,7 +87,7 @@ The notebook exercises are provided in the repository [https://github.com/ika-rw
 
 
 # ACDC ROS Exercises
-As ROS1 reaches End-Of-Life (EOL) in the next years, we are slowly migrating our nodes to ROS2. We use the following badges to mark our tutorials if they use ![ROS1](https://img.shields.io/badge/ROS1-blue)  or ![ROS2](https://img.shields.io/badge/ROS2-red).
+As ROS1 reaches End-Of-Life (EOL) within the next two years, we are slowly migrating our codebase to ROS2. We use the following badges to mark our tutorials if they use ![ROS1](https://img.shields.io/badge/ROS1-blue)  or ![ROS2](https://img.shields.io/badge/ROS2-red).
 
 
 ### Section 1: Introduction & Robot Operating System

@@ -80,7 +80,7 @@ cpp_pubsub_tutorial/
 The main source codes is located in the directory `src`, the launch file are located in directory `launch` and parameters are located in `config`. Feel free to read all the code, parameters and launch files.
 
 ```bash
-cd ~/colcon_workspace
+cd /home/rosuser/colcon_workspace
 source /opt/ros/humble/setup.bash
 colcon build --packages-select cpp_pubsub_tutorial --symlink-install
 ```
