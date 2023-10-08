@@ -1,11 +1,6 @@
 ![ROS1](https://img.shields.io/badge/ROS1-blue)
 ![ROS2](https://img.shields.io/badge/ROS2-red)
 
-Please make sure that the ACDC repository is up to date, because there has been a small change in the ROS2 racing package compared to the start of the course. To do so, open a terminal, navigate to your acdc repository and simply pull the repository again:
-```bash
-cd ${REPOSITORY}
-git pull
-```
 
 ![header](uploads/section_1/ros1vsros2.png) 
 <!-- Image source: [The construct](https://www.theconstructsim.com/infographic-ros-1-vs-ros-2-one-better-2/) -->
