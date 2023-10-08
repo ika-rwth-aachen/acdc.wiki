@@ -1,3 +1,5 @@
+![ROS1](https://img.shields.io/badge/ROS1-blue)
+
 ![header](uploads/section_1/header_ros_bags.png)
 
 This subsection shows how to record and play back data from ROS topics such that you can store them.  

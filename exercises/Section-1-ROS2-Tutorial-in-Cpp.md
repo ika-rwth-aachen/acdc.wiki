@@ -1,3 +1,5 @@
+![ROS2](https://img.shields.io/badge/ROS2-red)
+
 Please make sure that the ACDC repository is up to date. To do so, open a terminal, navigate to your acdc repository and simply pull the repository again:
 ```bash
 cd ${REPOSITORY}

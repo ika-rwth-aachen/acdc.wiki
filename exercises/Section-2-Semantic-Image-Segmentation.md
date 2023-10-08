@@ -1,3 +1,5 @@
+![ROS2](https://img.shields.io/badge/ROS2-red)
+
 ![image_segmentation](uploads/425e84da4d42d1c19e90e80c9d1fb8b1/image_segmentation.png)
 #### Perform Deep Learning based semantic image segmentation applied on camera images
 
@@ -358,6 +360,7 @@ After fixing the function `segmentation_map_to_rgb()`, you will see that the inf
 - You learned about `image_view`, a node for visualizing image data
 
 ## ROS1 Instructions
+![ROS1](https://img.shields.io/badge/ROS1-blue)
 <details>
 <summary>CLICK TO OPEN INSTRUCTIONS</summary>
 <br>

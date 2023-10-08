@@ -1,3 +1,5 @@
+![ROS2](https://img.shields.io/badge/ROS2-red)
+
 ![gif](uploads/c6203d43488a86b08adae1fa09e11a18/video2.gif)
 #### Perform Deep Learning based Semantic Point Cloud Segmentation
 
@@ -345,6 +347,7 @@ Great, so now our inference node also publishes the segmented point cloud and we
 - You learned how to write a ROS2 publisher which publishes point cloud data 
 
 ## ROS1 Instructions
+![ROS1](https://img.shields.io/badge/ROS1-blue)
 <details>
 <summary>CLICK TO OPEN INSTRUCTIONS</summary>
 <br>

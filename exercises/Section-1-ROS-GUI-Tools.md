@@ -1,3 +1,5 @@
+![ROS1](https://img.shields.io/badge/ROS1-blue)
+
 ![header](uploads/section_1/header_ros_gui_tools.png)
 
 In the last exercise you learned about the basic and fundamental terminal commands for working with ROS. Lucky the ROS community does not solely rely on terminal commands, but also many graphical tools with an GUI exists which are helpful for debugging, visualization and development. This exercise focuses on the graphical user interface in ROS, namely **rqt** and **rviz**.

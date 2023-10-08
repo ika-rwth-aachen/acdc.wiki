@@ -1,3 +1,5 @@
+![ROS1](https://img.shields.io/badge/ROS1-blue)
+
 In this task, we will complete the Kalman Filter with the **Object Fusion** step. 
 
 ## Task 3: Implement Object Fusion

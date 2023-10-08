@@ -1,3 +1,5 @@
+![ROS1](https://img.shields.io/badge/ROS1-blue)
+
 In this workshop, we will implement a trajectory-planning approach using the [Control Toolbox](https://github.com/ethz-adrl/control-toolbox). We prepared a **ROS** node for this task, in which you have to implement parts of the optimal-control-problem.
 
 The learning goals of this workshop are...
@@ -14,6 +16,7 @@ The gaps for all tasks are located in the [trajectory_planner.cpp](https://githu
 ## Contents
 <!-- MarkdownTOC autolink="true" -->
 
+- [Contents](#contents)
 - [Introduction to this workshop](#introduction-to-this-workshop)
 - [Task 1: Implementation of the system dynamics](#task-1-implementation-of-the-system-dynamics)
 - [Task 2: Penalize high control- and lateral jerk values](#task-2-penalize-high-control--and-lateral-jerk-values)

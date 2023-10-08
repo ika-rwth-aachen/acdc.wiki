@@ -1,3 +1,5 @@
+![ROS1](https://img.shields.io/badge/ROS1-blue)
+
 ## Geometric Point Cloud Occupancy Grid Mapping
 
 You will now get some hands-on experience with inverse sensor models that create occupancy grid maps from lidar point clouds. In this task, you will complete an algorithm for a **geometric inverse sensor model** and in the next tasks you will train and use a deep learning-based model.

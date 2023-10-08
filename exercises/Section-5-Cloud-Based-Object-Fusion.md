@@ -1,7 +1,10 @@
+![ROS1](https://img.shields.io/badge/ROS1-blue)
+
 ## Contents
 
 <!-- MarkdownTOC autolink="true" -->
 
+- [Contents](#contents)
 - [Introduction](#introduction)
 - [Cloud-based Object Fusion](#cloud-based-object-fusion)
 - [Task 1: Configure the bridge so that you receive the two object lists](#task-1-configure-the-bridge-so-that-you-receive-the-two-object-lists)

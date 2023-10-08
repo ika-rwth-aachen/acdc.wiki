@@ -1,3 +1,5 @@
+![ROS1](https://img.shields.io/badge/ROS1-blue)
+
 ![header](uploads/section_1/header_ros_foundations.png)
 
 Now, that you know how to start and build the ROS workspace, we can continue to learn more about the fundamental features of ROS. ROS offers many tool and helper functions that can be helpful during the development of new features. 

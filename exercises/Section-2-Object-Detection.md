@@ -1,3 +1,5 @@
+![ROS1](https://img.shields.io/badge/ROS1-blue)
+
 ![header](uploads/section_2/object_detection/header_object_detection.png)
 
 In this assignment, we will focus on __3D object detection__ for raw LiDAR within ROS. In particular, we consider a recording from our test vehicle which is equipped with a [Velodyne VLP-32C](https://icave2.cse.buffalo.edu/resources/sensor-modeling/VLP32CManual.pdf) and apply a state-of-the art 3D object detection model to predict bounding boxes.
@@ -12,15 +14,16 @@ In this exercise you will learn
 ## Contents
 <!-- MarkdownTOC autolink="true"  -->
 
+- [Contents](#contents)
 - [Definitions](#definitions)
-    - [ika ROS Object Definition](#ika-ros-object-definition)
-    - [ika ROS Object Lists Definition](#ika-ros-object-lists-definition)
+  - [ika ROS Object Definition](#ika-ros-object-definition)
+  - [ika ROS Object Lists Definition](#ika-ros-object-lists-definition)
 - [Measurement Data](#measurement-data)
-    - [Rosbag Inspection](#rosbag-inspection)
-    - [Rosbag Visualization](#rosbag-visualization)
-        - [Recap: Navigation in RVIZ](#recap-navigation-in-rviz)
+  - [Rosbag Inspection](#rosbag-inspection)
+  - [Rosbag Visualization](#rosbag-visualization)
+    - [Recap: Navigation in RVIZ](#recap-navigation-in-rviz)
 - [Lidar Detection](#lidar-detection)
-    - [Visualize Object List](#visualize-object-list)
+  - [Visualize Object List](#visualize-object-list)
 - [Task 1](#task-1)
 - [Task 2](#task-2)
 - [Wrap-up](#wrap-up)

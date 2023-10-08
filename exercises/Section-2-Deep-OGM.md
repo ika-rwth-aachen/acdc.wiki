@@ -1,3 +1,5 @@
+![ROS1](https://img.shields.io/badge/ROS1-blue)
+
 # Deep Learning-based Point Cloud Occupancy Grid Mapping
 
 In the previous task, you have completed and used a geometric approach to create occupancy grid maps from lidar point clouds. Now, we will use the **deep learning-based inverse sensor model** instead.

@@ -1,3 +1,5 @@
+![ROS2](https://img.shields.io/badge/ROS2-red)
+
 ## Perform Camera-based Semantic Grid Mapping using geometry-based inverse perspective mapping
 
 In this workshop, we will perform __semantic grid mapping__ based on images taken by vehicle-mounted cameras. 
@@ -30,6 +32,7 @@ The learning goals of this workshop are ...
 - [Result](#result)
 - [Wrap-up](#wrap-up)
 - [ROS1 Instructions](#ros1-instructions)
+
 
 <!-- /MarkdownTOC -->
 
@@ -418,7 +421,9 @@ Congratulations!
 - You have completed a simple Python ROS package for camera-based semantic grid mapping.
 - Feel free to explore the rest of the code for a deeper understanding of the semantic grid mapping package.
 
+
 ## ROS1 Instructions
+![ROS1](https://img.shields.io/badge/ROS1-blue)
 <details>
 <summary>CLICK TO OPEN INSTRUCTIONS</summary>
 <br>

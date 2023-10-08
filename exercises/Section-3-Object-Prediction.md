@@ -1,3 +1,5 @@
+![ROS1](https://img.shields.io/badge/ROS1-blue)
+
 In this workshop, we will program a **Multi-Object Tracking** step-by-step. We prepared a **ROS** node for this task, in which you have to implement parts of a **Multi-Instance Kalman Filter**.
 
 The learning goals of this workshop are to implement the steps...
@@ -12,17 +14,15 @@ Furthermore you will learn to...
 
 ## Contents
 
+- [Contents](#contents)
 - [Introduction to this workshop](#introduction-to-this-workshop)
 - [Visualize the object detections](#visualize-the-object-detections)
 - [Introduction to the Eigen library](#introduction-to-the-eigen-library)
 - [Introduction to the fusion code](#introduction-to-the-fusion-code)
 - [Task 1: Implement Object Prediction](#task-1-implement-object-prediction)
+    - [Updating IkaObjects "in place"](#updating-ikaobjects-in-place)
+    - [Prediction code](#prediction-code)
 - [Advanced: Introspection in RViz](#advanced-introspection-in-rviz)
-- [Task 2: Implement Object Association](https://github.com/ika-rwth-aachen/acdc/wiki/Section-3-Object-Association)
-- [Task 3: Implement Object Fusion](https://github.com/ika-rwth-aachen/acdc/wiki/Section-3-Object-Fusion)
-- [Bonus Task: Explore fusion parameters](Section-3-Object-Fusion.md#bonus-task-explore-fusion-parameters)
-- [Wrap-up](https://github.com/ika-rwth-aachen/acdc/wiki/Section-3-Object-Fusion#wrap-up)
-- [References](https://github.com/ika-rwth-aachen/acdc/wiki/Section-3-Object-Fusion#references)
 
 
 
