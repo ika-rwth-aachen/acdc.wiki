@@ -165,7 +165,7 @@ double st_ang_pid = ?;
 
 ## Result
 
-When you are done with the implementation start the docker container (`cd acdc/docker` and `./run.sh`) and build the workspace:
+When you are done with the implementation start the docker container (`cd acdc/docker` and `./ros1_run.sh`) and build the workspace:
 ```bash
 catkin build
 source devel/setup.bash # make sure to execute this line in each of the following terminals!

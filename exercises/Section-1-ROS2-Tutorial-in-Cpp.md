@@ -32,7 +32,7 @@ We already installed all necessary dependencies for ROS2 Humble inside of the pr
 
 ## Start the Docker Environment
 
-Navigate to the local directory `${REPOSITORY}/docker` and execute `./r2_run.sh`. This will start the Docker container, in which ROS and all required libraries are preinstalled. You can stop the container by pressing <kbd>Ctrl</kbd>+<kbd>C</kbd> in the terminal. If everything is setup correctly you will see the following:
+Navigate to the local directory `${REPOSITORY}/docker` and execute `./ros2_run.sh`. This will start the Docker container, in which ROS and all required libraries are preinstalled. You can stop the container by pressing <kbd>Ctrl</kbd>+<kbd>C</kbd> in the terminal. If everything is setup correctly you will see the following:
 
 ```
 Starting new container...
@@ -56,9 +56,9 @@ Available GPUs: 1
   NVIDIA TITAN RTX   470.182.03       0 %                   2 %                      552 MiB             24217 MiB
 ===============================================================================
 
-root@******:/home/rosuser/colcon_workspace# 
+root@******:/home/rosuser/ws/colcon_workspace# 
 ```
-The `acdc` folder is mounted from your host into the container. Note that your current working directory inside the container is `/home/rosuser/colcon_workspace`.
+The `acdc` folder is mounted from your host into the container. Note that your current working directory inside the container is `/home/rosuser/ws/colcon_workspace`.
 
 ## Build and source the package
 The code for the image segmentation inference node can be found in the directory `colcon_workspace/src/section_1/cpp_pubsub_tutorial`. The structure of this __C++ package__ is illustrated in the following:
@@ -80,7 +80,7 @@ cpp_pubsub_tutorial/
 The main source codes is located in the directory `src`, the launch file are located in directory `launch` and parameters are located in `config`. Feel free to read all the code, parameters and launch files.
 
 ```bash
-cd /home/rosuser/colcon_workspace
+cd /home/rosuser/ws/colcon_workspace
 source /opt/ros/humble/setup.bash
 colcon build --packages-select cpp_pubsub_tutorial --symlink-install
 ```
@@ -348,7 +348,7 @@ install(TARGETS
 In your fist terminal, `source` the colcon workspace.
 
 ```bash
-source /home/rosuser/colcon_workspace/install/setup.bash
+source /home/rosuser/ws/colcon_workspace/install/setup.bash
 ```
 cpp_pub_sub.launchcpp_pub_sub.launch
 Then, start the publisher and subscriber node using `ros2 launch`.

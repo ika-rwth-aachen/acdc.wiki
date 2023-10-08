@@ -114,7 +114,7 @@ We prepared some scripts, that help you to to pull/remove/build the docker image
 
 
 ## Start Docker Container
-Navigate to the local directory `${REPOSITORY}/docker` and execute `./run.sh`. This will start an **Docker container** instance based on the **Docker image** `rwthika/acdc:latest`, in which ROS and all required libraries are preinstalled. You can stop the container by pressing <kbd>Ctrl</kbd>+<kbd>C</kbd> in the terminal. If everything is setup correctly you will see the following:
+Navigate to the local directory `${REPOSITORY}/docker` and execute `./ros1_run.sh`. This will start an **Docker container** instance based on the **Docker image** `rwthika/acdc:latest`, in which ROS and all required libraries are preinstalled. You can stop the container by pressing <kbd>Ctrl</kbd>+<kbd>C</kbd> in the terminal. If everything is setup correctly you will see the following:
 
 ```bash
 GPUs: none
@@ -132,7 +132,7 @@ Press Ctrl+Z followed and issue 'bg' to put this process into the background.
 Press Ctrl+C to stop the container.
 ```
 
-Now, open a second terminal and navigate again to `${REPOSITORY}/docker`. Then, execute `./run.sh` again to open a shell inside the running container. You should see this:
+Now, open a second terminal and navigate again to `${REPOSITORY}/docker`. Then, execute `./ros1_run.sh` again to open a shell inside the running container. You should see this:
 
 ```bash
 Attaching to running container ...
@@ -177,11 +177,11 @@ Please test if the GUI is working for you. Please run `rqt` in the terminal. An 
 
 
 ## Docker RVIZ Test
-We also want to test if [RVIZ](https://wiki.ros.org/rviz) is working for you. RVIZ is an important 3D visualization tool for ROS. Now, you can press <kbd>Ctrl</kbd>+<kbd>C</kbd> in the terminal where you ran `rqt` in order to cancel it. Open another (3rd) terminal and run `./run.sh` to enter the container. 
+We also want to test if [RVIZ](https://wiki.ros.org/rviz) is working for you. RVIZ is an important 3D visualization tool for ROS. Now, you can press <kbd>Ctrl</kbd>+<kbd>C</kbd> in the terminal where you ran `rqt` in order to cancel it. Open another (3rd) terminal and run `./ros1_run.sh` to enter the container. 
 
 Now you have three terminals. Execute `roscore` in the second one to start a ROS Master and execute `rviz` in the third one to start RVIZ:
 
-1. Initial `./run.sh`
+1. Initial `./ros1_run.sh`
 2. Execute `roscore` in the container
 3. Execute `rviz` in the container
 
@@ -199,8 +199,8 @@ If that is working, please read the `Hints` below and continue with the next tut
 
 ##  Hints
 - You can escape the container by just writing ```exit``` or pressing <kbd>Ctrl</kbd>+<kbd>C</kbd> in the container's terminal.
-- You can attach to the same container multiple times by calling ```./run.sh``` again in several terminals.
-- When using the `./run.sh` script: directories `catkin_workspace` and `bag` are shared both on your host machine and the docker container! That means you can drop of files (such as `.bag` files) into `bag` and access them from the container. Further, you can edit the code from your local machine and all changes also happen in the container.
+- You can attach to the same container multiple times by calling ```./ros1_run.sh``` again in several terminals.
+- When using the `./ros1_run.sh` script: directories `catkin_workspace` and `bag` are shared both on your host machine and the docker container! That means you can drop of files (such as `.bag` files) into `bag` and access them from the container. Further, you can edit the code from your local machine and all changes also happen in the container.
 
 
 ## Troubleshooting GUI and Docker

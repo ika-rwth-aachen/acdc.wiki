@@ -31,7 +31,7 @@ For this workshop we provide simulated data from a vehicle equipped with a camer
 
 **You can download the bag file for this workshop here** **[Link](https://rwth-aachen.sciebo.de/s/F2M2P4G63aaRryB)**.
 
-Save the file to the local directory `acdc/bag` on your host. Now start docker (`cd acdc/docker` and `./run.sh`) and inspect the bag file with the command `rosbag info`
+Save the file to the local directory `acdc/bag` on your host. Now start docker (`cd acdc/docker` and `./ros1_run.sh`) and inspect the bag file with the command `rosbag info`
 
 ```bash
 rosuser@docker:~/ws/bag$ rosbag info acdc_fusion_guidance_noise.bag

@@ -32,7 +32,7 @@ Building complex code often needs many different libraries and frameworks that m
 If you have not downloaded our docker image yet, you should now __pull__ (download) the image with the following command
 
 ```bash
-docker pull rwthika/acdc:latest
+docker pull rwthika/acdc:ros1-cuda-tf
 ```
 
 ## Start the Docker environment
@@ -41,13 +41,13 @@ We can start our docker environment by running the provided `run.sh` script whic
 
 Now let's open two terminals on you Linux system and navigate to the `docker` directory inside of the cloned `acdc` repository. Then start the container by running the script
 ```bash
-${REPOSITORY}/docker$ ./run.sh
+${REPOSITORY}/docker$ ./ros1_run.sh
 ```
-in the first terminal. This will start an instance of the docker environment. Then repeat the `./run.sh` command in a second terminal to connect to a terminal inside the running container. You should now have a setup as in the following image.
+in the first terminal. This will start an instance of the docker environment. Then repeat the `./ros1_run.sh` command in a second terminal to connect to a terminal inside the running container. You should now have a setup as in the following image.
 
 ![](uploads/section_1/two_terminals.png)
 
-The left terminal was used to start the container and the right terminal starts the bash terminal inside the container and can be used to execute commands. If you want you can create more terminals by opening up a another terminal and running `./run.sh` again. This might become handy later if you want to open up other ROS tools like [RVIZ](https://wiki.ros.org/rviz) while running a node in a different terminal. 
+The left terminal was used to start the container and the right terminal starts the bash terminal inside the container and can be used to execute commands. If you want you can create more terminals by opening up a another terminal and running `./ros1_run.sh` again. This might become handy later if you want to open up other ROS tools like [RVIZ](https://wiki.ros.org/rviz) while running a node in a different terminal. 
 
 
 ## Build the Workspace

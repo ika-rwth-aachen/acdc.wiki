@@ -34,7 +34,7 @@ For this section we will use the acdc_fusion_guidance_noise.bag file, from the p
 
 **If you haven't downloaded this bag file yet, you can get it** [**here**](https://rwth-aachen.sciebo.de/s/1weBryyNoDRIhFS/download). Save the file to the local directory `acdc/bag` on your host.
 
-Start the docker container (`cd acdc/docker` and `./run.sh`) and try to build the workspace:
+Start the docker container (`cd acdc/docker` and `./ros1_run.sh`) and try to build the workspace:
 
 ```bash
 catkin build

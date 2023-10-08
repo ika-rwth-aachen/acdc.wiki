@@ -45,7 +45,7 @@ Download the file `semantic_8_cams.db3` from [__here (684.1 MB)__](https://rwth-
 Save this file to your local directory `${REPOSITORY}/bag`. This directory will be mounted into the docker container to the path `/home/rosuser/bag`.
 
 
-After the download, navigate to the local directory `${REPOSITORY}/docker` on your host and execute `./r2_run.sh` to start the ACDC docker container.
+After the download, navigate to the local directory `${REPOSITORY}/docker` on your host and execute `./ros2_run.sh` to start the ACDC docker container.
 
 
 Inside the container, you can navigate to `/home/rosuser/ws/bag` and execute `ros2 bag info semantic_8_cams.db3` to inspect the rosbag:
@@ -453,7 +453,7 @@ Download the file `semantic_8_cams.bag` from [__here (683.6 MB)__](https://rwth-
 Save this file to your local directory `${REPOSITORY}/bag`. This directory will be mounted into the docker container to the path `/home/rosuser/ws/bag`.
 
 
-After the download, navigate to the local directory `${REPOSITORY}/docker` on your host and execute `./r1_run.sh` to start the ACDC docker container.
+After the download, navigate to the local directory `${REPOSITORY}/docker` on your host and execute `./ros1_run.sh` to start the ACDC docker container.
 
 
 Inside the container, you can navigate to `/home/rosuser/ws/bag` and execute `rosbag info semantic_8_cams.bag` to inspect the rosbag:
