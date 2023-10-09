@@ -397,7 +397,7 @@ All libraries to run the notebooks are already compiled into the image and you c
 You can __pull__ (download) the image with the following command
 
 ```bash
-docker pull rwthika/acdc:latest
+docker pull rwthika/acdc:ros1
 ```
 This might need some time, depending on your internet connection. Also make sure, that your computer has enough disk space available. We recommend at least **40 GB** of free disk space.
 
@@ -412,14 +412,14 @@ cd ~/Documents/acdc/docker/
 ./ros1_run.sh
 ```
 
-This will start an **Docker container** instance based on the **Docker image** `rwthika/acdc:latest`, in which ROS and all required libraries are preinstalled. You can stop the container by pressing <kbd>Ctrl</kbd>+<kbd>C</kbd> in the terminal. If everything is setup correctly you will see the following:
+This will start an **Docker container** instance based on the **Docker image** `rwthika/acdc:ros1`, in which ROS and all required libraries are preinstalled. You can stop the container by pressing <kbd>Ctrl</kbd>+<kbd>C</kbd> in the terminal. If everything is setup correctly you will see the following:
 
 ```bash
 GPUs: none
 
 Starting container ...
   Name: ros
-  Image: rwthika/acdc:latest
+  Image: rwthika/acdc:ros1
 
 
 The container is running.
@@ -442,7 +442,7 @@ You should see this:
 ```bash
 Attaching to running container ...
   Name: ros
-  Image: rwthika/acdc:latest
+  Image: rwthika/acdc:ros1
 
 === ROS Docker Container =======================================================
 

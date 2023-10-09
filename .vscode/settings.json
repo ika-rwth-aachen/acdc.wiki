@@ -1,0 +1,5 @@
+{
+    "markdown.extension.print.absoluteImgPath": false,
+    "markdown.extension.print.includeVscodeStylesheets": false,
+    "markdown.extension.print.theme": "dark"
+}
