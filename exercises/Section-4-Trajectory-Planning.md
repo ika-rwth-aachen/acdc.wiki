@@ -32,7 +32,7 @@ The gaps for all tasks are located in the [trajectory_planner.cpp](https://githu
 
 For this section we will use the acdc_fusion_guidance_noise.bag file, from the previous section.
 
-**If you haven't downloaded this bag file yet, you can get it** [**here**](https://rwth-aachen.sciebo.de/s/1weBryyNoDRIhFS/download). Save the file to the local directory `acdc/bag` on your host.
+**If you haven't downloaded this bag file yet, you can get it** [**here**](https://rwth-aachen.sciebo.de/s/1weBryyNoDRIhFS). Save the file to the local directory `acdc/bag` on your host.
 
 Start the docker container (`cd acdc/docker` and `./ros1_run.sh`) and try to build the workspace:
 

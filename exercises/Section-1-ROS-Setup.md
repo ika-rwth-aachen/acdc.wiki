@@ -32,7 +32,7 @@ Building complex code often needs many different libraries and frameworks that m
 If you have not downloaded our docker image yet, you should now __pull__ (download) the image with the following command
 
 ```bash
-docker pull rwthika/acdc:ros1-cuda-tf
+docker pull rwthika/acdc:ros1
 ```
 
 ## Start the Docker environment

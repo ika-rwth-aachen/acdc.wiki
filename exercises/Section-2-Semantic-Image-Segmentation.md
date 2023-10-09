@@ -64,7 +64,7 @@ The `acdc` folder is mounted from your host into the container. Note that your c
 
 ## Download and Inspect Bag file
 
-Download the folder `left_camera_templergraben` from [__here (1.2 GB)__](https://rwth-aachen.sciebo.de/s/QxGbpvIQF4Mk8Uo).
+Download the rosbag `left_camera_templergraben.db3` from [__here (1.2 GB)__](https://rwth-aachen.sciebo.de/s/QxGbpvIQF4Mk8Uo).
 
 Save this file to your local directory `${REPOSITORY}/bag`. This directory will be mounted into the docker container to the path `/home/rosuser/bag`.
 
@@ -91,7 +91,7 @@ Topic information:
     Format: cdr
 ```
 
-You can see that the rosbag has a duration of 18 seconds and contains 540 image frames of type sensor_msgs/Image and 540 corresponding sensor_msgs/CameraInfo messages. We will use these camera images in this assignment in order to apply image segmentation.
+You can see that the rosbag has a duration of 18 seconds and contains 540 image frames of type `sensor_msgs/Image` and 540 corresponding `sensor_msgs/CameraInfo` messages. We will use these camera images in this assignment in order to apply image segmentation.
 
 ## ROS2's `sensor_msgs/msg/Image` Message
 

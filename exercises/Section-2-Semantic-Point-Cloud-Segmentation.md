@@ -59,7 +59,7 @@ root@******:/home/rosuser/ws/colcon_workspace#
 The `acdc` folder is mounted from your host into the container. Note that your current working directory inside the container is `/home/rosuser/ws/colcon_workspace`.
 
 ## Download and inspect bag file
-Download the file `lidar_campus_melaten.bag` from [here (1.5 GB)](https://rwth-aachen.sciebo.de/s/YALin3OaIdRjmhQ). 
+Download the file `lidar_campus_melaten.db3` from [here (1.5 GB)](https://rwth-aachen.sciebo.de/s/YALin3OaIdRjmhQ). 
 
 Save this file to your local directory `${REPOSITORY}/bag`. This directory will be mounted into the docker container to the path `/home/rosuser/bag`.
 
