@@ -68,7 +68,7 @@ You can start the docker container now with `./ros2_run.sh` (if you haven't alre
 
 Inside the container, you can navigate to `/home/rosuser/bag` and execute `ros2 bag info lidar_campus_melaten.db3` to inspect the rosbag:
 ```
-~/bag$ ros2 bag info lef_camera_templegraben
+~/bag$ ros2 bag info lidar_campus_melaten.db3
 Files:             lidar_campus_melaten.db3
 Bag size:          1.5 GiB
 Storage id:        sqlite3
@@ -288,7 +288,7 @@ def setup(self):
     ### END TASK 1 CODE HERE ###
 
     # create points2 subcriber and listen to topic /points2
-        self.sub_pcl = self.create_subscription(PointCloud2, "/points2", self.predict, 1)
+    self.sub_pcl = self.create_subscription(PointCloud2, "/points2", self.predict, 1)
 ```
 
 Your task is now to implement a `PointCloud2` publisher.
@@ -330,7 +330,14 @@ segmented_pcl_msg = pc2.create_cloud(header=pcl_msg.header,
 
 
 ## Run Node and use RVIZ for visualization
-Great, so now our inference node also publishes the segmented point cloud and we can now use RVIZ to visualize the segmented point cloud. You can open another terminal and start RVIZ. In RVIZ you could try to visualize the segmented point cloud to obtain an image as shown below. 
+Great, so now our inference node also publishes the segmented point cloud and we can now use RVIZ to visualize the segmented point cloud. You can open another terminal and start RVIZ:
+
+```
+ros2 run rviz2 rviz2
+```
+
+In RVIZ you could try to visualize the segmented point cloud to obtain an image as shown below. 
+
 
 *Hints:*
 * Add -> By Topic -> `/points2_segmented` - `PointCloud2` -> OK
