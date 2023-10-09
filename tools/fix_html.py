@@ -40,7 +40,7 @@ def main(file):
 
     # Insert CSS for Syntax Highlighting
     find_row = '<link href="https://cdn.jsdelivr.net/npm/katex-copytex@latest/dist/katex-copytex.min.css" rel="stylesheet" type="text/css">'
-    highlight_css = '<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Microsoft/vscode/extensions/markdown-language-features/media/highlight.css">'    
+    highlight_css = '<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Microsoft/vscode/extensions/markdown-language-features/media/highlight.css">'
     insert_line_after_certain_string(file, find_row, highlight_css)
 
 

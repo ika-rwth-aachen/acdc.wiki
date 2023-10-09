@@ -1,9 +1,8 @@
 # Markdown To HTML HowTo
 
 - Install Plugin `Markdown All in One` for VS Code
-- Go to VS Code prefereces
-  - Deselect `Markdown All in One > Convert image path to absolute`
-  - Deselect `Markdown All in One > Include Vscode Stylesheets`
+- Install Plugin `Markdown Preview Github Styling`
+- Make sure that all settings in `.vscode/settings.json` are effective
 - Go to desired `.md` file and press CTRL+Shift+P to `Print Documents to HTML`
 - OR select `Print Documents to HTML`
 

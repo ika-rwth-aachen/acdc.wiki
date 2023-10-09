@@ -1,5 +1,8 @@
 {
     "markdown.extension.print.absoluteImgPath": false,
     "markdown.extension.print.includeVscodeStylesheets": false,
-    "markdown.extension.print.theme": "dark"
+    "markdown.extension.print.theme": "light",
+    "markdown.extension.print.onFileSave": true,
+    "markdown-preview-github-styles.colorTheme": "light",
+    "markdown-preview-github-styles.lightTheme": "light_high_contrast"
 }
