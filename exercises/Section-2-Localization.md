@@ -24,17 +24,12 @@ The learning goals of this workshop are ...
   - [Task 1: Configuration of KISS-ICP](#task-1-configuration-of-kiss-icp)
 - [Processing of GNSS measurements](#processing-of-gnss-measurements)
   - [Task 2: Projecting GNSS measurements into the UTM reference frame](#task-2-projecting-gnss-measurements-into-the-utm-reference-frame)
-    - [Hints:](#hints)
-    - [Testing:](#testing)
   - [Task 3: Transforming an UTM point into a local map frame using tf2](#task-3-transforming-an-utm-point-into-a-local-map-frame-using-tf2)
-    - [Hints:](#hints-1)
-    - [Testing:](#testing-1)
   - [Task 4: Estimating the vehicle yaw from sequential GNSS measurements](#task-4-estimating-the-vehicle-yaw-from-sequential-gnss-measurements)
-    - [Hints:](#hints-2)
 - [Combining Odometry and GNSS measurements](#combining-odometry-and-gnss-measurements)
   - [Task 5: Predicting the current pose using relative odometry measurements](#task-5-predicting-the-current-pose-using-relative-odometry-measurements)
-    - [Hints:](#hints-3)
 - [Result](#result)
+- [Preparation for Notebook Exercise](#preparation-for-notebook-exercise)
 - [Wrap-up](#wrap-up)
 
 <!-- /MarkdownTOC -->
@@ -45,9 +40,9 @@ We prepared a rosbag with ... for you to use.
 
 Download the file `localization.db3` from [__here (1.2 GB)__](https://rwth-aachen.sciebo.de/s/xThSPRBLxD8way6).
 
-Save this file to your local directory `${REPOSITORY}/bag`. This directory will be mounted into the docker container to the path `/home/rosuser/bag`.
+Save this file to your local directory `${REPOSITORY}/bag`. This directory will be mounted into the docker container to the path `/home/rosuser/ws/bag`.
 
-After the download, navigate to the local directory `${REPOSITORY}/docker` on your host and execute `./r2_run.sh` to start the ACDC docker container.
+After the download, navigate to the local directory `${REPOSITORY}/docker` on your host and execute `./ros2_run.sh` to start the ACDC docker container.
 
 Inside the container, you can navigate to `/home/rosuser/ws/bag` and execute `ros2 bag info localization.db3` to inspect the rosbag:
 
@@ -139,7 +134,7 @@ Now we can launch the LiDAR-Odometry:
 ros2 launch localization odometry.launch.py
 ```
 
-RViz will open but you won't be able to see anything happen. First we need to play the bag file. There to you can attach a new terminal to the docker container with `./r2_run.sh` (if you haven't already).
+RViz will open but you won't be able to see anything happen. First we need to play the bag file. There to you can attach a new terminal to the docker container with `./ros2_run.sh` (if you haven't already).
 
 Again navigate into the `colcon_workspace` and source the workspace
 
@@ -256,6 +251,7 @@ bool GNSSLocalizationNode::projectToUTM(const double& latitude, const double& lo
   }
 }
 ```
+<!-- omit in toc -->
 #### Hints:
 - Use the description in the comment above the function header to implement the corresponding functionality.
 - The class `GeographicLib::UTMUPS` offers the function `void GeographicLib::UTMUPS::`[`Forward`](https://geographiclib.sourceforge.io/2009-03/classGeographicLib_1_1UTMUPS.html#a208fc16b8d5adfc3faeae0c1f0f2b831)`(double lat, double lon, int& zone, bool& northp, double& x, double& y)`. The required arguments are given as follows:
@@ -270,6 +266,7 @@ bool GNSSLocalizationNode::projectToUTM(const double& latitude, const double& lo
   - you can access the `frame_id` variable by typing `utm_point.header.frame_id`
 - Make sure to return `true` if the projection was succesful 
 
+<!-- omit in toc -->
 #### Testing:
 
 If you are unsure about your implementation, you can run a simple unit test before proceeding to the next task.
@@ -373,6 +370,7 @@ bool GNSSLocalizationNode::transformPoint(const geometry_msgs::msg::PointStamped
   }
 }
 ```
+<!-- omit in toc -->
 #### Hints:
 - Use the description in the comment above the function header to implement the corresponding functionality.
 - Use tf2 to perform the transformation. Transformations with tf2 are usually performed in two steps:
@@ -387,6 +385,7 @@ bool GNSSLocalizationNode::transformPoint(const geometry_msgs::msg::PointStamped
   -  the input argument `transform` is of type `geometry_msgs::msg::TransformStamped` as returned from `lookupTransform`
 - The required transform from `utm` to `carla_map` is provided by the `tf_broadcaster_node`
 
+<!-- omit in toc -->
 #### Testing:
 
 This time we will test the correct implementation by running the compiled ROS 2 node. First, make sure that the implemented code compiles without errors. There to run:
@@ -408,7 +407,7 @@ and launch the localization-stack:
 ros2 launch localization localization.launch.py
 ```
 
-RViz will open but you won't be able to see anything happen. First we need to play the bag file. There to you can attach a new terminal to the docker container with `./r2_run.sh` (if you haven't already).
+RViz will open but you won't be able to see anything happen. First we need to play the bag file. There to you can attach a new terminal to the docker container with `./ros2_run.sh` (if you haven't already).
 
 Again navigate into the `colcon_workspace` and source the workspace
 
@@ -467,8 +466,9 @@ void GNSSLocalizationNode::estimateGNSSYawAngle(const geometry_msgs::msg::PointS
     // END TASK 4 CODE HERE
 }
 ```
-
+<!-- omit in toc -->
 #### Hints:
+- Use the description in the comment above the function header to implement the corresponding functionality.
 - You may use the illustration below to derive the trigonometric equations to calculate the yaw-angle
 - Use [`std::atan2`](https://en.cppreference.com/w/cpp/numeric/math/atan2) to calculate the arc tangent of $dy/dx$ since it automatically determines the correct quadrant.
 - Initialize a `tf2::Quaternion` object
@@ -478,19 +478,262 @@ void GNSSLocalizationNode::estimateGNSSYawAngle(const geometry_msgs::msg::PointS
 
 <img src="uploads/section_2/localization/yaw_estimation_illustration.png" width="450">
 
+<!-- omit in toc -->
+#### Testing:
+Again we will test the correct implementation by running the compiled ROS 2 node. First, make sure that the implemented code compiles without errors. There to run:
+
+```bash
+# Run from within the colcon_workspace directory
+colcon build --packages-up-to localization
+```
+
+After succesful compilation source your workspace
+
+```bash
+source install/setup.bash
+```
+
+and launch the localization-stack:
+
+```bash
+ros2 launch localization localization.launch.py
+```
+
+RViz will open but you won't be able to see anything happen. First we need to play the bag file. There to you can attach a new terminal to the docker container with `./ros2_run.sh` (if you haven't already).
+
+Again navigate into the `colcon_workspace` and source the workspace
+
+```bash
+source install/setup.bash
+```
+
+Navigate into the `bag`-directory and play the bag-file:
+```bash
+# Run from within the colcon_workspace directory
+cd ../bag
+ros2 bag play localization.db3 --clock
+```
+
+If everything is implemented correctly the output in the RViz window should somehow look like the following:
+
+![yaw_estimate_rviz](uploads/section_2/localization/yaw_estimate_rviz.png)
+
+Again, the red arrow in the RViz 3D-View visualizes the ground-truth pose of the vehicle, while the purple sphere shows the corresponding transformed gnss position of the vehicle. Now in addition you will see a purple arrow that indicates the estimated yaw-angle of the vehicle.
+
 ## Combining Odometry and GNSS measurements
+
+Finally we reached the point so that we can combine the low-frequent GNSS measurements with the higher-frequent LiDAR-Odometry output.
+
+This step is performed with every incoming LiDAR-Odometry measurement, thus we use the [corresponding callback](INSERT_LINK_TO_FILE) to implement the functionalities.
+
+First of all in each callback iteration the current odometry-measurement is stored within a local variable `current_odometry`. Then it is checked, if a previous odometry-measurement is already stored in `last_odometry` since we need at least two sequential measurements to derive the incremental movement of the vehicle in between the time of these two measurements.
+
+This incremental movement is derived by the function `getIncrementalMovement`. At a higher level, this function works as follows. Since the incoming measurements are related to a fixed frame `odom` defined by the LiDAR odometry node, it is not sufficient to return only the differences of translation and rotation. These differences must be transformed into the vehicle frame associated with the position of the vehicle at the time of the `last_odometry_`. To derive the incremental movement associated with the pose corresponding to `last odometry_`, the function internally uses the `tf2` functions.
+
+```c++
+/**
+ * @brief This callback is invoked when the subscriber receives an odometry message
+ *
+ * @param[in] msg input
+ */
+void GNSSLocalizationNode::odometryCallback(nav_msgs::msg::Odometry::UniquePtr msg)
+{
+  // store the incoming message in a local object
+  nav_msgs::msg::Odometry current_odometry = *msg;
+  if(last_odometry_!=nullptr) // We need at least two odometry measurements
+  {
+    // derive the incremental movement of the vehicle inbetween two odometry measurements
+    geometry_msgs::msg::Vector3 delta_translation;
+    tf2::Quaternion delta_rotation;
+    if(!getIncrementalMovement(current_odometry, *last_odometry_, delta_translation, delta_rotation)) return;
+```
+
+Now that the incremental movement inbetween two odometry measurements is given, we can define the initial pose that is utilized for predicting the current vehicle pose from.
+The function `setInitialPose` either sets the variable `pose` to the latest predicted pose that is stored within the variable `predicted_map_pose_`, or in case that a new GNSS measurement is available, the function sets `pose` to this GNSS measurement.
+
+Afterwards the function `posePrediction` is responsible to apply the incremental movement onto the initial `pose`. The content of this function will be implemented by yourself within [Task 5](#task-5-predicting-the-current-pose-using-relative-odometry-measurements).
+
+After the prediction step is performed in `posePrediction` the resulting `pose`-estimate is published and stored in the member variable `predicted_map_pose_` for usage in the next iteration.
+
+```c++
+    geometry_msgs::msg::PoseStamped pose;
+    // get the initial pose either from gnss or from the previous iteration
+    setInitialPose(pose);
+    // predict the corresponding vehicle pose
+    posePrediction(pose, delta_translation, delta_rotation);
+    // Set timestamp to current odometry stamp
+    pose.header.stamp = current_odometry.header.stamp;
+    // Save predicted pose for next iteration
+    predicted_map_pose_ = std::make_shared<geometry_msgs::msg::PoseStamped>(pose);
+    // Publish predicted pose
+    publisher_predicted_pose_->publish(*predicted_map_pose_);
+  }
+  // Save the current odometry as "last_odometry" for next iteration
+  last_odometry_ = std::make_shared<nav_msgs::msg::Odometry>(current_odometry);
+}
+```
+You can now either go on to Task 5 or have a look into the described functions to understand their functionality in more detail.
 
 ### Task 5: Predicting the current pose using relative odometry measurements
 
+As already mentioned, the goal of this task is to implement the content of the function `posePrediction` that is responsible for applying incremental movements onto the initial `pose` dereived either from a new GNSS measurement or the latest iteration of the prediction step.
+
+The main implementation task for you is to transform the incremental translations into the map-frame. Use the illustration below to solve the task.
+
+<img src="uploads/section_2/localization/map_transform_illustration.png" width="450">
+
+Referring to the illustration, $dx'$ and $dy'$ correspond to the variables `delta_translation.x` and `delta_translation.y` which are a given input. What we're actually interested in are $dx_{map}$ and $dy_{map}$. We can derive these variable using trigonometric equations. The yaw angle $\psi'$ corresponds to the variable `yaw` that is provided by the function `getYawFromQuaternion` (see code below).
+
+To solve the task, perform the following steps:
+
+1.  Derive the angle $\alpha$
+2.  Derive the angle $\beta$
+3.  Derive $dx_{map}$ and $dy_{map}$
+4.  Add $dx_{map}$ and $dy_{map}$ to `pose.pose.position.x` and `pose.pose.position.y`
+5.  Apply the `delta_rotation` to the `tf2::Quaternion` that represents the orientation of `pose` given as variable `orientation`. The multiplication of two quaternions represents two sequential rotations!
+6.  Use `tf2::toMsg` to convert the resulting `tf2::Quaternion` into a `geometry_msgs::msg::Quaternion` and store this into `pose.pose.orientation`
+
+Now you're prepared to open the [GNSSLocalizationNode.cpp at line 255 ](INSERT_LINK_TO_FILE) to implement the desired functionality.
+
+```c++
+/**
+ * @brief this function performs the actual prediction of the vehicle pose
+ * 
+ * @param[out] pose the pose on that delta_translation and delta_rotation is applied
+ * @param[in] delta_translation the incremental translation of the vehicle (in vehicle coordinates)
+ * @param[in] delta_rotation the incremental rotation of the vehicle (in vehicle coordinates)
+ */
+void GNSSLocalizationNode::posePrediction(geometry_msgs::msg::PoseStamped& pose, const geometry_msgs::msg::Vector3& delta_translation, const tf2::Quaternion& delta_rotation)
+{
+  // The delta values are given in a vehicle centered frame --> we need to transform them into the map frame
+  // First perform the transformation of the translation into map coordinates, by using the yaw of the vehicle in map coordinates
+  tf2::Quaternion orientation;
+  tf2::fromMsg(pose.pose.orientation, orientation);
+  double yaw;
+  getYawFromQuaternion(yaw, orientation);
+  // START TASK 5 CODE HERE
+
+
+
+
+
+  // Apply dx and dy (in map coordinates) to the position
+
+
+  // Last apply delta orientation to the pose
+  // the multiplication of two quaternions represents two sequential rotations
+
+
+  // END TASK 5 CODE HERE
+}
+```
+<!-- omit in toc -->
 #### Hints:
-- ...
+- Use the description in the comment above the function header to implement the corresponding functionality.
+- You may use the illustration below to derive the trigonometric equations to calculate the translations in the map-frame
+- You may use [`std::atan2`](https://en.cppreference.com/w/cpp/numeric/math/atan2), [`std::sin`](https://en.cppreference.com/w/cpp/numeric/math/sin), [`std::cos`](https://en.cppreference.com/w/cpp/numeric/math/cos), [`std::sqrt`](https://en.cppreference.com/w/cpp/numeric/math/sqrt) and [`std::pow`](https://en.cppreference.com/w/cpp/numeric/math/pow)
+- The multiplication of two quaternions represents two sequential rotations.
 
 ## Result
-...
+If you finished the implementation of [Task 5](#task-5-predicting-the-current-pose-using-relative-odometry-measurements) you can test the implementation and inspect the final result by running the compiled ROS 2 node. Make sure that the implemented code compiles without errors. There to run:
+
+```bash
+# Run from within the colcon_workspace directory
+colcon build --packages-up-to localization
+```
+
+After succesful compilation source your workspace
+
+```bash
+source install/setup.bash
+```
+
+and launch the localization-stack:
+
+```bash
+ros2 launch localization localization.launch.py
+```
+
+RViz will open but you won't be able to see anything happen. First we need to play the bag file. There to you can attach a new terminal to the docker container with `./ros2_run.sh` (if you haven't already).
+
+Again navigate into the `colcon_workspace` and source the workspace
+
+```bash
+source install/setup.bash
+```
+
+Navigate into the `bag`-directory and play the bag-file:
+```bash
+# Run from within the colcon_workspace directory
+cd ../bag
+ros2 bag play localization.db3 --clock
+```
+
+In this case make sure, to enable the visualization of the `Predicted Pose` in the `Displays`-Section of the RViz window by checking the corresponding check box.
+
+![viz_checkbox](uploads/section_2/localization/rviz_displays.png)
+
+If everything is implemented correctly the output in the RViz window should somehow look like the following:
+
+![rviz_final_result](uploads/section_2/localization/rviz_final_result.png)
+
+Next to the red (ground-truth) and purple arrow (estimated GNSS pose) you will now see a green arrow indicating the predicted pose of the vehicle that results from combining the GNSS estimate with the odometry input.
+
+Congratulations! You have completed the C++ implementation and set up a simple localization stack for automated driving. In the following exercise, we want to evaluate your results in a jupyter notebook exercise. For this purpose, be sure to record a bag file. The instructions for doing so can be found in the following section.
+
+## Preparation for Notebook Exercise
+
+Make sure that the implemented code compiles without errors. There to run:
+
+```bash
+# Run from within the colcon_workspace directory
+colcon build --packages-up-to localization
+```
+
+After succesful compilation source your workspace
+
+```bash
+source install/setup.bash
+```
+
+and launch the localization-stack:
+
+```bash
+ros2 launch localization localization.launch.py
+```
+
+Attach a new terminal to the docker container with `./ros2_run.sh` (if you haven't already). Again navigate into the `colcon_workspace` and source the workspace
+
+```bash
+source install/setup.bash
+```
+Navigate into the `bag`-directory and start recording a new bag-file:
+```bash
+# Run from within the colcon_workspace directory
+cd ../bag
+ros2 bag record -o localization_evaluation /ground_truth/pose /localization/predicted_pose
+```
+
+Finally play the bag-file. Attach a third terminal to the docker container with `./ros2_run.sh` (if you haven't already).
+
+Again navigate into the `colcon_workspace` and source the workspace
+
+```bash
+source install/setup.bash
+```
+
+Navigate into the `bag`-directory and play the bag-file:
+```bash
+# Run from within the colcon_workspace directory
+cd ../bag
+ros2 bag play localization.db3 --clock
+```
+
+After the playback of `localization.db3` has finished, cancel the recording of your evaluation bag-file by typing `ctrl+c` in the corresponding terminal.
 
 ## Wrap-up
-- You learned how ...
-- You learned how ...
-- You learned how to perform ...
-- You have completed a simple ...
-- Feel free to explore the rest of the code for a deeper understanding ...
+- You learned how to setup a localization stack for automated driving in an urban environment using ROS 2
+- You utilized and investigated [KISS-ICP](https://github.com/PRBonn/kiss-icp) LiDAR Odometry
+- You learned how to implement further processing of the lidar odometry output by combining it with low-frequent GNSS measurements
+- You learned how to apply projections and transformations to GNSS measurements
+- You have completed a simple example for combining GNSS and LiDAR-Odometry measurements for pose estimation of automated vehicles
