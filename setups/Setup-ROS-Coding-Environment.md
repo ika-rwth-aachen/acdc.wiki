@@ -133,12 +133,8 @@ We prepared some scripts, that help you to to pull/remove/build the docker image
 Navigate to the local directory `${REPOSITORY}/docker` and execute `./ros1_run.sh`. This will start an **Docker container** instance based on the **Docker image** `rwthika/acdc:ros1`, in which ROS and all required libraries are preinstalled. You can stop the container by pressing <kbd>Ctrl</kbd>+<kbd>C</kbd> in the terminal. If everything is setup correctly you will see the following:
 
 ```bash
-GPUs: none
-
-Starting container ...
-  Name: ros
-  Image: rwthika/acdc:ros1
-
+Starting new container 'acdc' ...
+================================================================================
 
 The container is running.
 
@@ -151,34 +147,12 @@ Press Ctrl+C to stop the container.
 Now, open a second terminal and navigate again to `${REPOSITORY}/docker`. Then, execute `./ros1_run.sh` again to open a shell inside the running container. You should see this:
 
 ```bash
-Attaching to running container ...
-  Name: ros
-  Image: rwthika/acdc:ros1
+Attaching to running container 'acdc' ...
+================================================================================
 
 === ROS Docker Container =======================================================
 
-Container setup:
-- Ubuntu: 20.04.4 LTS (Focal Fossa) (user: rosuser, password: rosuser)
-- Architecture: x86_64
-- CUDA: 11.2.152
-- cuDNN: 8.1.0
-- TensorRT: 7.2.2
-- Python: 3.8.10
-- TensorFlow Python: 2.8.0
-- TensorFlow C/C++: 2.8
-- ROS: noetic
-- CMake: 3.16.3
-
-Available GPUs: 0
-
-
-Template Commands: (https://gitlab.ika.rwth-aachen.de/automated-driving/docker#templates)
-- Create new ROS package:            ros-add-package
-  - Add node to package:               ros-add-node
-  - Add nodelet to package:            ros-add-nodelet
-- Initialize ROS GitLab repository:  ros-init-repo
-
-rosuser@<HOST>:~/ws/catkin_workspace$ 
+root@<HOST>:/home/rosuser/ws/catkin_workspace#
 ```
 
 The whole `acdc` folder is mounted from your host file system into the container. That means, all changes in the source codes or other files are mirrored into the container, and vice-versa! Note that your current working directory *inside the container* is `/home/rosuser/ws/catkin_workspace`. You basically have now a second Linux System running on your machine inside a Docker container.
