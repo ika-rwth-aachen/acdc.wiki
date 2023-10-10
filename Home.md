@@ -31,9 +31,9 @@ Our course provides students the possibility to develop and test automated drivi
 
 ## Communication
 
-If you have **questions** regarding the theory presented in the course, feel free to open a new topic in the edX forum. You can access the forum at the bottom of each unit. You may also try to help others who have questions regarding the theory. Again, we are happy for any collaboration happening between students.
+If you have **questions** regarding the theory presented in the course, feel free to open a new topic in the edX forum. You can access the forum via a sidebar in each unit. You may also try to help others who have questions regarding the theory. Again, we are happy for any collaboration happening between students.
 
-* [ACDC MOOC forum on edX](https://discussions.edx.org/course-v1:RWTHx+ACDC+1T2023/)
+* [ACDC MOOC forum on edX](https://discussions.edx.org/course-v1:RWTHx+ACDC+3T2023/)
 
 If you find **errors** in our code, or you have suggestions for code improvement, and you have created a GitHub account, feel free to create an issue in our repositories, depending on whether your problem concerns the notebooks or the ROS code.
 
