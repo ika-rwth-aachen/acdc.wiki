@@ -6,6 +6,7 @@ In this unit we will setup the WSL2 (Windows Subsystem for Linux Version 2) envi
 - [Set up WSL2](#set-up-wsl2)
 - [Install git and clone the ACDC repository](#install-git-and-clone-the-acdc-repository)
 - [Install Docker](#install-docker)
+- [Install docker-run-cli](#install-docker-run-cli)
 - [Install VcXSrv X-Server:](#install-vcxsrv-x-server)
 - [Install VS Code and add WSL extension](#install-vs-code-and-add-wsl-extension)
 - [Download Docker Images](#download-docker-images)
@@ -314,6 +315,22 @@ sudo service docker start
 ```bash
 docker run hello-world
 ```
+
+
+# Install docker-run-cli
+The `docker-run-cli` is necessary to execute our docker container in a very convinient way. Please install the pip package with the following command
+```bash
+pip install docker-run-cli
+```
+
+> **Warning**  
+> Outside of a virtual environment, *pip* may default to a user-site installation of executables to `~/.local/bin`, which may not be present in your shell's `PATH`.  If running `docker-run` errors with `docker-run: command not found`, add the directory to your path. [*(More information)*](https://packaging.python.org/en/latest/tutorials/installing-packages/#installing-to-the-user-site)  
+> ```bash
+> echo "export PATH=\$HOME/.local/bin:\$PATH" >> ~/.bashrc
+> source ~/.bashrc
+> ```
+
+
 
 # Install VcXSrv X-Server: 
 1. To run applications with graphical output (RViz), you need to install an X Server on Windows. 

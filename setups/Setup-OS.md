@@ -9,6 +9,7 @@ In this unit, we will describe the requirements that need to be met in order to 
 - [Ubuntu](#ubuntu)
   - [Install packages on Ubuntu](#install-packages-on-ubuntu)
   - [Install Docker on Ubuntu](#install-docker-on-ubuntu)
+  - [Install Docker-run-cli](#install-docker-run-cli)
 - [Windows](#windows)
   - [Windows Subsystem for Linux (WSL)](#windows-subsystem-for-linux-wsl)
   - [Install Ubuntu with Dual Boot or with Virtual Machine](#install-ubuntu-with-dual-boot-or-with-virtual-machine)
@@ -62,6 +63,20 @@ sudo apt install git-all
 If you have a Ubuntu system running, you can directly proceed with [installing Docker on Ubuntu](https://docs.docker.com/engine/install/ubuntu/).
 
 
+### Install Docker-run-cli
+The `docker-run-cli` is necessary to execute our docker container in a very convinient way. Please install the pip package with the following command
+```bash
+pip install docker-run-cli
+```
+
+> **Warning**  
+> Outside of a virtual environment, *pip* may default to a user-site installation of executables to `~/.local/bin`, which may not be present in your shell's `PATH`.  If running `docker-run` errors with `docker-run: command not found`, add the directory to your path. [*(More information)*](https://packaging.python.org/en/latest/tutorials/installing-packages/#installing-to-the-user-site)  
+> ```bash
+> echo "export PATH=\$HOME/.local/bin:\$PATH" >> ~/.bashrc
+> source ~/.bashrc
+> ```
+
+
 
 ## Windows
 
@@ -100,7 +115,7 @@ If you use a Mac with an Intel chip you have two choices to setup the coding env
 
 
 ### Silicon Chip
-Silicon Chip denotes the newer ARM64 chip architectures which are also known as M1/M2 chips.
+Silicon Chip denotes the newer ARM64 chip architectures which are also known as **M1/M2** chips.
 
 We provide a docker image with **limited support** for the ACDC programming exercises. Unfortunately, some packages and software that we use in this course do not support the **ARM64** architecture for M1/M2 Apple chips. Hence, our image for M1/M2 chips can only be used for a **limited set** of exercises. The current limitations are:
 

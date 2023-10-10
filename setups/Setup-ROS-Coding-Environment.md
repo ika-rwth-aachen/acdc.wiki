@@ -10,6 +10,7 @@ In this unit we will setup the ROS Coding environment, which is necessary to com
 - [Integrated Development Environment (IDE)](#integrated-development-environment-ide)
 - [Clone `acdc` Repository](#clone-acdc-repository)
 - [Install Docker](#install-docker)
+- [Install docker-run-cli](#install-docker-run-cli)
 - [Download Docker Images](#download-docker-images)
 - [Start Docker Container](#start-docker-container)
 - [Docker GUI Test](#docker-gui-test)
@@ -90,6 +91,21 @@ For the installation of docker, we refer to the official installation guide:
 - If your machine has a **Nvidia GPU**, and if you want to use that GPU for faster computation you can also try to install [nvidia-docker](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/install-guide.html). However, this is **not required** as all exercises can be executed on CPU.
 
 
+## Install docker-run-cli
+The `docker-run-cli` is necessary to execute our docker container in a very convinient way. Please install the pip package with the following command
+```bash
+pip install docker-run-cli
+```
+
+> **Warning**  
+> Outside of a virtual environment, *pip* may default to a user-site installation of executables to `~/.local/bin`, which may not be present in your shell's `PATH`.  If running `docker-run` errors with `docker-run: command not found`, add the directory to your path. [*(More information)*](https://packaging.python.org/en/latest/tutorials/installing-packages/#installing-to-the-user-site)  
+> ```bash
+> echo "export PATH=\$HOME/.local/bin:\$PATH" >> ~/.bashrc
+> source ~/.bashrc
+> ```
+
+
+
 ## Download Docker Images
 For this ACDC course we already created and compiled a container and uploaded it to [Dockerhub](https://hub.docker.com/). Dockerhub is a public registry where it is possible to upload and download docker images. You can find the docker image that is necessary for executing this repository in the following link
 
@@ -104,7 +120,7 @@ You can __pull__ (download) the image with the following command
 ```bash
 docker pull rwthika/acdc:ros1
 ```
-This might need some time, depending on your internet connection. Also make sure, that you Linux/MacOS system has enough disk space available. We recommend in total 30GB of free disk space.
+This might need some time, depending on your internet connection. Also make sure, that you Linux/MacOS system has enough disk space available. We recommend in total 40GB of free disk space.
 
 We prepared some scripts, that help you to to pull/remove/build the docker image. Open a terminal and change to the directory (with `cd`) `${REPOSITORY}/docker`. Then you can execute one of the following commands in the terminal
 
