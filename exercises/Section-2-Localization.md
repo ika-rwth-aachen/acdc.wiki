@@ -17,9 +17,9 @@ The learning goals of this workshop are ...
 - [Combining GNSS and LiDAR-Odometry for frequent pose estimation](#combining-gnss-and-lidar-odometry-for-frequent-pose-estimation)
 - [Contents](#contents)
 - [Introduction to this workshop](#introduction-to-this-workshop)
-- [ROS2's `nav_msgs/msg/Odometry` Message](#ros2s-nav_msgsmsgodometry-message)
-- [ROS2's `sensor_msgs/msg/NavSatFix` Message](#ros2s-sensor_msgsmsgnavsatfix-message)
-- [ROS2's `geometry_msgs/msg/PoseStamped` Message](#ros2s-geometry_msgsmsgposestamped-message)
+- [ROS 2's `nav_msgs/msg/Odometry` Message](#ros-2s-nav_msgsmsgodometry-message)
+- [ROS 2's `sensor_msgs/msg/NavSatFix` Message](#ros-2s-sensor_msgsmsgnavsatfix-message)
+- [ROS 2's `geometry_msgs/msg/PoseStamped` Message](#ros-2s-geometry_msgsmsgposestamped-message)
 - [Investigating KISS-ICP LiDAR Odometry](#investigating-kiss-icp-lidar-odometry)
   - [Task 1: Configuration of KISS-ICP](#task-1-configuration-of-kiss-icp)
 - [Processing of GNSS measurements](#processing-of-gnss-measurements)
@@ -36,7 +36,7 @@ The learning goals of this workshop are ...
 
 ## Introduction to this workshop
 
-We prepared a rosbag with ... for you to use.
+We prepared a rosbag with measurement data captured in simulation for you to use.
 
 Download the file `localization.db3` from [__here (1.2 GB)__](https://rwth-aachen.sciebo.de/s/xThSPRBLxD8way6).
 
@@ -62,23 +62,23 @@ Topic information: Topic: /camera/image | Type: sensor_msgs/msg/Image | Count: 2
 
 You can see that the rosbag has a duration of 117 seconds and contains 4 different messages:
 - A `sensor_msgs/msg/Image` on topic `/camera/image` published with a frequency of 20 Hz. The purpose of the image stream is simply to get a better understanding of the environment the vehicle is moving in.
-- A `sensor_msgs/msg/NavSatFix` on topic `/gnss/navsatfix` published with a frequency of 1 Hz. These topic provides information of the vehicle position in a global reference frame.
+- A `sensor_msgs/msg/NavSatFix` on topic `/gnss/navsatfix` published with a frequency of 1 Hz. This topic provides information of the vehicle position in a global reference frame.
 - A `nav_msgs/msg/Odometry` on topic `/ground_truth/pose` published with a frequency of 20 Hz. This topic is mainly utilized for debugging and evaluation purpose. Keep in mind, that it is really hard to gather ground-truth measurements for pose estimation in real-world. In this case since we captured this bag file using a simulation, we were able to easily derive the actual pose of the vehicle.
-- A `sensor_msgs/msg/PointCloud2` on topic `/lidar/pointcloud` published with a frequency of 10 Hz. THis topic will be the input for LiDAR-Odometry.
+- A `sensor_msgs/msg/PointCloud2` on topic `/lidar/pointcloud` published with a frequency of 10 Hz. This topic will be the input for LiDAR-Odometry.
 
 In the context of this course, the `nav_msgs/msg/Odometry` and the `sensor_msgs/msg/NavSatFix` will be new to you in particular. In the following we will briefly discuss these two message types.
 
-## ROS2's `nav_msgs/msg/Odometry` Message
+## ROS 2's `nav_msgs/msg/Odometry` Message
 
-The message definition [nav_msgs/msg/Odometry](https://docs.ros2.org/latest/api/nav_msgs/msg/Odometry.html) is part of ROS2's standard messages. It is used for indicating an estimate of a robots (or in our case vehicles) pose and velocities in 3D space. Within this section, this message type is used for the ground-truth pose of the vehicle, as well as an output of the LiDAR-Odometry. Please read the documentation about the [detailed message format](https://docs.ros2.org/latest/api/nav_msgs/msg/Odometry.html) and it's content.
+The message definition [nav_msgs/msg/Odometry](https://docs.ros2.org/latest/api/nav_msgs/msg/Odometry.html) is part of ROS 2's standard messages. It is used for indicating an estimate of a robots (or in our case vehicles) pose and velocities in 3D space. Within this section, this message type is used for the ground-truth pose of the vehicle, as well as an output of the LiDAR-Odometry. Please read the documentation about the [detailed message format](https://docs.ros2.org/latest/api/nav_msgs/msg/Odometry.html) and it's content.
 
-## ROS2's `sensor_msgs/msg/NavSatFix` Message
+## ROS 2's `sensor_msgs/msg/NavSatFix` Message
 
-Also the message definition [sensor_msgs/msg/NavSatFix](https://docs.ros2.org/latest/api/sensor_msgs/msg/NavSatFix.html) is part of ROS2's standard messages. It is designed to provide the position derived from any GNSS device. The resulting position is given with respect to the WGS84 system. Feel free to read the documentation about the [detailed message format](https://docs.ros2.org/latest/api/sensor_msgs/msg/NavSatFix.html).
+Also the message definition [sensor_msgs/msg/NavSatFix](https://docs.ros2.org/latest/api/sensor_msgs/msg/NavSatFix.html) is part of ROS 2's standard messages. It is designed to provide the position derived from any GNSS device. The resulting position is given with respect to the WGS84 system. Feel free to read the documentation about the [detailed message format](https://docs.ros2.org/latest/api/sensor_msgs/msg/NavSatFix.html).
 
-## ROS2's `geometry_msgs/msg/PoseStamped` Message
+## ROS 2's `geometry_msgs/msg/PoseStamped` Message
 
-Also the message definition [geometry_msgs/msg/PoseStamped](https://docs.ros2.org/latest/api/geometry_msgs/msg/PoseStamped.html) is part of ROS2's standard messages. It is designed to provide the pose of a robot (or in our case a vehicle) in a cartestian coordinate system. The pose is composed of a [geometry_msgs/msg/Point](https://docs.ros2.org/latest/api/geometry_msgs/msg/Point.html) providing the position and a [geometry_msgs/msg/Quaternion](https://docs.ros2.org/latest/api/geometry_msgs/msg/Quaternion.html) providing the orientation. For further information on quaternions please refer to the [ROS2 tutorials](https://docs.ros.org/en/humble/Tutorials/Intermediate/Tf2/Quaternion-Fundamentals.html).
+Also the message definition [geometry_msgs/msg/PoseStamped](https://docs.ros2.org/latest/api/geometry_msgs/msg/PoseStamped.html) is part of ROS 2's standard messages. It is designed to provide the pose of a robot (or in our case a vehicle) in a cartestian coordinate system. The pose is composed of a [geometry_msgs/msg/Point](https://docs.ros2.org/latest/api/geometry_msgs/msg/Point.html) providing the position and a [geometry_msgs/msg/Quaternion](https://docs.ros2.org/latest/api/geometry_msgs/msg/Quaternion.html) providing the orientation. For further information on quaternions please refer to the [ROS 2 tutorials](https://docs.ros.org/en/humble/Tutorials/Intermediate/Tf2/Quaternion-Fundamentals.html).
 
 ## Investigating KISS-ICP LiDAR Odometry
 
@@ -199,8 +199,8 @@ The transformation from the UTM into the `carla-map`-frame is performed through 
 Up to this point, we have only considered the position of the vehicle. In addition to the position, the knowledge of the orientation of the vehicle is also required. In this example we will only consider the 2D pose. Since GNSS does not provide any information about the orientation of the vehicle per se, we will estimate the vehicle orientation from two sequential GNSS measurements in [Task 4](#task-4-estimating-the-vehicle-yaw-from-sequential-gnss-measurements). This is performed through the `estimateGNSSYawAngle` function.
 
 ```c++
-  // Estimate the yaw angle from two gnss-points within the map-frame
-  if(last_gnss_map_point_!=nullptr) // We need two gnss-points to estimate the yaw angle --> check if the last_gnss_map_point_ is available
+  // Estimate the yaw angle from two GNSS-points within the map-frame
+  if(last_gnss_map_point_!=nullptr) // We need two GNSS-points to estimate the yaw angle --> check if the last_gnss_map_point_ is available
   {
     geometry_msgs::msg::PoseStamped map_pose;
     estimateGNSSYawAngle(map_point, *last_gnss_map_point_, map_pose);
@@ -216,7 +216,7 @@ Up to this point, we have only considered the position of the vehicle. In additi
 
 The callback also publishes various topics for visualization, so you can view the intermediate results in RViz.
 
-Now that you have understood the basic processing steps for gnss measurements, you can start with [Task 2](#task-2-projecting-gnss-measurements-into-the-utm-reference-frame).
+Now that you have understood the basic processing steps for GNSS measurements, you can start with [Task 2](#task-2-projecting-gnss-measurements-into-the-utm-reference-frame).
 
 ### Task 2: Projecting GNSS measurements into the UTM reference frame
 
@@ -232,7 +232,7 @@ Open the [GNSSLocalizationNode.cpp at line 101](INSERT_LINK_TO_FILE) to implemen
  * @param[in] latitude latitude coordinate in decimal degree
  * @param[in] longitude longitude coordinate in decimal degree
  * @param[out] geometry_msgs::msg::PointStamped indicating the position in the utm system
- * @return bool indicating if projection was succesfull
+ * @return bool indicating if projection was successfull
  */
 bool GNSSLocalizationNode::projectToUTM(const double& latitude, const double& longitude, geometry_msgs::msg::PointStamped& utm_point)
 {
@@ -242,7 +242,7 @@ bool GNSSLocalizationNode::projectToUTM(const double& latitude, const double& lo
 
 
 
-    // return true if succesful
+    // return true if successful
     return false;
     // END TASK 2 CODE HERE
   } catch (GeographicLib::GeographicErr& e) {
@@ -264,7 +264,7 @@ bool GNSSLocalizationNode::projectToUTM(const double& latitude, const double& lo
 - The variables `zone` and `northp` need to be provided as arguments in `GeographicLib::UTMUPS::Forward`, but since they are not needed afterwards you can declare the corresponding variables in the local scope of the function. They do not have to be returned!
 - Change the `frame_id` from the variable `utm_point` to `utm` before returning the function, since the position is given relative to the UTM-frame.
   - you can access the `frame_id` variable by typing `utm_point.header.frame_id`
-- Make sure to return `true` if the projection was succesful 
+- Make sure to return `true` if the projection was successful 
 
 <!-- omit in toc -->
 #### Testing:
@@ -353,7 +353,7 @@ Open the [GNSSLocalizationNode.cpp at line 126](INSERT_LINK_TO_FILE) to implemen
  * @param[in] input_point 
  * @param[out] output_point 
  * @param[in] output_frame the frame to transform input_point to
- * @return bool indicating if transformation was succesful
+ * @return bool indicating if transformation was successful
  */
 bool GNSSLocalizationNode::transformPoint(const geometry_msgs::msg::PointStamped& input_point, geometry_msgs::msg::PointStamped& output_point, const std::string& output_frame)
 {
@@ -361,7 +361,7 @@ bool GNSSLocalizationNode::transformPoint(const geometry_msgs::msg::PointStamped
     // START TASK 3 CODE HERE
 
 
-    // return true if succesful
+    // return true if successful
     return false;
     // END TASK 3 CODE HERE
   } catch (tf2::TransformException& ex) {
@@ -395,7 +395,7 @@ This time we will test the correct implementation by running the compiled ROS 2 
 colcon build --packages-up-to localization
 ```
 
-After succesful compilation source your workspace
+After successful compilation source your workspace
 
 ```bash
 source install/setup.bash
@@ -426,16 +426,16 @@ If everything is implemented correctly the output in the RViz window should some
 
 ![localization_rviz](uploads/section_2/localization/localization_rviz.png)
 
-The red arrow in the RViz 3D-View visualizes the ground-truth pose of the vehicle, while the purple sphere shows the corresponding transformed gnss position of the vehicle. You will quickly notice that the gnss position is published at a lower frequency compared to the ground-truth position, resulting in the visible position error in the image.
+The red arrow in the RViz 3D-View visualizes the ground-truth pose of the vehicle, while the purple sphere shows the corresponding transformed GNSS position of the vehicle. You will quickly notice that the GNSS position is published at a lower frequency compared to the ground-truth position, resulting in the visible position error in the image.
 
-Before we can fuse the lower frequent GNSS measurements with information from odometry in order to obtain a suitable frequency, we first want to estimate a yaw-angle from two sequential gnss positions in [Task 4](#task-4-estimating-the-vehicle-yaw-from-sequential-gnss-measurements).
+Before we can fuse the lower frequent GNSS measurements with information from odometry in order to obtain a suitable frequency, we first want to estimate a yaw-angle from two sequential GNSS positions in [Task 4](#task-4-estimating-the-vehicle-yaw-from-sequential-gnss-measurements).
 
 ### Task 4: Estimating the vehicle yaw from sequential GNSS measurements
 
 Within this task we would like to estimate the vehicle yaw-angle based on two sequential GNSS measurments.
 
 In this case the function you will implement requires two `geometry_msgs::msg::PointStamped` as input arguments and a `geometry_msgs::msg::PoseStamped` as output argument.
-In the ROS `geometry_msgs` definition the orientation of the pose is given as [quaternion](https://docs.ros.org/en/humble/Tutorials/Intermediate/Tf2/Quaternion-Fundamentals.html). First you will calculate the yaw angle based on the two sequential points using trigonometric equations. Afterwards you will have to convert this into a quaternion using `tf2`.
+In the ROS 2 `geometry_msgs` definition the orientation of the pose is given as [quaternion](https://docs.ros.org/en/humble/Tutorials/Intermediate/Tf2/Quaternion-Fundamentals.html). First you will calculate the yaw angle based on the two sequential points using trigonometric equations. Afterwards you will have to convert this into a quaternion using `tf2`.
 
 Open the [GNSSLocalizationNode.cpp at line 147](INSERT_LINK_TO_FILE) to implement the desired functionality.
 
@@ -450,7 +450,7 @@ Open the [GNSSLocalizationNode.cpp at line 147](INSERT_LINK_TO_FILE) to implemen
 void GNSSLocalizationNode::estimateGNSSYawAngle(const geometry_msgs::msg::PointStamped& current_point, const geometry_msgs::msg::PointStamped& last_point, geometry_msgs::msg::PoseStamped& output_pose)
 {
     // START TASK 4 CODE HERE
-    // calculate the yaw angle from two sequential gnss-points
+    // calculate the yaw angle from two sequential GNSS-points
 
 
 
@@ -487,7 +487,7 @@ Again we will test the correct implementation by running the compiled ROS 2 node
 colcon build --packages-up-to localization
 ```
 
-After succesful compilation source your workspace
+After successful compilation source your workspace
 
 ```bash
 source install/setup.bash
@@ -518,7 +518,7 @@ If everything is implemented correctly the output in the RViz window should some
 
 ![yaw_estimate_rviz](uploads/section_2/localization/yaw_estimate_rviz.png)
 
-Again, the red arrow in the RViz 3D-View visualizes the ground-truth pose of the vehicle, while the purple sphere shows the corresponding transformed gnss position of the vehicle. Now in addition you will see a purple arrow that indicates the estimated yaw-angle of the vehicle.
+Again, the red arrow in the RViz 3D-View visualizes the ground-truth pose of the vehicle, while the purple sphere shows the corresponding transformed GNSS position of the vehicle. Now in addition you will see a purple arrow that indicates the estimated yaw-angle of the vehicle.
 
 ## Combining Odometry and GNSS measurements
 
@@ -557,7 +557,7 @@ After the prediction step is performed in `posePrediction` the resulting `pose`-
 
 ```c++
     geometry_msgs::msg::PoseStamped pose;
-    // get the initial pose either from gnss or from the previous iteration
+    // get the initial pose either from GNSS or from the previous iteration
     setInitialPose(pose);
     // predict the corresponding vehicle pose
     posePrediction(pose, delta_translation, delta_rotation);
@@ -642,7 +642,7 @@ If you finished the implementation of [Task 5](#task-5-predicting-the-current-po
 colcon build --packages-up-to localization
 ```
 
-After succesful compilation source your workspace
+After successful compilation source your workspace
 
 ```bash
 source install/setup.bash
@@ -690,7 +690,7 @@ Make sure that the implemented code compiles without errors. There to run:
 colcon build --packages-up-to localization
 ```
 
-After succesful compilation source your workspace
+After successful compilation source your workspace
 
 ```bash
 source install/setup.bash
