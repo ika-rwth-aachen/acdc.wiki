@@ -55,9 +55,11 @@ After cloning, your local `acdc-notebooks` directory should have the same conten
 │   ├── 5_object_detection.ipynb
 │   ├── 6_grid_mapping.ipynb
 │   ├── 7_cam_semantic_grid_mapping.ipynb
+|   ├── 8_localization.ipynb
 │   ├── datasets
 │   ├── grid_mapping
 │   ├── ipm_assets
+|   ├── localization
 │   ├── object_detection
 │   ├── object_detection_pretrained_model
 │   ├── point_pillars_repo
