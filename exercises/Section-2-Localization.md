@@ -1,15 +1,15 @@
 ## Combining GNSS and LiDAR-Odometry for frequent pose estimation
 
-In this workshop, we will perform __localization__ based on GNSS and LiDAR-Measurements. To achieve a high frequent pose estimate we will fuse both sources of information.
+In this workshop, we will perform __localization__ based on GNSS and LiDAR measurements. To achieve a high frequent pose estimate, we will fuse both sources of information.
 
-We will use a recording from a simulation containing LiDAR-Pointclouds, GNSS Measurements and the corresponding ground-truth pose. To better understand the context of the environment, the recording also contains a camera image stream.
+We will use a recording from a simulation containing LiDAR point clouds, GNSS measurements and a corresponding ground-truth pose. To better understand the context of the vehicle's environment, the recording also contains a stream of camera images.
 
 The learning goals of this workshop are ...
-- Setup a localization stack for automated driving in an urban environment using ROS 2
+- Set up a localization stack for automated driving in an urban environment using ROS 2
 - Utilize and investigate [KISS-ICP](https://github.com/PRBonn/kiss-icp) LiDAR Odometry
 - Implement further processing of the lidar odometry output by combining it with low-frequent GNSS measurements
 - Apply projections and transformations to the GNSS measurements
-- Record a bag-file for further investigation of the results in a separate [Notebook Exercise](https://github.com/ika-rwth-aachen/acdc-notebooks)
+- Record a bag file for further investigations of the results in a separate [Notebook Exercise](https://github.com/ika-rwth-aachen/acdc-notebooks)
 
 ## Contents
 <!-- MarkdownTOC autolink="true" -->
@@ -66,34 +66,34 @@ You can see that the rosbag has a duration of 117 seconds and contains 4 differe
 - A `nav_msgs/msg/Odometry` on topic `/ground_truth/pose` published with a frequency of 20 Hz. This topic is mainly utilized for debugging and evaluation purpose. Keep in mind, that it is really hard to gather ground-truth measurements for pose estimation in real-world. In this case since we captured this bag file using a simulation, we were able to easily derive the actual pose of the vehicle.
 - A `sensor_msgs/msg/PointCloud2` on topic `/lidar/pointcloud` published with a frequency of 10 Hz. This topic will be the input for LiDAR-Odometry.
 
-In the context of this course, the `nav_msgs/msg/Odometry` and the `sensor_msgs/msg/NavSatFix` will be new to you in particular. In the following we will briefly discuss these two message types.
+In the context of this course, the `nav_msgs/msg/Odometry` and the `sensor_msgs/msg/NavSatFix` will be new to you in particular. In the following, we will briefly discuss these two message types.
 
 ## ROS 2's `nav_msgs/msg/Odometry` Message
 
-The message definition [nav_msgs/msg/Odometry](https://docs.ros2.org/latest/api/nav_msgs/msg/Odometry.html) is part of ROS 2's standard messages. It is used for indicating an estimate of a robots (or in our case vehicles) pose and velocities in 3D space. Within this section, this message type is used for the ground-truth pose of the vehicle, as well as an output of the LiDAR-Odometry. Please read the documentation about the [detailed message format](https://docs.ros2.org/latest/api/nav_msgs/msg/Odometry.html) and it's content.
+The message definition [nav_msgs/msg/Odometry](https://docs.ros2.org/latest/api/nav_msgs/msg/Odometry.html) is part of ROS 2's standard messages. It is used for indicating an estimate of a robot's (or in our case vehicle's) pose and velocities in 3D space. Within this section, this message type is used for the ground truth pose of the vehicle, and for the output of the LiDAR-Odometry. Please read the documentation about the [detailed message format](https://docs.ros2.org/latest/api/nav_msgs/msg/Odometry.html) and its content.
 
 ## ROS 2's `sensor_msgs/msg/NavSatFix` Message
 
-Also the message definition [sensor_msgs/msg/NavSatFix](https://docs.ros2.org/latest/api/sensor_msgs/msg/NavSatFix.html) is part of ROS 2's standard messages. It is designed to provide the position derived from any GNSS device. The resulting position is given with respect to the WGS84 system. Feel free to read the documentation about the [detailed message format](https://docs.ros2.org/latest/api/sensor_msgs/msg/NavSatFix.html).
+The message definition [sensor_msgs/msg/NavSatFix](https://docs.ros2.org/latest/api/sensor_msgs/msg/NavSatFix.html) is also part of ROS 2's standard messages. It is designed to provide the position derived from any GNSS device. The resulting position is given with respect to the WGS84 system. Feel free to read the documentation about the [detailed message format](https://docs.ros2.org/latest/api/sensor_msgs/msg/NavSatFix.html).
 
 ## ROS 2's `geometry_msgs/msg/PoseStamped` Message
 
-Also the message definition [geometry_msgs/msg/PoseStamped](https://docs.ros2.org/latest/api/geometry_msgs/msg/PoseStamped.html) is part of ROS 2's standard messages. It is designed to provide the pose of a robot (or in our case a vehicle) in a cartestian coordinate system. The pose is composed of a [geometry_msgs/msg/Point](https://docs.ros2.org/latest/api/geometry_msgs/msg/Point.html) providing the position and a [geometry_msgs/msg/Quaternion](https://docs.ros2.org/latest/api/geometry_msgs/msg/Quaternion.html) providing the orientation. For further information on quaternions please refer to the [ROS 2 tutorials](https://docs.ros.org/en/humble/Tutorials/Intermediate/Tf2/Quaternion-Fundamentals.html).
+The message definition [geometry_msgs/msg/PoseStamped](https://docs.ros2.org/latest/api/geometry_msgs/msg/PoseStamped.html) is also part of ROS 2's standard messages. It is designed to provide the pose of a robot (or in our case a vehicle) in a cartestian coordinate system. The pose is composed of a [geometry_msgs/msg/Point](https://docs.ros2.org/latest/api/geometry_msgs/msg/Point.html) providing the position and a [geometry_msgs/msg/Quaternion](https://docs.ros2.org/latest/api/geometry_msgs/msg/Quaternion.html) providing the orientation. For further information on quaternions, please refer to the [ROS 2 tutorials](https://docs.ros.org/en/humble/Tutorials/Intermediate/Tf2/Quaternion-Fundamentals.html).
 
 ## Investigating KISS-ICP LiDAR Odometry
 
-Now that we've investigated the bag-file, and you got an insight in some of the utilized message definitions we're ready to build and run some code.
+Now that we've investigated the bag-file, and you gained insights into some of the utilized message definitions, we're ready to build and run some code.
 
-As already mentioned we will combine GNSS measurements with the output of a LiDAR-Odometry approach to achieve a higher-frequent pose estimate for our vehicle.
+As described above, we will combine GNSS measurements with the output of a LiDAR-Odometry approach to achieve a higher-frequent pose estimate for our vehicle.
 
-Since there are often already many good implementations publicly available, the wheel does not always have to be reinvented! In this case we will use the LiDAR-Odometry pipeline [KISS-ICP](https://github.com/PRBonn/kiss-icp) that is included as submodule (`colcon_workspace/section_2/localization/kiss-icp`) within our workspace.
+Since there are many good implementations publicly available already, the wheel does not always have to be reinvented! In our case, we will use the LiDAR-Odometry pipeline [KISS-ICP](https://github.com/PRBonn/kiss-icp) that is included as submodule (`colcon_workspace/section_2/localization/kiss-icp`) within our workspace.
 
 ### Task 1: Configuration of KISS-ICP
 
-We already prepared a launch-file to start the lidar odometry within our workspace: [`colcon_workspace/section_2/localization/localization/launch/odometry.launch.py`](INSERT_LINK_TO_FILE).
+We already prepared a launch file to start the lidar odometry within our workspace: [`colcon_workspace/section_2/localization/localization/launch/odometry.launch.py`](INSERT_LINK_TO_FILE).
 
 Starting KISS-ICP LiDAR Odometry is as simple as remapping the input topic of the `sensor_msgs/msg/PointCloud2` message.
-To achieve this just adjust the launch-file in [line 41](INSERT_LINK_TO_FILE).
+To achieve this, adjust the launch-file in [line 41](INSERT_LINK_TO_FILE).
 
 ```python
 # START TASK 1 CODE HERE
@@ -113,10 +113,10 @@ parameters=[{
 # END TASK 1 CODE HERE
 ```
 
-Moreover you can parameterize the KISS-ICP algorithm with various parameters. Feel free to vary the parameter values later on and observe the influence on the odometry result.
+Moreover, you can parameterize the KISS-ICP algorithm with various parameters. Feel free to vary the parameter values later on and observe the influence on the odometry result.
 For now, you can leave the paremeter values as they are.
 
-When you have successfully edited the launch-file and saved your changes you can navigate to `colcon_workspace` and build the package with `colcon build`. Make sure to perform these actions using a terminal window that is attached to your container.
+When you have successfully edited the launch file and saved your changes, you can navigate to `colcon_workspace` and build the package with `colcon build`. Make sure to perform these actions using a terminal window that is attached to your container.
 
 ```bash
 # Run from within the colcon_workspace directory
@@ -134,42 +134,42 @@ Now we can launch the LiDAR-Odometry:
 ros2 launch localization odometry.launch.py
 ```
 
-RViz will open but you won't be able to see anything happen. First we need to play the bag file. There to you can attach a new terminal to the docker container with `./ros2_run.sh` (if you haven't already).
+RViz will open but you won't be able to see anything happen. First, we need to play the bag file. To do so, please attach a new terminal to the docker container with `./ros2_run.sh` (if you haven't already).
 
-Again navigate into the `colcon_workspace` and source the workspace
+Again, navigate into the `colcon_workspace` and source the workspace
 
 ```bash
 source install/setup.bash
 ```
 
-Navigate into the `bag`-directory and play the bag-file:
+Navigate into the `bag` directory and play the bag-file:
 ```bash
 # Run from within the colcon_workspace directory
 cd ../bag
 ros2 bag play localization.db3 --clock
 ```
 
-If everything is configured correctly the output in the RViz window should somehow look like the following:
+If everything is configured correctly, the output in the RViz window should look like the following:
 
 ![lidar_odometry_output](uploads/section_2/localization/lidar_odometry_output.png)
 
-The image shows the accumulated pointclouds and the estimated vehicle-trajectory (blue line), that is derived via scan-matching through the ICP algorithm.
+The image shows the accumulated pointclouds and the estimated vehicle trajectory (blue line) that is derived via scan-matching through the ICP algorithm.
 
 __Investigating the resulting behavior__
 
-Inspect the bag-file until the end. Maybe you will notice something at the second half of the recording? Can you explain the resulting behavior? Maybe a look at the image-stream will help you to explain it!
+Inspect the bag file until the end. Maybe you will notice something at the second half of the recording? Can you explain the resulting behavior? Maybe a look at the image stream will help you to explain it!
 
 We'll leave it at that for now since we've successfully launched the KISS-ICP. Feel free to invesitgate the influence of the various parameters on the resulting pose estimate.
 
 ## Processing of GNSS measurements
 
-In the following tasks we will combine the output of LiDAR odometry with GNSS measurements to obtain a pose estimate that is as accurate and robust as possible.
+In the following tasks, we will combine the output of LiDAR odometry with GNSS measurements to obtain a pose estimate that is as accurate and robust as possible.
 
-The following tasks will all modify the source code of the [`GNSSLocalizationNode.cpp`](INSERT_LINK_TO_FILE). First we will investigate the processing of incoming GNSS measurements. For each incoming GNSS measurement the `gnssCallback` is called.
+The following tasks will all modify the source code of the [`GNSSLocalizationNode.cpp`](INSERT_LINK_TO_FILE). First, we will investigate the processing of incoming GNSS measurements. For each incoming GNSS measurement the `gnssCallback` is called.
 
-Usually algorithms in an automated driving stack work within cartesian coordinate systems. On the other hand, a GNSS device usually delivers the position-estimate with respect to the WGS84 reference system. For this reason it is necessary to apply a projection from the spherical coordinates to a cartesian coordinate system. In this case we will use the UTM reference system.
+Usually, algorithms in an automated driving stack work with cartesian coordinate systems. On the other hand, a GNSS device usually delivers the position estimate with respect to the WGS84 reference system. For this reason, it is necessary to apply a projection from the spherical coordinates to a cartesian coordinate system. In our case, we will use the UTM reference system.
 
-In the respective callback the incoming message is initially projected to UTM coordinates by the function `projectToUTM`.
+In the respective callback, the incoming message is initially projected to UTM coordinates by the function `projectToUTM`.
 We will implement this function in [Task 2](#task-2-projecting-gnss-measurements-into-the-utm-reference-frame).
 
 ```c++
@@ -184,9 +184,9 @@ void GNSSLocalizationNode::gnssCallback(sensor_msgs::msg::NavSatFix::UniquePtr m
 
 As already explained in theory, the UTM reference system divides the world into 60 zones. Furthermore, a distinction is made between northern and southern hemisphere. A position within a UTM zone can then be indicated by two values: `northing` and `easting` in meters. It is obvious that depending on where we are in the world these values can take large numerical values. For this reason, local coordinate systems are often used, which are defined relative to the UTM zone.
 
-In this case we're using the `carla_map`-frame which is shifted but not rotated relative to the coordinate system of the UTM zone. This allows us to work with smaller numerical values in the local vehicle environment. In practice, this local coordinate system can be defined, for example, by the segment of the digital map that is used in the vehicle environment.
+In our case, we're using the `carla_map` frame which is shifted but not rotated relative to the coordinate system of the UTM zone. This allows us to work with smaller numerical values in the local vehicle environment. In practice, this local coordinate system can be defined, for example, by the segment of the digital map that is used in the vehicle environment.
 
-The transformation from the UTM into the `carla-map`-frame is performed through the function `transformPoint`. We will implement this function in [Task 3](#task-3-transforming-an-utm-point-into-a-local-map-frame-using-tf2).
+The transformation from the UTM reference system into the `carla-map` frame is performed through the function `transformPoint`. We will implement this function in [Task 3](#task-3-transforming-an-utm-point-into-a-local-map-frame-using-tf2).
 
 ```c++
   // transform the utm-position into the carla_map-frame
@@ -196,7 +196,7 @@ The transformation from the UTM into the `carla-map`-frame is performed through 
   publisher_gnss_point_->publish(map_point);
 ```
 
-Up to this point, we have only considered the position of the vehicle. In addition to the position, the knowledge of the orientation of the vehicle is also required. In this example we will only consider the 2D pose. Since GNSS does not provide any information about the orientation of the vehicle per se, we will estimate the vehicle orientation from two sequential GNSS measurements in [Task 4](#task-4-estimating-the-vehicle-yaw-from-sequential-gnss-measurements). This is performed through the `estimateGNSSYawAngle` function.
+Up to this point, we have only considered the *position* of the vehicle. In addition to the position, the knowledge of the *orientation* of the vehicle is also required. In this example, we will only consider the 2D pose. Since GNSS does not provide any information about the orientation of the vehicle per se, we will estimate the vehicle orientation from two sequential GNSS measurements in [Task 4](#task-4-estimating-the-vehicle-yaw-from-sequential-gnss-measurements). This is performed through the `estimateGNSSYawAngle` function.
 
 ```c++
   // Estimate the yaw angle from two GNSS-points within the map-frame
@@ -220,7 +220,7 @@ Now that you have understood the basic processing steps for GNSS measurements, y
 
 ### Task 2: Projecting GNSS measurements into the UTM reference frame
 
-As already mentioned, we will implement a function to project GNSS measurements provided with respect to the WGS84 system into the UTM reference system. Again this is a problem for which we can use existing software libraries. In this case we will use the `Geographiclib`.
+As described before, we will implement a function to project GNSS measurements provided with respect to the WGS84 system into the UTM reference system. Again, this is a problem for which we can use existing software libraries. In our case, we will use the `Geographiclib`.
 
 Open the [GNSSLocalizationNode.cpp at line 101](INSERT_LINK_TO_FILE) to implement the desired functionality.
 
@@ -271,15 +271,15 @@ bool GNSSLocalizationNode::projectToUTM(const double& latitude, const double& lo
 
 If you are unsure about your implementation, you can run a simple unit test before proceeding to the next task.
 
-First, make sure that the implemented code compiles without errors. There to run:
+First, make sure that the implemented code compiles without errors. Therefore, run:
 
 ```bash
 # Run from within the colcon_workspace directory
 colcon build --packages-up-to localization --symlink-install
 ```
-If you do not get any compilation errors, open the [`test_gnss_localization.cpp`](INSERT_LINK_TO_FILE)-file. The implemented test executes the test-function for the WGS84 position `latitude = 50.787467` and `longitude = 6.046498`. In this case we expect a value of `291827.02` for the UTM-x-coordinate and `5630349.72` for the UTM-y-coordinate. Furthermore it is checked if the `frame_id` is set correctly and the return value of the function is `true`.
+If you do not get any compilation errors, open the [`test_gnss_localization.cpp`](INSERT_LINK_TO_FILE) file. The implemented test executes the test function for the WGS84 position `latitude = 50.787467` and `longitude = 6.046498`. In our case, we expect a value of `291827.02` for the UTM x-coordinate and `5630349.72` for the UTM y-coordinate. Furthermore, it is checked if the `frame_id` is set correctly and the return value of the function is `true`.
 
-To test your implementation simply paste your implementation into the [test-function](INSERT_LINK_TO_FILE), rebuild the code,
+To test your implementation, simply paste your implementation into the [test-function](INSERT_LINK_TO_FILE), rebuild the code,
 ```bash
 # Run from within the colcon_workspace directory
 colcon build --packages-up-to localization
@@ -327,7 +327,7 @@ Expected equality of these values:
   1 FAILED TEST
 ```
 
-Above you will find the output of the test result in case that no implementation has been made. The log of the test says that neither `utm_point.point.x` and `utm_point.point.y` are set correctly, because both have the value `0` after the function call. Furthermore the `frame_id` of the `utm_point` is not set and the return-value of the function is still set to `false`.
+Above, you will find the output of the test result in case that no implementation has been made. The log of the test says that neither `utm_point.point.x` and `utm_point.point.y` are set correctly, because both have the value `0` after the function call. Furthermore, the `frame_id` of the `utm_point` is not set and the return-value of the function is still set to `false`.
 
 If implemented correctly, the log of the test function should look like this:
 ```bash
@@ -407,26 +407,26 @@ and launch the localization-stack:
 ros2 launch localization localization.launch.py
 ```
 
-RViz will open but you won't be able to see anything happen. First we need to play the bag file. There to you can attach a new terminal to the docker container with `./ros2_run.sh` (if you haven't already).
+RViz will open but you won't be able to see anything happen. First we need to play the bag file. To achieve this, please attach a new terminal to the docker container with `./ros2_run.sh` (if you haven't already).
 
-Again navigate into the `colcon_workspace` and source the workspace
+Again, navigate into the `colcon_workspace` and source the workspace
 
 ```bash
 source install/setup.bash
 ```
 
-Navigate into the `bag`-directory and play the bag-file:
+Navigate into the `bag` directory and play the bag-file:
 ```bash
 # Run from within the colcon_workspace directory
 cd ../bag
 ros2 bag play localization.db3 --clock
 ```
 
-If everything is implemented correctly the output in the RViz window should somehow look like the following:
+If everything is implemented correctly, the output in the RViz window should look like the following:
 
 ![localization_rviz](uploads/section_2/localization/localization_rviz.png)
 
-The red arrow in the RViz 3D-View visualizes the ground-truth pose of the vehicle, while the purple sphere shows the corresponding transformed GNSS position of the vehicle. You will quickly notice that the GNSS position is published at a lower frequency compared to the ground-truth position, resulting in the visible position error in the image.
+The red arrow in the RViz 3D-View visualizes the ground truth pose of the vehicle, while the purple sphere shows the corresponding transformed GNSS position of the vehicle. You will quickly notice that the GNSS position is published at a lower frequency compared to the ground-truth position, resulting in the visible position error in the image.
 
 Before we can fuse the lower frequent GNSS measurements with information from odometry in order to obtain a suitable frequency, we first want to estimate a yaw-angle from two sequential GNSS positions in [Task 4](#task-4-estimating-the-vehicle-yaw-from-sequential-gnss-measurements).
 
