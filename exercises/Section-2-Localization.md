@@ -90,10 +90,10 @@ Since there are many good implementations publicly available already, the wheel 
 
 ### Task 1: Configuration of KISS-ICP
 
-We already prepared a launch file to start the lidar odometry within our workspace: [`colcon_workspace/section_2/localization/localization/launch/odometry.launch.py`](INSERT_LINK_TO_FILE).
+We already prepared a launch file to start the lidar odometry within our workspace: [`colcon_workspace/section_2/localization/localization/launch/odometry.launch.py`](https://github.com/ika-rwth-aachen/acdc/blob/main/colcon_workspace/src/section_2/localization/localization/launch/odometry.launch.py).
 
 Starting KISS-ICP LiDAR Odometry is as simple as remapping the input topic of the `sensor_msgs/msg/PointCloud2` message.
-To achieve this, adjust the launch-file in [line 41](INSERT_LINK_TO_FILE).
+To achieve this, adjust the launch-file in [line 41](https://github.com/ika-rwth-aachen/acdc/blob/main/colcon_workspace/src/section_2/localization/localization/launch/odometry.launch.py#L41).
 
 ```python
 # START TASK 1 CODE HERE
@@ -165,7 +165,7 @@ We'll leave it at that for now since we've successfully launched the KISS-ICP. F
 
 In the following tasks, we will combine the output of LiDAR odometry with GNSS measurements to obtain a pose estimate that is as accurate and robust as possible.
 
-The following tasks will all modify the source code of the [`GNSSLocalizationNode.cpp`](INSERT_LINK_TO_FILE). First, we will investigate the processing of incoming GNSS measurements. For each incoming GNSS measurement the `gnssCallback` is called.
+The following tasks will all modify the source code of the [`GNSSLocalizationNode.cpp`](https://github.com/ika-rwth-aachen/acdc/blob/main/colcon_workspace/src/section_2/localization/localization/src/GNSSLocalizationNode.cpp). First, we will investigate the processing of incoming GNSS measurements. For each incoming GNSS measurement the `gnssCallback` is called.
 
 Usually, algorithms in an automated driving stack work with cartesian coordinate systems. On the other hand, a GNSS device usually delivers the position estimate with respect to the WGS84 reference system. For this reason, it is necessary to apply a projection from the spherical coordinates to a cartesian coordinate system. In our case, we will use the UTM reference system.
 
@@ -222,7 +222,7 @@ Now that you have understood the basic processing steps for GNSS measurements, y
 
 As described before, we will implement a function to project GNSS measurements provided with respect to the WGS84 system into the UTM reference system. Again, this is a problem for which we can use existing software libraries. In our case, we will use the `Geographiclib`.
 
-Open the [GNSSLocalizationNode.cpp at line 101](INSERT_LINK_TO_FILE) to implement the desired functionality.
+Open the [GNSSLocalizationNode.cpp at line 101](https://github.com/ika-rwth-aachen/acdc/blob/main/colcon_workspace/src/section_2/localization/localization/src/GNSSLocalizationNode.cpp#L101) to implement the desired functionality.
 
 ```c++
 /**
@@ -277,9 +277,9 @@ First, make sure that the implemented code compiles without errors. Therefore, r
 # Run from within the colcon_workspace directory
 colcon build --packages-up-to localization --symlink-install
 ```
-If you do not get any compilation errors, open the [`test_gnss_localization.cpp`](INSERT_LINK_TO_FILE) file. The implemented test executes the test function for the WGS84 position `latitude = 50.787467` and `longitude = 6.046498`. In our case, we expect a value of `291827.02` for the UTM x-coordinate and `5630349.72` for the UTM y-coordinate. Furthermore, it is checked if the `frame_id` is set correctly and the return value of the function is `true`.
+If you do not get any compilation errors, open the [`test_gnss_localization.cpp`](https://github.com/ika-rwth-aachen/acdc/blob/main/colcon_workspace/src/section_2/localization/localization/test/test_gnss_localization.cpp) file. The implemented test executes the test function for the WGS84 position `latitude = 50.787467` and `longitude = 6.046498`. In our case, we expect a value of `291827.02` for the UTM x-coordinate and `5630349.72` for the UTM y-coordinate. Furthermore, it is checked if the `frame_id` is set correctly and the return value of the function is `true`.
 
-To test your implementation, simply paste your implementation into the [test-function](INSERT_LINK_TO_FILE), rebuild the code,
+To test your implementation, simply paste your implementation into the [test-function](https://github.com/ika-rwth-aachen/acdc/blob/main/colcon_workspace/src/section_2/localization/localization/test/test_gnss_localization.cpp#L20), rebuild the code,
 ```bash
 # Run from within the colcon_workspace directory
 colcon build --packages-up-to localization
@@ -344,7 +344,7 @@ Summary: 2 tests, 0 errors, 0 failures, 0 skipped
 
 Now that we have transformed the WGS84 position into the UTM coordinate system, we can perform another transformation into the local coordinate system `carla_map`. This is achieved by implementing the function `transformPoint`.
 
-Open the [GNSSLocalizationNode.cpp at line 126](INSERT_LINK_TO_FILE) to implement the desired functionality.
+Open the [GNSSLocalizationNode.cpp at line 126](https://github.com/ika-rwth-aachen/acdc/blob/main/colcon_workspace/src/section_2/localization/localization/src/GNSSLocalizationNode.cpp#L126) to implement the desired functionality.
 
 ```c++
 /**
@@ -437,7 +437,7 @@ Within this task we would like to estimate the vehicle yaw-angle based on two se
 The function you will implement requires two `geometry_msgs::msg::PointStamped` as input arguments and a `geometry_msgs::msg::PoseStamped` as output argument.
 In the ROS 2 `geometry_msgs` definition, the orientation is given as a [quaternion](https://docs.ros.org/en/humble/Tutorials/Intermediate/Tf2/Quaternion-Fundamentals.html). First, you will calculate the yaw angle based on the two sequential points using trigonometric equations. Afterwards, you will have to convert this into a quaternion using `tf2`.
 
-Open the [GNSSLocalizationNode.cpp at line 147](INSERT_LINK_TO_FILE) to implement the desired functionality.
+Open the [GNSSLocalizationNode.cpp at line 147](https://github.com/ika-rwth-aachen/acdc/blob/main/colcon_workspace/src/section_2/localization/localization/src/GNSSLocalizationNode.cpp#L147) to implement the desired functionality.
 
 ```c++
 /**
@@ -524,7 +524,7 @@ Again, the red arrow in the RViz 3D-View visualizes the ground truth pose of the
 
 Finally, we reached the point where we can combine the low-frequent GNSS measurements with the higher-frequent LiDAR-Odometry output.
 
-This step is performed with every incoming LiDAR-Odometry measurement, thus we use the [corresponding callback](INSERT_LINK_TO_FILE) to implement the functionalities.
+This step is performed with every incoming LiDAR-Odometry measurement, thus we use the [corresponding callback](https://github.com/ika-rwth-aachen/acdc/blob/main/colcon_workspace/src/section_2/localization/localization/src/GNSSLocalizationNode.cpp#L168) to implement the functionalities.
 
 First of all, in each callback iteration, the current odometry measurement is stored within a local variable `current_odometry`. Then, it is checked whether a previous odometry measurement is already stored in `last_odometry`, since we need at least two sequential measurements to derive the incremental movement of the vehicle in between the time of these two measurements.
 
@@ -593,7 +593,7 @@ To solve the task, perform the following steps:
 5.  Apply the `delta_rotation` to the `tf2::Quaternion` that represents the orientation of `pose` given as variable `orientation`. The multiplication of two quaternions represents two sequential rotations!
 6.  Use `tf2::toMsg` to convert the resulting `tf2::Quaternion` into a `geometry_msgs::msg::Quaternion` and store this into `pose.pose.orientation`
 
-Now you're prepared to open the [GNSSLocalizationNode.cpp at line 255 ](INSERT_LINK_TO_FILE) to implement the desired functionality.
+Now you're prepared to open the [GNSSLocalizationNode.cpp at line 252](https://github.com/ika-rwth-aachen/acdc/blob/main/colcon_workspace/src/section_2/localization/localization/src/GNSSLocalizationNode.cpp#L252) to implement the desired functionality.
 
 ```c++
 /**
