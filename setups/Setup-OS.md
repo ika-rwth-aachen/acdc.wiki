@@ -126,10 +126,4 @@ We provide a docker image with **limited support** for the ACDC programming exer
 
 **We are currently working on solving the above mentioned problems in order to give full support for silicon chips!**
 
-Note that Docker will automatically download the correct docker image for your architecture. In our [dockerhub repository](https://hub.docker.com/r/rwthika/acdc/tags), we provide a multi-architecture image for `linux/arm64` and `linux/amd64`. You can simply download the image with
-
-```bash
-docker pull rwthika/acdc:ros1
-```
-
-and docker will pull the correct image for your architecture.
+Note that Docker will automatically download the correct docker image for your architecture. In our [dockerhub repository](https://hub.docker.com/r/rwthika/acdc/tags), we provide a multi-architecture image for `linux/arm64` and `linux/amd64`.
