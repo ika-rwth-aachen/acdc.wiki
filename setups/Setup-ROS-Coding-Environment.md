@@ -120,7 +120,7 @@ You can __pull__ (download) the image with the following command
 ```bash
 docker pull rwthika/acdc:ros1
 ```
-This might need some time, depending on your internet connection. Also make sure, that you Linux/MacOS system has enough disk space available. We recommend in total 40GB of free disk space.
+This might need some time, depending on your internet connection. Also make sure, that you Linux/MacOS system has enough disk space available. We recommend in total 80GB of free disk space.
 
 We prepared some scripts, that help you to to pull/remove/build the docker image. Open a terminal and change to the directory (with `cd`) `${REPOSITORY}/docker`. Then you can execute one of the following commands in the terminal
 
