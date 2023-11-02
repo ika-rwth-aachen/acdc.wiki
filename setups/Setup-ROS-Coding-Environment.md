@@ -227,11 +227,30 @@ ${repository}/docker$ make clean
 ${repository}/docker$ make build
 ```
 
-### RVIZ is not showing content correctly
-If the LIDAR-points are hardly visible (unlike in the images above), you are probably facing and issue with RVIZ and software emulated hardware acceleration. E
+### RVIZ is not showing content  / RVIZ crashing (libGL error)
 
-Execute the following line on your host machine
+**Symptoms:**
+
+- The LIDAR-points are hardly visible (unlike in the images above)
+- libGL error messages are displayed for  MESA GPU cards, such as:
+![image](uploads/libGL_error.png)
+
+**Root Cause:** 
+This issue arises primarily due to conflicts between RVIZ and hardware acceleration when running inside a Docker container. Additionally, if your system utilizes *Mesa graphics drivers* (commonly for Intel GPUs or inside a VM), hardware acceleration can cause these problems.
+
+**Solutions:**
+
+- **Temporary fix:** Before running RVIZ, disable hardware acceleration in docker terminal:
 ```bash
-echo "export LIBGL_ALWAYS_SOFTWARE=1" >> ~/.bashrc
+export LIBGL_ALWAYS_SOFTWARE=1
+rosrun rviz rviz
 ```
-to turn off hardware acceleration for the visualization, which usually causes this bug and restart your terminal.
+:warning: **Note:** This approach requires setting the environment variable every time prior to initiating RVIZ.
+- **Permanent Fix :**
+```bash
+docker run --env LIBGL_ALWAYS_SOFTWARE=1 --no-gpu --volume $(dirname "$DIR"):/home/rosuser/ws --image rwthika/acdc:ros1 --workdir="/home/rosuser/ws/catkin_workspace" --name acdc_ros1
+```
+With this command, you ensure the environment variable is set each time the Docker container is launched.
+
+Note:
+Activating the LIBGL_ALWAYS_SOFTWARE variable compels OpenGL to opt for software rendering, sidestepping hardware acceleration. This often corrects visual glitches in RVIZ when operated in a containerized environment.
