@@ -246,7 +246,7 @@ export LIBGL_ALWAYS_SOFTWARE=1
 rosrun rviz rviz
 ```
 :warning: **Note:** This approach requires setting the environment variable every time prior to initiating RVIZ.
-- **Permanent Fix :**
+- **Permanent Fix :** Start your Docker container with:
 ```bash
 docker run --env LIBGL_ALWAYS_SOFTWARE=1 --no-gpu --volume $(dirname "$DIR"):/home/rosuser/ws --image rwthika/acdc:ros1 --workdir="/home/rosuser/ws/catkin_workspace" --name acdc_ros1
 ```
