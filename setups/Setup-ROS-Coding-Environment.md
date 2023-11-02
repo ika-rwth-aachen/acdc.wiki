@@ -19,7 +19,7 @@ In this unit we will setup the ROS Coding environment, which is necessary to com
 - [Troubleshooting GUI and Docker](#troubleshooting-gui-and-docker)
   - [GUI does not work using Docker](#gui-does-not-work-using-docker)
   - [GUI does not work using Docker and a GPU](#gui-does-not-work-using-docker-and-a-gpu)
-  - [RVIZ is not showing content correctly](#rviz-is-not-showing-content-correctly)
+  - [RVIZ is not showing content  / RVIZ crashing (libGL error)](#rviz-is-not-showing-content---rviz-crashing-libgl-error)
 
 <!-- /MarkdownTOC -->
 
@@ -246,11 +246,39 @@ export LIBGL_ALWAYS_SOFTWARE=1
 rosrun rviz rviz
 ```
 :warning: **Note:** This approach requires setting the environment variable every time prior to initiating RVIZ.
-- **Permanent Fix :**
+- **Permanent Fix :** Edit the `${REPOSITORY}/docker/ros1_run.sh` file:
+
+The script looks  like this:
 ```bash
-docker run --env LIBGL_ALWAYS_SOFTWARE=1 --no-gpu --volume $(dirname "$DIR"):/home/rosuser/ws --image rwthika/acdc:ros1 --workdir="/home/rosuser/ws/catkin_workspace" --name acdc_ros1
+#!/bin/bash
+
+# in order to be able to use this script install:
+# pip install docker-run-cli
+DIR="$(cd -P "$(dirname "$0")" && pwd)"
+if docker ps --format '{{.Names}}' | grep -q "acdc_ros1"; then
+    docker-run --name acdc_ros1
+else
+    docker-run --no-gpu --volume $(dirname "$DIR"):/home/rosuser/ws --image rwthika/acdc:ros1 --workdir="/home/rosuser/ws/catkin_workspace" --name acdc_ros1 
+fi
+```
+Modify the `docker-run` line after the else clause to include the `--env LIBGL_ALWAYS_SOFTWARE=1` flag.
+After modification, the script should look like this:
+```bash
+#!/bin/bash
+
+# in order to be able to use this script install:
+# pip install docker-run-cli
+DIR="$(cd -P "$(dirname "$0")" && pwd)"
+if docker ps --format '{{.Names}}' | grep -q "acdc_ros1"; then
+    docker-run --name acdc_ros1
+else
+    docker-run --env LIBGL_ALWAYS_SOFTWARE=1 --no-gpu --volume $(dirname "$DIR"):/home/rosuser/ws --image rwthika/acdc:ros1 --workdir="/home/rosuser/ws/catkin_workspace" --name acdc_ros1 
+fi
 ```
 With this command, you ensure the environment variable is set each time the Docker container is launched.
+
+Save and close the file and execute `./ros1_run.sh`.
+
 
 Note:
 Activating the LIBGL_ALWAYS_SOFTWARE variable compels OpenGL to opt for software rendering, sidestepping hardware acceleration. This often corrects visual glitches in RVIZ when operated in a containerized environment.
