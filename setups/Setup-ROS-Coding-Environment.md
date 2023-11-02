@@ -17,8 +17,6 @@ In this unit we will setup the ROS Coding environment, which is necessary to com
 - [Docker RVIZ Test](#docker-rviz-test)
 - [Hints](#hints)
 - [Troubleshooting GUI and Docker](#troubleshooting-gui-and-docker)
-  - [GUI does not work using Docker](#gui-does-not-work-using-docker)
-  - [GUI does not work using Docker and a GPU](#gui-does-not-work-using-docker-and-a-gpu)
   - [RVIZ is not showing content  / RVIZ crashing (libGL error)](#rviz-is-not-showing-content---rviz-crashing-libgl-error)
 
 <!-- /MarkdownTOC -->
@@ -196,37 +194,6 @@ If that is working, please read the `Hints` below and continue with the next tut
 ## Troubleshooting GUI and Docker
 Check if your error matches one of the following common errors. If you still have problems open an issue on Github.
 
-### GUI does not work using Docker
-You might see an error message similar to this:
-```
-QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-root'
-No protocol specified
-QXcbConnection: Could not connect to display :0
-Could not connect to any X display.
-```
-Execute the command in Ubuntu before you start the docker container
-```bash
-xhost +local:root
-```
-After working with the docker container you should remove the non-network local connections from the access control list 
-```bash
-xhost -local:root
-```
-
-But there are also some other solutions. You may check out this [Link](https://wiki.ros.org/docker/Tutorials/GUI).
-
-### GUI does not work using Docker and a GPU
-A different error might occur when you are using a GPU and if you want to start RVIZ
-![image](uploads/ba89bead505f21961dbcdbd1a8a78eb4/image.png)
-
-
-Please rebuild the docker container on you computer in that case! Execute the following commands:
-
-```bash
-${repository}/docker$ make clean
-${repository}/docker$ make build
-```
-
 ### RVIZ is not showing content  / RVIZ crashing (libGL error)
 
 **Symptoms:**
@@ -278,7 +245,6 @@ fi
 With this command, you ensure the environment variable is set each time the Docker container is launched.
 
 Save and close the file and execute `./ros1_run.sh`.
-
 
 Note:
 Activating the LIBGL_ALWAYS_SOFTWARE variable compels OpenGL to opt for software rendering, sidestepping hardware acceleration. This often corrects visual glitches in RVIZ when operated in a containerized environment.
