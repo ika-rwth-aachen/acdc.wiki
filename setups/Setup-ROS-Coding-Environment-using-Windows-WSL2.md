@@ -8,7 +8,7 @@ In this section, we'll guide you through setting up the WSL2 (Windows Subsystem 
 - [Install Docker](#install-docker)
 - [Install python3-pip and pipdocker-run-cli](#install-python3-pip-and-pipdocker-run-cli)
 - [Install VS Code and add WSL extension](#install-vs-code-and-add-wsl-extension)
-- [Configure and use graphical user interface of WSL:](#configure-and-use-graphical-user-interface-of-wsl)
+- [Configure WSL to use the Linux graphical applications:](#configure-wsl-to-use-the-linux-graphical-applications)
   - [Windows 11](#windows-11)
   - [Windows 10](#windows-10)
 - [Download Docker Images](#download-docker-images)
@@ -166,7 +166,7 @@ For the installation of docker, we refer to the official installation guide:
  
 - **Ubuntu**: [https://docs.docker.com/engine/install/ubuntu/](https://docs.docker.com/engine/install/ubuntu/)
 
-:warning: If you are having "Cannot connect to the Docker daemon at unix:///var/run/docker.sock. Is the docker daemon running?", it is due to the absence of systemd in WSL, it's necessary to manually start the Docker service each time you launch your WSL distribution for the first time.
+:warning: If you are using Windows 10 and having "Cannot connect to the Docker daemon at unix:///var/run/docker.sock. Is the docker daemon running?", it is due to the absence of systemd in WSL. It is necessary to manually start the Docker service each time you launch your WSL distribution for the first time.
 
 - Before testing docker, start Docker service.
 ```bash
@@ -240,7 +240,7 @@ First run the docker service:
 sudo service docker start
 ```
 
-:warning: ** Docker service shall be started each time you launch your WSL distribution.**
+:warning: **For Windows 10, Docker service shall be started each time you launch your WSL distribution.**
 
 ```bash
 docker run hello-world
@@ -287,7 +287,7 @@ pip install docker-run-cli
 
     ![](uploads/setup/WSL/VScode_WSL.png)
 
-# Configure and use graphical user interface of WSL: 
+# Configure WSL to use the Linux graphical applications: 
 
 During our tutorials, we will be utilizing ROS applications like RVIZ or rqt. Consequently, it's important to verify the graphical application display capabilities of our WSL setup.
 
@@ -423,12 +423,11 @@ This might need some time, depending on your internet connection. Also make sure
 # Start Docker Container
 In order to open the new terminal, open Powershell >> type `wsl` >> enter.
 
-First run the docker service:
+Firstly, run the docker service:
 
 ```bash
 sudo service docker start
 ```
-:warning: **Remember to manually start the Docker service every time you initially launch your WSL distribution after shutting down WSL.**
 
 Navigate to the local directory `${REPOSITORY}/docker/` and execute `./ros1_run.sh`.
 
@@ -548,9 +547,9 @@ Please read [WSL2 install](https://learn.microsoft.com/en-us/windows/wsl/install
 
 Check the version of the WSL using following command from the powershell/command-line
 
-    ```bash
-    wsl -l -v
-    ```
+```bash
+wsl -l -v
+```
     
 ![](uploads/setup/WSL/WSL_Installation_Check.png)
 
