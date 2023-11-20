@@ -41,18 +41,17 @@ To validate your submission, it should consist of:
 - It would be really interesting to share also your **source code** and maybe contribute to a combined solution at the end of this course.
 - Optional: To better compare submissions across the leaderboard make sure to include information on the number of lidar points used in your submission. For a more advanced challenge, try to change the number of reflection points and try to beat the fastest lap with fewer or more points. 
 
-⚠️ Compress all files to one single ZIP file and upload it to the Sciebo project box [here](https://rwth-aachen.sciebo.de/s/ut7JkOnJKNVNPlo). We highly recommend that your file name also contains your edx username.
+⚠️ Compress all files to one single ZIP file and upload it to the Sciebo project box [here](https://rwth-aachen.sciebo.de/s/QPQ13MeUGR6vUBW). We highly recommend that your file name also contains your edx username.
 
 ## Leaderboard
 
 | Rank | Lap time | Submitted by          | Source code | Note                 |
 | ---  |  ------  |----------             |----          |----                   |
-| 1    |  8.78s   | @asmari | | |
-| 2    | 10.81s   | @safkat       | | |
-| 3    | 15.45s   | @ika       | [VehicleController.cpp](https://github.com/ika-rwth-aachen/acdc/blob/main/catkin_workspace/src/workshops/section_1/racing/src/VehicleController.cpp)| Reference implementation|
-| 4    | ...      | ...                   | | |
+| 1    |  9.37s   | @AhamadHarvard| | |
+| 2    | 15.45s   | @ika       | [VehicleController.cpp](https://github.com/ika-rwth-aachen/acdc/blob/main/catkin_workspace/src/workshops/section_1/racing/src/VehicleController.cpp)| Reference implementation|
+| 3    | ...      | ...                   | | |
 
-Note: fastest students from last years: about *11 seconds* :red_car: 
+Note: fastest students from last years: about *9 seconds* :red_car: 
 
 ## Notes about Cheating
 - We are aware of a number of possibilities to cheat in this submission. 
