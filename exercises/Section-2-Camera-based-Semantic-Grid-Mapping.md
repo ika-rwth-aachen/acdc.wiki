@@ -42,7 +42,7 @@ We prepared a rosbag with camera data for you to use.
 
 Download the file `semantic_8_cams.db3` from [__here (684.1 MB)__](https://rwth-aachen.sciebo.de/s/Fzsu2uLpqApG1ru).
 
-Save this file to your local directory `${REPOSITORY}/bag`. This directory will be mounted into the docker container to the path `/home/rosuser/bag`.
+Save this file to your local directory `${REPOSITORY}/bag`. This directory will be mounted into the docker container to the path `/home/rosuser/ws/bag`.
 
 
 After the download, navigate to the local directory `${REPOSITORY}/docker` on your host and execute `./ros2_run.sh` to start the ACDC docker container.

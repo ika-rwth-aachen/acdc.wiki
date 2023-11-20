@@ -61,12 +61,12 @@ The `acdc` folder is mounted from your host into the container. Note that your c
 ## Download and inspect bag file
 Download the file `lidar_campus_melaten.db3` from [here (1.5 GB)](https://rwth-aachen.sciebo.de/s/YALin3OaIdRjmhQ). 
 
-Save this file to your local directory `${REPOSITORY}/bag`. This directory will be mounted into the docker container to the path `/home/rosuser/bag`.
+Save this file to your local directory `${REPOSITORY}/bag`. This directory will be mounted into the docker container to the path `/home/rosuser/ws/bag`.
 
 You can start the docker container now with `./ros2_run.sh` (if you haven't already).
 
 
-Inside the container, you can navigate to `/home/rosuser/bag` and execute `ros2 bag info lidar_campus_melaten.db3` to inspect the rosbag:
+Inside the container, you can navigate to `/home/rosuser/ws/bag` and execute `ros2 bag info lidar_campus_melaten.db3` to inspect the rosbag:
 ```
 ~/bag$ ros2 bag info lidar_campus_melaten.db3
 Files:             lidar_campus_melaten.db3

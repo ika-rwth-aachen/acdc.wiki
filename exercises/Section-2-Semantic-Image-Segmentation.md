@@ -66,11 +66,11 @@ The `acdc` folder is mounted from your host into the container. Note that your c
 
 Download the rosbag `left_camera_templergraben.db3` from [__here (1.2 GB)__](https://rwth-aachen.sciebo.de/s/QxGbpvIQF4Mk8Uo).
 
-Save this file to your local directory `${REPOSITORY}/bag`. This directory will be mounted into the docker container to the path `/home/rosuser/bag`.
+Save this file to your local directory `${REPOSITORY}/bag`. This directory will be mounted into the docker container to the path `/home/rosuser/ws/bag`.
 
 You can start the docker container now with `./ros2_run.sh` (if you haven't already).
 
-Inside the container, you can navigate to `/home/rosuser/bag` and execute `ros2 bag info left_camera_templergraben.db3` to inspect the rosbag:
+Inside the container, you can navigate to `/home/rosuser/ws/bag` and execute `ros2 bag info left_camera_templergraben.db3` to inspect the rosbag:
 
 ```
 ~/bag$ ros2 bag info lef_camera_templegraben
