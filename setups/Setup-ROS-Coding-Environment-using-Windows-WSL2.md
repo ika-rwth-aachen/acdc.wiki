@@ -8,7 +8,7 @@ In this section, we'll guide you through setting up the WSL2 (Windows Subsystem 
 - [Install Docker](#install-docker)
 - [Install python3-pip and pipdocker-run-cli](#install-python3-pip-and-pipdocker-run-cli)
 - [Install VS Code and add WSL extension](#install-vs-code-and-add-wsl-extension)
-- [Install and use a GUI package:](#install-and-use-a-gui-package)
+- [Configure and use graphical user interface of WSL:](#configure-and-use-graphical-user-interface-of-wsl)
   - [Windows 11](#windows-11)
   - [Windows 10](#windows-10)
 - [Download Docker Images](#download-docker-images)
@@ -287,7 +287,7 @@ pip install docker-run-cli
 
     ![](uploads/setup/WSL/VScode_WSL.png)
 
-# Install and use a GUI package: 
+# Configure and use graphical user interface of WSL: 
 
 During our tutorials, we will be utilizing ROS applications like RVIZ or rqt. Consequently, it's important to verify the graphical application display capabilities of our WSL setup.
 
