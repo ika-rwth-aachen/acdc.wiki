@@ -336,8 +336,10 @@ If you see the app running, you can continue with the next step [Download Docker
 
 3. After you have installed VcXsrv, you also need to edit docker file configuration to use it. To do so we should enable X-forwarding in the docker container.
 
- - Edit the `${REPOSITORY}/docker/ros1_run.sh` file with your preferred editor:
+ - Edit the `${REPOSITORY}/docker/ros1_run.sh` and `${REPOSITORY}/docker/ros2_run.sh` file with your preferred editor:
 
+<details>
+<summary> <b>FOR ROS1 [CLICK HERE] </b> </summary>
 The script looks  like this:
 
 ```bash
@@ -368,6 +370,41 @@ else
     docker-run --no-gpu --volume $(dirname "$DIR"):/home/rosuser/ws --image rwthika/acdc:ros1 --workdir="/home/rosuser/ws/catkin_workspace" --name acdc_ros1 --env DISPLAY=$(cat /etc/resolv.conf | grep nameserver | awk '{print $2}'):0
 fi
 ```
+</details>
+
+<details>
+<summary> <b>FOR ROS2 [CLICK HERE] </b> </summary>
+The script looks  like this:
+
+```bash
+#!/bin/bash
+
+# in order to be able to use this script install:
+# pip install docker-run-cli
+DIR="$(cd -P "$(dirname "$0")" && pwd)"
+if docker ps --format '{{.Names}}' | grep -q "acdc_ros2"; then
+    docker-run --name acdc_ros2
+else
+    docker-run --no-gpu --volume $(dirname "$DIR"):/home/rosuser/ws --image rwthika/acdc:ros2 --name acdc_ros2
+fi
+```
+Modify the `docker-run` line after the else clause to include at end the `--env DISPLAY=$(cat /etc/resolv.conf | grep nameserver | awk '{print $2}'):0
+fi` flag.
+
+After modification, the script should look like this:
+```bash
+#!/bin/bash
+
+# in order to be able to use this script install:
+# pip install docker-run-cli
+DIR="$(cd -P "$(dirname "$0")" && pwd)"
+if docker ps --format '{{.Names}}' | grep -q "acdc_ros2"; then
+    docker-run --name acdc_ros2
+else
+    docker-run --no-gpu --volume $(dirname "$DIR"):/home/rosuser/ws --image rwthika/acdc:ros2 --name acdc_ros2 --env DISPLAY=$(cat /etc/resolv.conf | grep nameserver | awk '{print $2}'):0
+fi
+```
+</details>
 
 Congratulations! Now we can download and start our docker environment.
 
