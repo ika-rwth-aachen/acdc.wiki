@@ -51,10 +51,11 @@ Create a username and password for the WSL Ubuntu instance and click ok **(you n
 
 Check the version of the WSL using following command from the PowerShell command prompt:
 
-    ```bash
-    wsl -l -v
-    ```
 
+ ```bash
+    wsl -l -v
+```
+   
 ![](uploads/setup/WSL/WSL_Installation_Check.png)
 
 If the reported name Ubuntu and version 2, then WSL is correctly installed and you can continue with step 3.
@@ -110,7 +111,7 @@ sudo apt install git-all
 
 Other libraries are currently not necessary to install, because we will use a Docker environment to compile and run our exercises.
 
-Navigate to the `Documents` directory that you have created previously and that you made **case sensitive**.
+Navigate to the `Documents` directory that you have made **case sensitive**.
 
 ```bash
 cd Documents
@@ -138,11 +139,12 @@ After cloning, your local `acdc` directory should have the same contents like yo
 ├── colcon_workspace
 │   └── src
 ├── docker
-│   ├── Dockerfile
-│   ├── .gitignore
-│   ├── Makefile
-│   ├── run.sh
-│   └── TensorFlowConfig.cmake
+│   ├── Dockerfile.ros1    
+│   ├── Dockerfile.ros2
+│   ├── Makefile
+│   ├── TensorFlowConfig.cmake
+│   ├── ros1_run.sh
+│   └── ros2_run.sh
 ├── .gitignore
 ├── .gitlab-ci.yml
 ├── .gitmodules
@@ -164,15 +166,20 @@ For the installation of docker, we refer to the official installation guide:
  
 - **Ubuntu**: [https://docs.docker.com/engine/install/ubuntu/](https://docs.docker.com/engine/install/ubuntu/)
 
-- Test your installation of docker with 
+:warning: If you are having "Cannot connect to the Docker daemon at unix:///var/run/docker.sock. Is the docker daemon running?", it is due to the absence of systemd in WSL, it's necessary to manually start the Docker service each time you launch your WSL distribution for the first time.
+
+- Before testing docker, start Docker service.
 ```bash
 sudo service docker start
 ```
+
+
+- Test your installation of docker with 
 ```bash
 sudo docker run hello-world
 ```
 <details>
-<summary> :warning: <b><i> In case of "Cannot connect to the Docker daemon at unix:///var/run/docker.sock. Is the docker daemon running?" error: [CLICK HERE] </b></i> </summary>
+<summary> :warning: <b><i> In case "Cannot connect to the Docker daemon at unix:///var/run/docker.sock. Is the docker daemon running?" error persists: [CLICK HERE] </b></i> </summary>
 
 Follow these steps to configure and start Docker in your WSL environment:
 1. Run the command to configure iptables:
@@ -180,7 +187,7 @@ Follow these steps to configure and start Docker in your WSL environment:
     sudo update-alternatives --config iptables
     ```
     This will present you with a selection of iptables versions.
-2. When prompted, enter 1 to select iptables-legacy. This choice is crucial for Docker to function correctly in WSL.
+2. When prompted, ``enter 1`` to select iptables-legacy. This choice is crucial for Docker to function correctly in WSL.
 3. After setting iptables to legacy, start Docker with the following command:
 
     ```bash
@@ -233,7 +240,7 @@ First run the docker service:
 sudo service docker start
 ```
 
-:warning: **Due to the absence of systemd in WSL, it's necessary to manually start the Docker service each time you launch your WSL distribution.**
+:warning: ** Docker service shall be started each time you launch your WSL distribution.**
 
 ```bash
 docker run hello-world
@@ -309,7 +316,6 @@ If you see the app running, you can continue with the next step [Download Docker
 2. Click over the created shortcut icon on the desktop. Now you can start the X11 server by double clicking on the shortcut and configuring setting.
 
     ![](uploads/setup/WSL/VcXSrv_start_1.png)
-
     click on >>Next
 
     ![](uploads/setup/WSL/VcXSrv_start_2.png)
@@ -379,16 +385,17 @@ docker pull rwthika/acdc:ros1
 This might need some time, depending on your internet connection. Also make sure, that your computer has enough disk space available. We recommend at least **40 GB** of free disk space.
 # Start Docker Container
 In order to open the new terminal, open Powershell >> type `wsl` >> enter.
- 
-Navigate to the local directory `${REPOSITORY}/docker/` and execute `./ros1_run.sh`.
 
 First run the docker service:
 
 ```bash
 sudo service docker start
 ```
+:warning: **Remember to manually start the Docker service every time you initially launch your WSL distribution after shutting down WSL.**
 
-:warning: **Due to the absence of systemd in WSL, it's necessary to manually start the Docker service each time you launch your WSL distribution.**
+Navigate to the local directory `${REPOSITORY}/docker/` and execute `./ros1_run.sh`.
+
+**Note:** When referring to the directory ``/mnt/c/Users/${USERNAME}/Documents/acdc`` on your machine, we will use the placeholder ``${REPOSITORY}`` in subsequent exercises. This is to standardize the path name and maintain consistency with other Linux users. The ``${REPOSITORY}`` placeholder represents the location of your own ``acdc`` repository on your machine.
 
 ```bash 
 cd Documents/acdc/docker/
@@ -482,6 +489,7 @@ After the installation, in the PowerShell command prompt, install `WSL` with `Ub
 ```bash 
 wsl --install -d Ubuntu
 ```
+Return to the **step 2** of the main tutorial.
 
 **Note:**
 If you're using an ARM64 machine, please download the [ARM64 package](https://wslstorestorage.blob.core.windows.net/wslblob/wsl_update_arm64.msi) instead. If you're not sure what kind of machine you have, open Command Prompt or PowerShell and enter: 

@@ -57,11 +57,12 @@ After cloning, your local `acdc` directory should have the same contents like yo
 ├── colcon_workspace
 │   └── src
 ├── docker
-│   ├── Dockerfile
-│   ├── .gitignore
-│   ├── Makefile
-│   ├── run.sh
-│   └── TensorFlowConfig.cmake
+│   ├── Dockerfile.ros1    
+│   ├── Dockerfile.ros2
+│   ├── Makefile
+│   ├── TensorFlowConfig.cmake
+│   ├── ros1_run.sh
+│   └── ros2_run.sh
 ├── .gitignore
 ├── .gitlab-ci.yml
 ├── .gitmodules
