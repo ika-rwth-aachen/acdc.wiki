@@ -232,7 +232,7 @@ and again open the powershell/command line, enter the wsl
 wsl
 ```
 
-g. Verify that you can run docker commands without sudo.
+Verify that you can run docker commands without sudo.
 
 First run the docker service:
 
