@@ -52,8 +52,8 @@ Create a username and password for the WSL Ubuntu instance and click ok **(you n
 Check the version of the WSL using following command from the PowerShell command prompt:
 
 
- ```bash
-    wsl -l -v
+```bash
+wsl -l -v
 ```
    
 ![](uploads/setup/WSL/WSL_Installation_Check.png)
