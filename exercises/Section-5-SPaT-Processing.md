@@ -63,7 +63,7 @@ To visualize the messages, you must first configure the `etsi_visualization` nod
 
 -------
 ### MAPEM visualization
-Now we want to start visualizing our received MAP messages. Therefore you have to fill the gap at [Line 9 in MAPViz.cpp](https://github.com/ika-rwth-aachen/acdc/blob/main/catkin_workspace/src/workshops/section_5/etsi_visualization/src/MAPViz.cpp#L9).
+Now we want to start visualizing our received MAP messages. Therefore you have to fill the gap at [Line 29 in MAPViz.cpp](https://github.com/ika-rwth-aachen/acdc/blob/main/catkin_workspace/src/workshops/section_5/etsi_visualization/src/MAPViz.cpp#L29).
 ```c++
 // ### START CODE HERE ###
 // Identify number of intersections in message
@@ -96,7 +96,7 @@ struct SignalGroup
   uint16_t next_change; // time for next signal state change (timing_likelyTime)
 };
 ```
-Fill in the correct solution for the [marked lines in SPATViz.cpp](https://github.com/ika-rwth-aachen/acdc/blob/main/catkin_workspace/src/workshops/section_5/etsi_visualization/src/SPATViz.cpp#L37). You can use the expression for the `current_state` as an example. 
+Fill in the correct solution for the [marked lines in SPATViz.cpp](https://github.com/ika-rwth-aachen/acdc/blob/main/catkin_workspace/src/workshops/section_5/etsi_visualization/src/SPATViz.cpp#L57). You can use the expression for the `current_state` as an example. 
 ```c++
 // ### START CODE HERE ###
 sg.current_state = spat_intsctn.states[m].state_time_speed[0].eventState; // Get first element of state_time_speed
@@ -106,7 +106,7 @@ sg.next_change = 0; // Task
 ```
 If you don't know exactly how a SPATEM is structured, it's best to look at the [definitions](https://github.com/ika-rwth-aachen/acdc/tree/main/catkin_workspace/src/dependencies/definitions/msg/v2x_SPAT.msg) or the [ETSI standard](https://www.etsi.org/deliver/etsi_ts/103300_103399/103301/01.03.01_60/ts_103301v010301p.pdf).
 
-After that you also have to visualize the current state of the traffic light in place of the black circles. Therefore, solve the task at the [other marked lines in SPATViz.cpp](https://github.com/ika-rwth-aachen/acdc/blob/main/catkin_workspace/src/workshops/section_5/etsi_visualization/src/SPATViz.cpp#L109). If you don't know exactly which values the state of a signal group can take, have a look at the last video.
+After that you also have to visualize the current state of the traffic light in place of the black circles. Therefore, solve the task at the [other marked lines in SPATViz.cpp](https://github.com/ika-rwth-aachen/acdc/blob/main/catkin_workspace/src/workshops/section_5/etsi_visualization/src/SPATViz.cpp#L129). If you don't know exactly which values the state of a signal group can take, have a look at the last video.
 ```c++
 // ### START CODE HERE ###
 // Set marker color depending on signal group state
@@ -148,7 +148,7 @@ struct TrafficLight
 
 
 ### Process MAPEM
-At best, start this task with the MAPEM callback function. With the help of the MAPEM, you can get information about the `ingress_lane`, `sig_id` and `tl_id`. This is important so that the vehicle knows where the traffic lights are and to which lane(s) they refer. So open the [v2x_planner_interface.cpp at line 53](https://github.com/ika-rwth-aachen/acdc/blob/main/catkin_workspace/src/workshops/section_4/trajectory_planner/src/v2x_planner_interface.cpp#L53) and fill the two gaps.
+At best, start this task with the MAPEM callback function. With the help of the MAPEM, you can get information about the `ingress_lane`, `sig_id` and `tl_id`. This is important so that the vehicle knows where the traffic lights are and to which lane(s) they refer. So open the [v2x_planner_interface.cpp at line 73](https://github.com/ika-rwth-aachen/acdc/blob/main/catkin_workspace/src/workshops/section_4/trajectory_planner/src/v2x_planner_interface.cpp#L73) and fill the two gaps.
 
 ```c++
 // ### START CODE HERE ###
@@ -184,7 +184,7 @@ After solving this first part of the task (and rebuilding the workspace), the ve
 
 
 ### Process SPATEM
-The final part of this task is to also interpret the SPaT messages so that the vehicle will move on again. Therefore open the [v2x_planner_interface.cpp at line 21](https://github.com/ika-rwth-aachen/acdc/blob/main/catkin_workspace/src/workshops/section_4/trajectory_planner/src/v2x_planner_interface.cpp#L21) and fill the last two gaps.
+The final part of this task is to also interpret the SPaT messages so that the vehicle will move on again. Therefore open the [v2x_planner_interface.cpp at line 41](https://github.com/ika-rwth-aachen/acdc/blob/main/catkin_workspace/src/workshops/section_4/trajectory_planner/src/v2x_planner_interface.cpp#L41) and fill the last two gaps.
 ```c++
 // ### START CODE HERE ###
 // Identify number of intersections in message
@@ -213,7 +213,7 @@ for(int i = 0; i < n_intersections; i++) {
 }
 ```
 
-Remember: If you have problems with the implementation, you can use the [SPATEM](https://github.com/ika-rwth-aachen/acdc/blob/main/catkin_workspace/src/workshops/section_5/etsi_visualization/src/SPATViz.cpp#L7)/[MAPEM subscriber](https://github.com/ika-rwth-aachen/acdc/blob/main/catkin_workspace/src/workshops/section_5/etsi_visualization/src/MAPViz.cpp#L5) from the spat visualization as a reference. You can also look again in the last video how a SPATEM is defined, or look at the received SPATEM/MAPEM in `rqt`.
+Remember: If you have problems with the implementation, you can use the [SPATEM](https://github.com/ika-rwth-aachen/acdc/blob/main/catkin_workspace/src/workshops/section_5/etsi_visualization/src/SPATViz.cpp#L27)/[MAPEM subscriber](https://github.com/ika-rwth-aachen/acdc/blob/main/catkin_workspace/src/workshops/section_5/etsi_visualization/src/MAPViz.cpp#L25) from the spat visualization as a reference. You can also look again in the last video how a SPATEM is defined, or look at the received SPATEM/MAPEM in `rqt`.
 
 ------
 
@@ -247,7 +247,7 @@ Now start your launchfile from [Task 1](#task-1-configure-the-bridge-so-that-you
 ```bash
 roslaunch mqtt_launchpack ${YourLaunchFile}.launch # make sure you have included the right parameter file
 ```
-If this is the case, these messages must now be interpreted. For this you have to fill the [marked code lines in ETSIViz.cpp](https://github.com/ika-rwth-aachen/acdc/blob/main/catkin_workspace/src/workshops/section_5/etsi_visualization/src/ETSIViz.cpp#L64) with the content from the received CAMs.
+If this is the case, these messages must now be interpreted. For this you have to fill the [marked code lines in ETSIViz.cpp](https://github.com/ika-rwth-aachen/acdc/blob/main/catkin_workspace/src/workshops/section_5/etsi_visualization/src/ETSIViz.cpp#L84) with the content from the received CAMs.
 
 Note: The velocity is only given absolutely in the CAM, but must be split into x and y direction for our object definition. Use trigonometric functions for this. The following picture will help you.
 
