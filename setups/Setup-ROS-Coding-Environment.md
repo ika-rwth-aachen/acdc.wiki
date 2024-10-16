@@ -111,7 +111,7 @@ For this ACDC course we already created and compiled a container and uploaded it
 - [https://hub.docker.com/r/rwthika/acdc/tags](https://hub.docker.com/r/rwthika/acdc/tags)
 
 
-You can check out our [Dockerfile](https://github.com/ika-rwth-aachen/acdc/blob/main/docker/Dockerfile) which basically contains all commands that install ROS and all necessary libraries used within the upcoming workshops.
+You can check out our [Dockerfile](https://github.com/ika-rwth-aachen/acdc/blob/main/docker/Dockerfile.ros1) which basically contains all commands that install ROS and all necessary libraries used within the upcoming workshops.
 
 All libraries are already compiled into the image and you can simply download it and use it on your host machine.
 You can __pull__ (download) the image with the following command
