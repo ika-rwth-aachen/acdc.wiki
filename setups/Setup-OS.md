@@ -19,7 +19,7 @@ In this unit, we will describe the requirements that need to be met in order to 
 
 
 ## Operating System Overview
-Depending on your operating system, there are several possibilities how to setup the ACDC programming exercises. The following chart should give you an overview about the possibilities and current limitations.
+Depending on your operating system, there are several possibilities how to set up the ACDC programming exercises. The following chart should give you an overview about the possibilities and current limitations. The setups which are easiest to work with are the native Ubuntu or dual boot Ubuntu. If you have the chance to choose one of these, we would recommend them.
 ![](uploads/setup/os_overview.png)
 
 ## Ubuntu
