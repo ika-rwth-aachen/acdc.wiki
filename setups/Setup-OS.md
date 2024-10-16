@@ -115,9 +115,9 @@ If you use a Mac with an Intel chip you have two choices to setup the coding env
 
 
 ### Silicon Chip
-Silicon Chip denotes the newer ARM64 chip architectures which are also known as **M1/M2** chips.
+Silicon Chip denotes the newer ARM64 chip architectures which are also known as **M1/M2/...** chips.
 
-We provide a docker image with **limited support** for the ACDC programming exercises. Unfortunately, some packages and software that we use in this course do not support the **ARM64** architecture for M1/M2 Apple chips. Hence, our image for M1/M2 chips can only be used for a **limited set** of exercises. The current limitations are:
+We provide a docker image with **limited support** for the ACDC programming exercises. Unfortunately, some packages and software that we use in this course do not support the **ARM64** architecture for M1/M2/... Apple chips. Hence, our image for M1/M2 chips can only be used for a **limited set** of exercises. The current limitations are:
 
 1. **RVIZ** is not supported. Visualizations with RVIZ are currently not possible.
 2. The package `control-toolbox` contains *case-sensitive* files, but the default macOS file system is *case-insensitive*. Hence, the following, packages won't  compile: `ct_models`, `ct_doc`, `trajectory_planner`. Affected exercises are 
