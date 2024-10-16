@@ -98,7 +98,10 @@ Alternatively, you can install a complete Ubuntu OS on your machine. Either nati
 2. **Virtual machine:** Linux lives inside your existing operating system.
     * no risk when installation fails
     * less performance because host and guest OS run simultaneously, but usually enough for this course
-    * For Windows as a host system, we recommend [VMware](https://www.vmware.com/products/workstation-player/workstation-player-evaluation.html) ([Installation Tutorial](https://www.tutorials24x7.com/windows/how-to-install-ubuntu-2004-lts-on-windows-using-vmware-workstation-player)).
+    * For Windows as a host system, we recommend [VMware Workstation Pro](https://www.vmware.com/products/workstation-player/workstation-player-evaluation.html) 
+      * [Tutorial: VMware Workstation Pro Registration and Installation](https://www.mikeroysoft.com/post/download-fusion-ws/)
+      * [Tutorial: Install Ubuntu on VWware Workstation Pro](https://youtu.be/NhlhJFKmzpk?si=KfX98i1YzIMcnkj9)
+      * Note that VMware Workstation Pro is free for private use, however it is necessary to create an Broadcom account. 
     * If possible, do *not* use VirtualBox! It might work, but we know some unresolvable issues with VirtualBox.
 
 Make sure to have at least **80 GB free hard disk space** for the  **Dual Boot** or **Virtual machine** environment !
