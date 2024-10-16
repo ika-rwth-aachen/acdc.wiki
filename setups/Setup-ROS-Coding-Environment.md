@@ -129,12 +129,14 @@ We prepared some scripts, that help you to to pull/remove/build the docker image
 
 
 ## Start Docker Container
-Navigate to the local directory `${REPOSITORY}/docker` and execute `./ros1_run.sh`. This will start an **Docker container** instance based on the **Docker image** `rwthika/acdc:ros1`, in which ROS and all required libraries are preinstalled. You can stop the container by pressing <kbd>Ctrl</kbd>+<kbd>C</kbd> in the terminal. If everything is setup correctly you will see the following:
+Navigate to the local directory `${REPOSITORY}/docker` and execute `./ros1_run.sh`. This will start an **Docker container** instance based on the **Docker image** `rwthika/acdc:ros1`, in which ROS and all required libraries are preinstalled. You can stop the container by pressing <kbd>Ctrl</kbd>+<kbd>C</kbd> in the terminal. If everything is set up correctly, you will see the following:
 
 ```bash
 Starting new container 'acdc' ...
 ================================================================================
 
+find: '/proc/28/task/28/fdinfo/5': No such file or directory
+find: '/proc/28/fdinfo/6': No such file or directory
 The container is running.
 
 Execute the run script again from another terminal to open a shell in the container.
