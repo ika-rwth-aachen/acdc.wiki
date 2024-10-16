@@ -101,7 +101,7 @@ Alternatively, you can install a complete Ubuntu OS on your machine. Either nati
     * For Windows as a host system, we recommend [VMware](https://www.vmware.com/products/workstation-player/workstation-player-evaluation.html) ([Installation Tutorial](https://www.tutorials24x7.com/windows/how-to-install-ubuntu-2004-lts-on-windows-using-vmware-workstation-player)).
     * If possible, do *not* use VirtualBox! It might work, but we know some unresolvable issues with VirtualBox.
 
-Make sure to have at least **40 GB free hard disk space** for the  **Dual Boot** or **Virtual machine** environment !
+Make sure to have at least **80 GB free hard disk space** for the  **Dual Boot** or **Virtual machine** environment !
 
 ## MacOS
 
