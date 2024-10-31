@@ -93,7 +93,7 @@ For the installation of docker, we refer to the official installation guide:
 ## Install docker-run-cli
 The `docker-run-cli` is necessary to execute our docker container in a very convinient way. Please install the pip package with the following command
 ```bash
-pip install docker-run-cli
+pip install docker-run-cli --break-system-packages
 ```
 
 > **Warning**  
@@ -223,7 +223,7 @@ The script looks  like this:
 #!/bin/bash
 
 # in order to be able to use this script install:
-# pip install docker-run-cli
+# pip install docker-run-cli --break-system-packages
 DIR="$(cd -P "$(dirname "$0")" && pwd)"
 if docker ps --format '{{.Names}}' | grep -q "acdc_ros1"; then
     docker-run --name acdc_ros1
@@ -237,7 +237,7 @@ After modification, the script should look like this:
 #!/bin/bash
 
 # in order to be able to use this script install:
-# pip install docker-run-cli
+# pip install docker-run-cli --break-system-packages
 DIR="$(cd -P "$(dirname "$0")" && pwd)"
 if docker ps --format '{{.Names}}' | grep -q "acdc_ros1"; then
     docker-run --name acdc_ros1

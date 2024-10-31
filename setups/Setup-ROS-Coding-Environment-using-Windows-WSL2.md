@@ -260,7 +260,7 @@ The `docker-run-cli` is necessary to execute our docker container in a very conv
 sudo apt install python3-pip
 ```
 ```bash
-pip install docker-run-cli
+pip install docker-run-cli --break-system-packages
 ```
 
 > **Warning**  
@@ -346,7 +346,7 @@ The script looks  like this:
 #!/bin/bash
 
 # in order to be able to use this script install:
-# pip install docker-run-cli
+# pip install docker-run-cli --break-system-packages
 DIR="$(cd -P "$(dirname "$0")" && pwd)"
 if docker ps --format '{{.Names}}' | grep -q "acdc_ros1"; then
     docker-run --name acdc_ros1
@@ -362,7 +362,7 @@ After modification, the script should look like this:
 #!/bin/bash
 
 # in order to be able to use this script install:
-# pip install docker-run-cli
+# pip install docker-run-cli --break-system-packages
 DIR="$(cd -P "$(dirname "$0")" && pwd)"
 if docker ps --format '{{.Names}}' | grep -q "acdc_ros1"; then
     docker-run --name acdc_ros1
@@ -380,7 +380,7 @@ The script looks  like this:
 #!/bin/bash
 
 # in order to be able to use this script install:
-# pip install docker-run-cli
+# pip install docker-run-cli --break-system-packages
 DIR="$(cd -P "$(dirname "$0")" && pwd)"
 if docker ps --format '{{.Names}}' | grep -q "acdc_ros2"; then
     docker-run --name acdc_ros2
@@ -396,7 +396,7 @@ After modification, the script should look like this:
 #!/bin/bash
 
 # in order to be able to use this script install:
-# pip install docker-run-cli
+# pip install docker-run-cli --break-system-packages
 DIR="$(cd -P "$(dirname "$0")" && pwd)"
 if docker ps --format '{{.Names}}' | grep -q "acdc_ros2"; then
     docker-run --name acdc_ros2

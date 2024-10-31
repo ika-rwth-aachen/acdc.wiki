@@ -23,7 +23,6 @@ Depending on your operating system, there are several possibilities how to set u
 ![](uploads/setup/os_overview.png)
 
 ## Ubuntu
-
 If you already have Ubuntu installed on your computer, follow these steps. Otherwise, skip to the section on this page that applies to you.
 
 **A Linux operating system with sudo rights is the recommended way to work on the programming exercises of this course**. The ROS exercises and the Jupyter Notebook exercises are tested on the following distributions:
@@ -64,9 +63,9 @@ If you have a Ubuntu system running, you can directly proceed with [installing D
 
 
 ### Install Docker-run-cli
-The `docker-run-cli` is necessary to execute our docker container in a very convinient way. Please install the pip package with the following command
+The `docker-run-cli` is necessary to execute our docker container in a very convenient way. Please install the pip package with the following command
 ```bash
-pip install docker-run-cli
+pip install docker-run-cli --break-system-packages
 ```
 
 > **Warning**  
