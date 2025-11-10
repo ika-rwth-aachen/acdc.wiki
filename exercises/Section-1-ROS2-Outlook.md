@@ -30,7 +30,7 @@ In this exercise you will
 
 
 ## Installation of ROS2
-We already installed all necessary dependencies for ROS2 and the ROS bridge inside of the provided docker image. Have a look into the official [ROS2 Installation Tutorial](https://docs.ros.org/en/foxy/Installation/Ubuntu-Install-Debians.html) for further information.
+We already installed all necessary dependencies for ROS2 and the ROS bridge inside of the provided **ROS1 docker image**. Have a look into the official [ROS2 Installation Tutorial](https://docs.ros.org/en/foxy/Installation/Ubuntu-Install-Debians.html) for further information.
 
 
 ## Build the ROS2 workspace
