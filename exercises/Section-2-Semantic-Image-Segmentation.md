@@ -123,9 +123,9 @@ image_segmentation_r2/
 └── test
 ```
 
-The main source code is located in the directory `image_segmentation_r2`, the pretrained segmentation models are located in `models` and the launch file are located in directory `launch`and parameters are located in `config`. Feel free to read all the code, parameters and launch files.
+The main source code is located in the directory `image_segmentation_r2`, the pretrained segmentation models are located in `models` and the launch file is located in directory `launch` and parameters are located in `config`. Feel free to read all the code, parameters and launch files.
 
-Note, that we provide here two image segmentation models for you. Both rely on the MobilnetV3 architecture:  
+Note, that we provide here two image segmentation models for you. Both rely on the MobilenetV3 architecture:  
 - `mobilenet_v3_large_968_608_os8.pb`: Larger model, slower inference, more RAM needed
 - `mobilenet_v3_small_968_608_os8.pb`: Smaller model, faster inference, less RAM needed
 
