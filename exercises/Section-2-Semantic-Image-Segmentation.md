@@ -64,7 +64,7 @@ The `acdc` folder is mounted from your host into the container. Note that your c
 
 ## Download and Inspect Bag file
 
-Download the rosbag `left_camera_templergraben.db3` from [__here (1.2 GB)__](https://rwth-aachen.sciebo.de/s/QxGbpvIQF4Mk8Uo).
+Download the rosbag `left_camera_templergraben.db3` from [__here (1.2 GB)__](https://rwth-aachen.sciebo.de/s/sbSBamXYCfQw9kM).
 
 Save this file to your local directory `${REPOSITORY}/bag`. This directory will be mounted into the docker container to the path `/home/rosuser/ws/bag`.
 
