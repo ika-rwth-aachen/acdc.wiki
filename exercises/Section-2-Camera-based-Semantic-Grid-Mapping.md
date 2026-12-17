@@ -40,7 +40,7 @@ The learning goals of this workshop are ...
 
 We prepared a rosbag with camera data for you to use.
 
-Download the file `semantic_8_cams.db3` from [__here (684.1 MB)__](https://rwth-aachen.sciebo.de/s/bHan8XNDB9ijlCz).
+Download the file `semantic_8_cams.db3` from [__here (684.1 MB)__](https://rwth-aachen.sciebo.de/s/eD3i3HpZjMEMtFE).
 
 Save this file to your local directory `${REPOSITORY}/bag`. This directory will be mounted into the docker container to the path `/home/rosuser/ws/bag`.
 
